@@ -1,1 +1,1 @@
-# chagas-tool
+# Chagas Harmonization Tool
