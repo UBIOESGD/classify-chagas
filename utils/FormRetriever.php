@@ -1,0 +1,43 @@
+<?php
+
+    /**
+     * Form data retriever class.
+     * @author UBIOESGD
+     */
+    class FormRetriever {
+
+        /**
+         * Validates and gets the data sent by POST of the 
+         * @return [] as the array with the given data or null if data is not present and valid.
+         */
+        public static function getData() {
+
+            $dataRetrieved = [];
+
+            // Retrieve data individually by POST
+            if (filter_has_var(INPUT_POST, "symptoms")) {
+                $symptoms = filter_input(INPUT_POST, "symptoms"); 
+            }
+        
+            if (filter_has_var(INPUT_POST, "ecg")) {
+                $ecg = filter_input(INPUT_POST, "ecg"); 
+            }
+
+            if (filter_has_var(INPUT_POST, "xray")) {
+                $xray = filter_input(INPUT_POST, "xray"); 
+            }
+            
+            // Check if all the data was collected
+            if (!empty($symptoms) && !empty($ecg) && !empty($xray)) { 
+                $dataRetrieved["symptoms"] = $symptoms;
+                $dataRetrieved["ecg"] = $ecg;
+                $dataRetrieved["xray"] = $xray;
+            }
+
+            return $dataRetrieved;
+
+        }
+
+    }
+
+?>

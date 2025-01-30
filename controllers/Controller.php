@@ -1,5 +1,6 @@
 <?php
 require_once "utils/ViewLoader.php";
+require_once "utils/FormRetriever.php";
 
     /**
      * Controller class that processes the actions sent by server (GET/POST)
@@ -33,6 +34,9 @@ require_once "utils/ViewLoader.php";
                 case "showForm":
                     $this->showForm();
                     break;
+                case "classificationSubmit";
+                    $this->classificationSubmit();
+                    break;
                 case "about":
                     $this->about();
                     break;
@@ -51,6 +55,14 @@ require_once "utils/ViewLoader.php";
         public function showForm() {
             $this->view->show("form.php");
         }
+
+        /**
+         * Retrieves the data from the form and shows the results component.
+         */
+        public function classificationSubmit(){
+            $params["data"] = FormRetriever::getData();
+            $this->view->show("results.php", $params);
+        } 
 
         /**
          * Shows the about page.
