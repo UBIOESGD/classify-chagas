@@ -1,14 +1,14 @@
 <?php
 
     /**
-     * Form data retriever class.
+     * Classification form data retriever class.
      * @author UBIOESGD
      */
     class FormRetriever {
 
         /**
-         * Validates and gets the data sent by POST of the 
-         * @return [] as the array with the given data or null if data is not present and valid.
+         * Validates and gets the data sent by POST of the classification form.
+         * @return [] as the array with the given data or null if data is not present and valid
          */
         public static function getData() {
 
