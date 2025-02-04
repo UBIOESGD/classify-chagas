@@ -1,4 +1,4 @@
-<div class="container mx-auto mt-10 p-6 bg-gray-100 rounded-lg shadow-md max-w-lg">
+<div class="container toggable mx-auto mt-10 p-6 bg-gray-100 rounded-lg shadow-md max-w-lg">
     <h2 class="text-black-800 text-2xl font-bold mb-4 text-center">Classification form</h2>
     <form action="index.php" method="POST" class="space-y-4">
         <div>

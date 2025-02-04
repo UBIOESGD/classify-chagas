@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chagas Harmonization Tool</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="js/script.js"></script>
 </head>
 <body class="bg-white text-gray-900">
     
