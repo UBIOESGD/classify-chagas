@@ -1,2 +1,2 @@
 # Chagas Harmonization Tool
-Aplicació Web senzilla de classificació i maneig de variables per la enfermetat de Chagas segons les classificacions Kuschnir, Brazilian, Latin-american i SBC desenvolupada en PHP-JS en format qüestionari, que mostra per pantalla a quin tipus de “gravetat” es mostra per a cadascuna de les classificacions anteriors en funció dels inputs.
+A simple web application for classifying and managing variables related to Chagas disease according to the Kuschnir, Brazilian, Latin-American, and SBC classifications. Developed in PHP and JS, it presents a questionnaire format that displays the "severity" level for each classification based on user inputs.
