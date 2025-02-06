@@ -23,14 +23,14 @@
             <table class="w-full border-collapse border border-green-800 rounded-lg shadow-md">
                 <thead>
                     <tr>
-                        <th class="bg-green-600 border border-green-600 font-bold text-white p-3 text-center">Classification</th>
-                        <th class="bg-green-600 border border-green-600 font-bold text-white p-3 text-center">Value</th>
+                        <th class="bg-orange-600 border border-orange-600 font-bold text-white p-3 text-center">Classification</th>
+                        <th class="bg-orange-600 border border-orange-600 font-bold text-white p-3 text-center">Value</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td class="bg-green-300 border border-green-600 font-semibold p-3 text-center">Kuschnir</td>
-                        <td class="bg-green-300 border border-green-600 font-semibold p-3 text-center">$kuschnirRes</td>
+                        <td class="bg-orange-300 border border-orange-600 font-semibold p-3 text-center">Kuschnir</td>
+                        <td class="bg-orange-300 border border-orange-600 font-semibold p-3 text-center">$kuschnirRes</td>
                     </tr>
                 </tbody>
             </table>

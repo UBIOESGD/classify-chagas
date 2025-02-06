@@ -26,10 +26,10 @@
             element.classList = isDark ? "container toggable mx-auto mt-10 p-6 bg-gray-400 rounded-lg shadow-md max-w-lg" : "container toggable mx-auto mt-10 p-6 bg-gray-100 rounded-lg shadow-md max-w-lg";
         });
         labels.forEach((label) => {
-            label.classList = isDark ? "block font-semibold text-green-900 pb-2" : "block font-semibold text-green-700 pb-2";
+            label.classList = isDark ? "block font-semibold text-orange-900 pb-2" : "block font-semibold text-orange-700 pb-2";
         });
         selects.forEach((select) => {
-            select.classList = isDark ? "w-full p-2 border border-green-900 rounded" : "w-full p-2 border border-green-400 rounded";
+            select.classList = isDark ? "w-full p-2 border border-orange-900 rounded" : "w-full p-2 border border-orange-400 rounded";
         });
         localStorage.setItem('theme', isDark ? 'dark' : 'light'); // save the preference into localstorage, if isDark = true, dark if not, lightS
     }
