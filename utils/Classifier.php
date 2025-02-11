@@ -1,0 +1,44 @@
+<?php
+
+    /**
+     * Chagas classifier algoryhtm class.
+     * @author UBIOESGD
+     */
+    class Classifier {
+
+        /**
+         * This method classifies the retrieved data and returns it in an organised way
+         * for each given classification
+         * @param mixed $data as the array with all the fetched data
+         * @return [] as the different classifications
+         */
+        public static function classify($params) {
+
+            // Create the classifications array
+            $classifications = [];
+
+            // Not implemented yet
+            $classifications["brazilian"] = "<p class='text-red-600'>Cannot determine which classification based on the retrieved inputs.</p>";
+            $classifications["latinAmerican"] = "<p class='text-red-600'>Cannot determine which classification based on the retrieved inputs.</p>";
+            $classifications["sbc"] = "<p class='text-red-600'>Cannot determine which classification based on the retrieved inputs.</p>";
+
+            // Kuschnir classification
+            if ($params["symptoms"] == "chf") {
+                $classifications["kuschnir"] = "III";
+            } else if ($params["symptoms"] != "chf" && $params["ecg"] == "abnormal" && $params["xray"] == "cardiomegaly") {
+                $classifications["kuschnir"] = "II";
+            } else if ($params["symptoms"] != "chf" && $params["ecg"] == "abnormal" && $params["xray"] == "normal") {
+                $classifications["kuschnir"] = "I";
+            } else if ($params["symptoms"] != "chf" && $params["ecg"] == "normal" && $params["xray"] == "normal") {
+                $classifications["kuschnir"] = "0";
+            } else {
+                $classifications["kuschnir"] = "<p class='text-red-600'>Cannot determine which classification based on the retrieved inputs.</p>";
+            }
+
+            return $classifications; // return
+
+        }
+
+    }
+
+?>

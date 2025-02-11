@@ -2,22 +2,22 @@
     <h2 class="text-black-800 text-2xl text-center font-bold mb-5">Results</h2>
 
     <?php
+        require_once("utils/Classifier.php");
 
         if(!empty($params["data"])) {
 
-            // Calculate the result for Kuschnir classification
-            $kuschnirRes = null;
-            if ($params["data"]["symptoms"] == "chf") {
-                $kuschnirRes = "III";
-            } else if ($params["data"]["symptoms"] != "chf" && $params["data"]["ecg"] == "abnormal" && $params["data"]["xray"] == "cardiomegaly") {
-                $kuschnirRes = "II";
-            } else if ($params["data"]["symptoms"] != "chf" && $params["data"]["ecg"] == "abnormal" && $params["data"]["xray"] == "normal") {
-                $kuschnirRes = "I";
-            } else if ($params["data"]["symptoms"] != "chf" && $params["data"]["ecg"] == "normal" && $params["data"]["xray"] == "normal") {
-                $kuschnirRes = "0";
+            // Calculate the result for the different classifications
+            $classifications = Classifier::classify($params["data"]);
+            if(!empty($classifications)) {
+                $kuschnirRes = $classifications["kuschnir"];
+                $brazilianRes = $classifications["brazilian"];
+                $latinAmericanRes = $classifications["latinAmerican"];
+                $sbcRes = $classifications["sbc"];
             } else {
-                $kuschnirRes = "<p class='text-red-600'>Cannot determine which classification based on the retrieved inputs.</p>";
+                echo "<p class='text-center font-semibold text-red-600'>Something unexpected ocurred while classifiyng data. Please try again.</p>";
+                exit();
             }
+            
 
             echo <<<EOT
             <table class="w-full border-collapse border border-green-800 rounded-lg shadow-md">
@@ -31,6 +31,18 @@
                     <tr>
                         <td class="bg-orange-300 border border-orange-600 font-semibold p-3 text-center">Kuschnir</td>
                         <td class="bg-orange-300 border border-orange-600 font-semibold p-3 text-center">$kuschnirRes</td>
+                    </tr>
+                    <tr>
+                        <td class="bg-orange-300 border border-orange-600 font-semibold p-3 text-center">2nd Brazilian Consensus</td>
+                        <td class="bg-orange-300 border border-orange-600 font-semibold p-3 text-center">$brazilianRes</td>
+                    </tr>
+                    <tr>
+                        <td class="bg-orange-300 border border-orange-600 font-semibold p-3 text-center">Latin-American Guidelines</td>
+                        <td class="bg-orange-300 border border-orange-600 font-semibold p-3 text-center">$latinAmericanRes</td>
+                    </tr>
+                    <tr>
+                        <td class="bg-orange-300 border border-orange-600 font-semibold p-3 text-center">SBC Guidelines</td>
+                        <td class="bg-orange-300 border border-orange-600 font-semibold p-3 text-center">$sbcRes</td>
                     </tr>
                 </tbody>
             </table>
