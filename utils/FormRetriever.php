@@ -16,7 +16,10 @@
 
             // Retrieve data individually by POST
             if (filter_has_var(INPUT_POST, "symptoms")) {
-                $symptoms = filter_input(INPUT_POST, "symptoms"); 
+                $symptoms = filter_input(INPUT_POST, "symptoms", FILTER_DEFAULT, FILTER_REQUIRE_ARRAY);
+                if (!$symptoms) {
+                    $symptoms = []; 
+                }
             }
         
             if (filter_has_var(INPUT_POST, "ecg")) {
@@ -27,8 +30,8 @@
                 $xray = filter_input(INPUT_POST, "xray"); 
             }
             
-            // Check if all the data was collected
-            if (!empty($symptoms) && !empty($ecg) && !empty($xray)) { 
+            // Check if all the needed data was collected
+            if (!empty($ecg) && !empty($xray)) { 
                 $dataRetrieved["symptoms"] = $symptoms;
                 $dataRetrieved["ecg"] = $ecg;
                 $dataRetrieved["xray"] = $xray;

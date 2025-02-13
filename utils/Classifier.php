@@ -16,6 +16,7 @@
 
             // Create the classifications array
             $classifications = [];
+            var_dump($params);
 
             // Not implemented yet
             $classifications["brazilian"] = "<p class='text-red-600'>Cannot determine which classification based on the retrieved inputs.</p>";
