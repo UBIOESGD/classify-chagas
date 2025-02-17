@@ -1,19 +1,19 @@
 <div class="container toggable mx-auto mt-10 p-6 bg-gray-100 rounded-lg shadow-md max-w-lg">
     <h2 class="text-black-800 text-2xl font-bold mb-4 text-center">Classification form</h2>
     <form action="index.php" method="POST" class="space-y-4">
-        <div>
+        <div id="symptoms">
             <label id="marker" class="block font-semibold text-black-800 pb-2">Symptoms:</label>    
             <div class="grid grid-cols-2 gap-2">
-                <label><input type="checkbox" name="symptoms[]" value="dizziness"> Dizziness</label>
-                <label><input type="checkbox" name="symptoms[]" value="syncope"> Syncope</label>
-                <label><input type="checkbox" name="symptoms[]" value="palpitations"> Palpitations</label>
-                <label><input type="checkbox" name="symptoms[]" value="edema"> Peripheral Edema (CHF)</label>
-                <label><input type="checkbox" name="symptoms[]" value="wheezings"> Wheezings (CHF)</label>
-                <label><input type="checkbox" name="symptoms[]" value="fatigue"> Fatigue (CHF)</label>
-                <label><input type="checkbox" name="symptoms[]" value="distention"> Abdominal Distention (CHF)</label>
-                <label><input type="checkbox" name="symptoms[]" value="weightgain"> Weight Gain (CHF)</label>
-                <label><input type="checkbox" name="symptoms[]" value="dyspnea"> Dyspnea (CHF)</label>
-                <label><input type="checkbox" name="symptoms[]" value="chestpain"> Chest Pain</label>
+                <label><input type="checkbox" name="symptoms[]" value="no-chf"> Dizziness</label>
+                <label><input type="checkbox" name="symptoms[]" value="no-chf"> Syncope</label>
+                <label><input type="checkbox" name="symptoms[]" value="no-chf"> Palpitations</label>
+                <label><input type="checkbox" name="symptoms[]" value="chf"> Peripheral Edema (CHF)</label>
+                <label><input type="checkbox" name="symptoms[]" value="chf"> Wheezings (CHF)</label>
+                <label><input type="checkbox" name="symptoms[]" value="chf"> Fatigue (CHF)</label>
+                <label><input type="checkbox" name="symptoms[]" value="chf"> Abdominal Distention (CHF)</label>
+                <label><input type="checkbox" name="symptoms[]" value="chf"> Weight Gain (CHF)</label>
+                <label><input type="checkbox" name="symptoms[]" value="chf"> Dyspnea (CHF)</label>
+                <label><input type="checkbox" name="symptoms[]" value="no-chf"> Chest Pain</label>
             </div>
         </div>
         <div>

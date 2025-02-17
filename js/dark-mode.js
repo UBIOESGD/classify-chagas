@@ -9,7 +9,6 @@
     const toggable = document.querySelectorAll(".toggable"); // all div toggable elements for dark mode
     const labels = document.querySelectorAll("label"); // all label elements for dark mode
     const labelMarkers = document.querySelectorAll("#marker"); // all marker label elements for dark mode
-    const selects = document.querySelectorAll("select"); // all select elements for dark mode
 
     /**
      * Function that toggles the current theme from light to dark or viceversa.
@@ -32,9 +31,6 @@
         labelMarkers.forEach((labelMarker) => {
             labelMarker.classList = isDark ? "block font-semibold text-black-800 pb-2" : "block font-semibold text-black-800 pb-2";
         })
-        selects.forEach((select) => {
-            select.classList = isDark ? "w-full p-2 border border-orange-800 rounded" : "w-full p-2 border border-orange-400 rounded";
-        });
         localStorage.setItem('theme', isDark ? 'dark' : 'light'); // save the preference into localstorage, if isDark = true, dark if not, lightS
     }
 
