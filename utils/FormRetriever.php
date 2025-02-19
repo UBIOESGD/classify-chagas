@@ -29,12 +29,22 @@
             if (filter_has_var(INPUT_POST, "xray")) {
                 $xray = filter_input(INPUT_POST, "xray"); 
             }
+
+            if (filter_has_var(INPUT_POST, "nyha")) {
+                $nyha = filter_input(INPUT_POST, "nyha");
+            }
+
+            if (filter_has_var(INPUT_POST, "lvef")) {
+                $lvef = filter_input(INPUT_POST, "lvef");
+            }
             
             // Check if all the needed data was collected
             if (!empty($ecg) && !empty($xray)) { 
                 $dataRetrieved["symptoms"] = $symptoms;
                 $dataRetrieved["ecg"] = $ecg;
                 $dataRetrieved["xray"] = $xray;
+                $dataRetrieved["nyha"] = $nyha;
+                $dataRetrieved["lvef"] = $lvef;
             }
 
             return $dataRetrieved;

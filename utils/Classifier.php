@@ -19,12 +19,19 @@
             // var_dump($params);
 
             // Not implemented yet
-            $classifications["brazilian"] = "<p class='text-red-600'>Cannot determine which classification based on the retrieved inputs.</p>";
             $classifications["latinAmerican"] = "<p class='text-red-600'>Cannot determine which classification based on the retrieved inputs.</p>";
             $classifications["sbc"] = "<p class='text-red-600'>Cannot determine which classification based on the retrieved inputs.</p>";
 
             // Aux attributes
             $hasCHF = isset($params["symptoms"]) && in_array("chf", $params["symptoms"]); // detects if at least one symptom is "chf"
+
+            if ($hasCHF && isset($params["nyha"]) && !empty($params["nyha"])) { // classificates into advanced or compensated CHF for Brazilian classification 
+                if ($params["nyha"] == "nyha4") {
+                    $CHFtype = "advanced";
+                } else {
+                    $CHFtype = "compensated";
+                }
+            }
 
             // Kuschnir classification
             if ($hasCHF) {
@@ -37,6 +44,21 @@
                 $classifications["kuschnir"] = "0";
             } else {
                 $classifications["kuschnir"] = "<p class='text-red-600'>Cannot determine which classification based on the retrieved inputs.</p>";
+            }
+
+            // Brazilian classification
+            if ($hasCHF && $CHFtype == "advanced" && $params["ecg"] == "abnormal") {
+                $classifications["brazilian"] = "D";
+            } else if ($hasCHF && $CHFtype == "compensated" && $params["ecg"] == "abnormal") {
+                $classifications["brazilian"] = "C";
+            } else if (!$hasCHF && $params["ecg"] == "abnormal" && intval($params["lvef"]) < 45) {
+                $classifications["brazilian"] = "B2";
+            } else if (!$hasCHF && $params["ecg"] == "abnormal" && intval($params["lvef"]) > 45) {
+                $classifications["brazilian"] = "B1";
+            } else if (!$hasCHF && $params["ecg"] == "abnormal") {
+                $classifications["brazilian"] = "A";
+            } else {
+                $classifications["brazilian"] = "<p class='text-red-600'>Cannot determine which classification based on the retrieved inputs.</p>";
             }
 
             return $classifications; // return

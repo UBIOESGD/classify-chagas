@@ -31,7 +31,7 @@
         labelMarkers.forEach((labelMarker) => {
             labelMarker.classList = isDark ? "block font-semibold text-black-800 pb-2" : "block font-semibold text-black-800 pb-2";
         })
-        localStorage.setItem('theme', isDark ? 'dark' : 'light'); // save the preference into localstorage, if isDark = true, dark if not, lightS
+        localStorage.setItem('theme', isDark ? 'dark' : 'light'); // save the preference into localstorage, if isDark = true, dark if not, light
     }
 
     // When the page is loaded, we apply the saved theme from localstorage

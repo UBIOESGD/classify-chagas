@@ -32,6 +32,10 @@
                 <option value="cardiomegaly">Mild/Moderate cardiomegaly</option>
             </select>
         </div>
+        <div>
+            <label for="lvef" id="marker" class="block font-semibold text-black-800 pb-2">LVEF (%)</label>
+            <input type="number" class="w-full p-2 border border-orange-400 rounded" placeholder="Enter LVEF% (1-100)" min="1" max="100" />
+        </div>
         <div class="pt-3">
             <input type="hidden" id="action" name="action" value="classificationSubmit" />
             <button type="submit" class="w-full bg-orange-600 text-white p-2 rounded hover:bg-orange-700">Send</button>
