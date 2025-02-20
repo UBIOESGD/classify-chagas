@@ -16,7 +16,7 @@
 
             // Create the classifications array
             $classifications = [];
-            // var_dump($params);
+            //var_dump($params);
 
             // Not implemented yet
             $classifications["latinAmerican"] = "<p class='text-red-600'>Cannot determine which classification based on the retrieved inputs.</p>";
@@ -47,20 +47,23 @@
             }
 
             // Brazilian classification
-            if ($hasCHF && $CHFtype == "advanced" && $params["ecg"] == "abnormal") {
+            if ($hasCHF && $CHFtype == "advanced" && $params["ecg"] == "abnormal" && $params["ecocardio"] == "abnormal") {
                 $classifications["brazilian"] = "D";
-            } else if ($hasCHF && $CHFtype == "compensated" && $params["ecg"] == "abnormal") {
+            } else if ($hasCHF && $CHFtype == "compensated" && $params["ecg"] == "abnormal" && $params["ecocardio"] == "abnormal") {
                 $classifications["brazilian"] = "C";
-            } else if (!$hasCHF && $params["ecg"] == "abnormal" && intval($params["lvef"]) < 45) {
-                $classifications["brazilian"] = "B2";
-            } else if (!$hasCHF && $params["ecg"] == "abnormal" && intval($params["lvef"]) > 45) {
-                $classifications["brazilian"] = "B1";
-            } else if (!$hasCHF && $params["ecg"] == "abnormal") {
+            } else if (!$hasCHF && $params["ecg"] == "abnormal" && !empty($params["lvef"])) {
+                if (intval($params["lvef"]) < 45) {
+                    $classifications["brazilian"] = "B2";
+                } else {
+                    $classifications["brazilian"] = "B1";
+                }
+            } else if (!$hasCHF && $params["ecg"] == "abnormal" && empty($params["lvef"]) && $params["ecocardio"] == "normal") {
                 $classifications["brazilian"] = "A";
             } else {
                 $classifications["brazilian"] = "<p class='text-red-600'>Cannot determine which classification based on the retrieved inputs.</p>";
             }
-
+            
+            
             return $classifications; // return
 
         }

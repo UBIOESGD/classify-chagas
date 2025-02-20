@@ -33,8 +33,16 @@
             </select>
         </div>
         <div>
+            <label for="ecocardio" id="marker" class="block font-semibold text-black-800 pb-2">Ecocardiography:</label>
+            <select id="ecocardio" name="ecocardio" required class="w-full p-2 border border-orange-400 rounded">
+                <option disabled selected value>-- select an option --</option>
+                <option value="normal">Normal</option>
+                <option value="abnormal">Abnormal</option>
+            </select>
+        </div>
+        <div>
             <label for="lvef" id="marker" class="block font-semibold text-black-800 pb-2">LVEF (%)</label>
-            <input type="number" class="w-full p-2 border border-orange-400 rounded" placeholder="Enter LVEF% (1-100)" min="1" max="100" />
+            <input type="number" name="lvef" class="w-full p-2 border border-orange-400 rounded bg-gray-200" placeholder="Enter LVEF% (1-100)" min="1" max="100" />
         </div>
         <div class="pt-3">
             <input type="hidden" id="action" name="action" value="classificationSubmit" />

@@ -60,6 +60,8 @@ require_once "utils/FormRetriever.php";
          * Retrieves the data from the form and shows the results component.
          */
         public function classificationSubmit(){
+            // var_dump($_POST);
+            // exit;
             $params["data"] = FormRetriever::getData();
             $this->view->show("results.php", $params);
         } 
