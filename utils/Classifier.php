@@ -19,8 +19,8 @@
             //var_dump($params);
 
             // Not implemented yet
-            $classifications["latinAmerican"] = "<p class='text-red-600'>Cannot determine which classification based on the retrieved inputs.</p>";
-            $classifications["sbc"] = "<p class='text-red-600'>Cannot determine which classification based on the retrieved inputs.</p>";
+            $classifications["latinAmerican"] = "<p class='text-red-600'>Not implemented yet.</p>";
+            $classifications["sbc"] = "<p class='text-red-600'>Not implemented yet.</p>";
 
             // Aux attributes
             $hasCHF = isset($params["symptoms"]) && in_array("chf", $params["symptoms"]); // detects if at least one symptom is "chf"
@@ -51,20 +51,20 @@
                 $classifications["brazilian"] = "D";
             } else if ($hasCHF && $CHFtype == "compensated" && $params["ecg"] == "abnormal" && $params["ecocardio"] == "abnormal") {
                 $classifications["brazilian"] = "C";
-            } else if (!$hasCHF && $params["ecg"] == "abnormal" && !empty($params["lvef"])) {
+            } else if (!$hasCHF && $params["ecg"] == "abnormal" && $params["ecocardio"] == "abnormal" && !empty($params["lvef"])) {
                 if (intval($params["lvef"]) < 45) {
                     $classifications["brazilian"] = "B2";
                 } else {
                     $classifications["brazilian"] = "B1";
                 }
-            } else if (!$hasCHF && $params["ecg"] == "abnormal" && empty($params["lvef"]) && $params["ecocardio"] == "normal") {
+            } else if (!$hasCHF && $params["ecg"] == "abnormal" && $params["ecocardio"] == "normal") {
                 $classifications["brazilian"] = "A";
             } else {
                 $classifications["brazilian"] = "<p class='text-red-600'>Cannot determine which classification based on the retrieved inputs.</p>";
             }
             
             
-            return $classifications; // return
+            return $classifications; // return the classifications
 
         }
 

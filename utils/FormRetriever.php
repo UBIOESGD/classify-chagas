@@ -42,15 +42,13 @@
                 $lvef = filter_input(INPUT_POST, "lvef");
             }
             
-            // Check if all the needed data was collected
-            if (!empty($ecg) && !empty($xray) && !empty($ecocardio)) { 
-                $dataRetrieved["symptoms"] = $symptoms;
-                $dataRetrieved["ecg"] = $ecg;
-                $dataRetrieved["xray"] = $xray;
-                $dataRetrieved["nyha"] = $nyha;
-                $dataRetrieved["ecocardio"] = $ecocardio;
-                $dataRetrieved["lvef"] = $lvef;
-            }
+            // Assign the retrieved data to the params
+            $dataRetrieved["symptoms"] = $symptoms;
+            $dataRetrieved["ecg"] = $ecg;
+            $dataRetrieved["xray"] = $xray;
+            $dataRetrieved["nyha"] = $nyha;
+            $dataRetrieved["ecocardio"] = $ecocardio;
+            $dataRetrieved["lvef"] = $lvef;
 
             return $dataRetrieved;
 

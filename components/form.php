@@ -1,5 +1,8 @@
 <div class="container toggable mx-auto mt-10 p-6 bg-gray-100 rounded-lg shadow-md max-w-lg">
     <h2 class="text-black-800 text-2xl font-bold mb-4 text-center">Classification form</h2>
+    <div>
+        <p class="text-black-800 mt-6 mb-6 font-bold">* If any of the next inputs were not performed/does not exist data for them, leave them blank.</p>
+    </div>
     <form action="index.php" method="POST" class="space-y-4">
         <div id="symptoms">
             <label id="marker" class="block font-semibold text-black-800 pb-2">Symptoms:</label>    
@@ -18,7 +21,7 @@
         </div>
         <div>
             <label for="ecg" id="marker" class="block font-semibold text-black-800 pb-2">ECG:</label>
-            <select id="ecg" name="ecg" required class="w-full p-2 border border-orange-400 rounded">
+            <select id="ecg" name="ecg" class="w-full p-2 border border-orange-400 rounded">
                 <option disabled selected value>-- select an option --</option>
                 <option value="normal">Normal</option>
                 <option value="abnormal">Abnormal</option>
@@ -26,7 +29,7 @@
         </div>
         <div>
             <label for="xray" id="marker" class="block font-semibold text-black-800 pb-2">X-Ray:</label>
-            <select id="xray" name="xray" required class="w-full p-2 border border-orange-400 rounded">
+            <select id="xray" name="xray" class="w-full p-2 border border-orange-400 rounded">
                 <option disabled selected value>-- select an option --</option>
                 <option value="normal">Normal</option>
                 <option value="cardiomegaly">Mild/Moderate cardiomegaly</option>
@@ -34,7 +37,7 @@
         </div>
         <div>
             <label for="ecocardio" id="marker" class="block font-semibold text-black-800 pb-2">Ecocardiography:</label>
-            <select id="ecocardio" name="ecocardio" required class="w-full p-2 border border-orange-400 rounded">
+            <select id="ecocardio" name="ecocardio" class="w-full p-2 border border-orange-400 rounded">
                 <option disabled selected value>-- select an option --</option>
                 <option value="normal">Normal</option>
                 <option value="abnormal">Abnormal</option>
