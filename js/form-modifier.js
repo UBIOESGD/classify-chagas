@@ -30,7 +30,7 @@
             nyhaFieldContainer = document.createElement("div");
             nyhaFieldContainer.innerHTML = `
                 <label for="nyha" class="block font-semibold text-black-800 pb-2">NYHA:</label>
-                <select id="nyha" name="nyha" required class="w-full p-2 border border-orange-400 rounded">
+                <select id="nyha" name="nyha" class="w-full p-2 border border-orange-400 rounded">
                     <option disabled selected value>-- select an option --</option>
                     <option value="nyha1">Without any restrictions for physical activity.</option>
                     <option value="nyha2">Light restriction/s for physical activity.</option>
