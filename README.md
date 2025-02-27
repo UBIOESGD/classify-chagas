@@ -2,9 +2,9 @@
 A simple web application for classifying and managing variables related to Chagas disease according to the Kuschnir, Brazilian, Latin-American, and SBC classifications. Developed in PHP and JS, it presents a questionnaire format that displays the "severity" level for each classification based on user inputs.
 
 ## Usage
-To use and test this project, you will need to first clone this repo into your directory of choice and make sure your PWD is in the root of **/chagas-tool**. Make sure you have also installed Docker, as it is not mandatory, but it will make the process easier. If everything is completed, you can follow these steps:
+To use and test this app, you will need to first clone this repo into your directory of choice and make sure your PWD is in the root of **/chagas-tool**. Make sure you have also installed Docker, as it is not mandatory, but it will make the process easier. If everything is completed, you can follow these steps:
 
-> **1.- Create a Docker image using the *dockerfile* (if you don't want to use docker, skip this step)**
+> **1.- Create a Docker image using the *dockerfile* (if you don't want to use Docker, skip this step)**
 >
 >> docker build -t chagas-tool-image
 >
