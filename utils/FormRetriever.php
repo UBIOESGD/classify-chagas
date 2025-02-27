@@ -23,7 +23,10 @@
             }
         
             if (filter_has_var(INPUT_POST, "ecg")) {
-                $ecg = filter_input(INPUT_POST, "ecg"); 
+                $ecg = filter_input(INPUT_POST, "ecg", FILTER_DEFAULT, FILTER_REQUIRE_ARRAY); 
+                if (!$ecg) {
+                    $ecg = [];
+                }
             }
 
             if (filter_has_var(INPUT_POST, "xray")) {
