@@ -1,7 +1,7 @@
 // SCRIPT FOR DARK MODE FUNCTIONALITY
 
     // Document attributes
-    const button = document.getElementById('theme-toggle');
+    const buttons = document.querySelectorAll('.theme-toggle');
     const icon = document.getElementById('theme-icon');
     const text = document.getElementById('theme-text');
     const html = document.documentElement;
@@ -19,8 +19,10 @@
     function toggleTheme(isDark) {
         html.classList.toggle('dark', isDark); // we toggle dark class
         icon.textContent = isDark ? '🌙' : '☀️';
-        text.textContent = isDark ? 'Night' : 'Day';
-        button.classList = isDark ? "flex items-center gap-2 px-4 py-2 rounded-full dark text-white bg-gray-800" : "flex items-center gap-2 px-4 py-2 rounded-full bg-blue-400";
+        text.textContent = isDark ? 'Mode' : 'Mode';
+        buttons.forEach(button => {
+            button.classList = isDark ? "block text-center text-white dark py-2 px-6 bg-gray-800 rounded-lg transition duration-300 hover:ring-2 hover:ring-blue-300 hover:scale-105" : "block text-center text-white py-2 px-6 bg-blue-500 rounded-lg transition duration-300 hover:ring-2 hover:ring-blue-300 hover:scale-105";
+        }) 
         body.classList = isDark ? "bg-gray-800" : "bg-white text-gray-900";
         toggable.forEach((element) => { // for each toggable element, change class
             element.classList = isDark ? "container toggable mx-auto mt-10 p-6 bg-gray-400 rounded-lg shadow-md max-w-lg" : "container toggable mx-auto mt-10 p-6 bg-gray-100 rounded-lg shadow-md max-w-lg";
@@ -42,8 +44,11 @@
     });
 
     // When the day/night button is clicked, we modify our preferences and toggle theme again
-    button.addEventListener('click', () => {
-        const isDark = html.classList.contains('dark');
-        toggleTheme(!isDark);  // we toggle the opposite theme
-    });
+    buttons.forEach(button => {
+        button.addEventListener('click', () => {
+            const isDark = html.classList.contains('dark');
+            toggleTheme(!isDark);  // we toggle the opposite theme
+        });
+    })
+    
 
