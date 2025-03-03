@@ -19,7 +19,6 @@
             //var_dump($params);
 
             // Not implemented yet
-            $classifications["latinAmerican"] = "<p class='text-red-600'>Not implemented yet.</p>";
             $classifications["sbc"] = "<p class='text-red-600'>Not implemented yet.</p>";
 
             // AUX ATTRIBUTES
@@ -71,6 +70,21 @@
                 $classifications["brazilian"] = "A";
             } else {
                 $classifications["brazilian"] = "<p class='text-red-600'>Cannot determine which classification based on the retrieved inputs.</p>";
+            }
+
+            // Latin-American classification
+            if (!$hasCHF && !$ecgFindings && $params["ecocardio"] == "normal" && $params["xray"] == "normal") {
+                $classifications["latinAmerican"] = "A";
+            } else if (!$hasCHF && $ecgFindings && $params["ecocardio"] == "abnormal" && $params["lvef"] >= 45) {
+                $classifications["latinAmerican"] = "B1";
+            } else if (!$hasCHF && $ecgFindings && $params["lvef"] < 45) {
+                $classifications["latinAmerican"] = "B2";
+            } else if ($hasCHF && $CHFtype == "compensated" && $ecgFindings && $params["ecocardio"] == "abnormal") {
+                $classifications["latinAmerican"] = "C";
+            } else if ($hasCHF && $CHFtype == "advanced" && $ecgFindings && $params["ecocardio"] == "abnormal") {
+                $classifications["latinAmerican"] = "D";
+            } else {
+                $classifications["latinAmerican"] = "<p class='text-red-600'>Cannot determine which classification based on the retrieved inputs.</p>";
             }
             
             
