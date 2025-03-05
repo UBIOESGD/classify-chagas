@@ -38,6 +38,11 @@ function toggleTheme(isDark) {
 
     body.className = isDark ? "bg-gray-900" : "bg-white";
 
+    const aboutParagraphs = document.querySelectorAll(".about");
+    aboutParagraphs.forEach(p => {
+        p.className = isDark ? "about text-white" : "about text-black-800";
+    })
+
     toggable.forEach(element => {
         element.className = isDark ? 
             "container toggable mx-auto mt-10 p-6 bg-gray-800 rounded-lg shadow-md max-w-lg" :
