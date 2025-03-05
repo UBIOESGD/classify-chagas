@@ -8,6 +8,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="js/dark-mode.js"></script>
     <script defer src="js/form-modifier.js"></script>
+    <script src="path/to/dark-mode.js"></script>
 </head>
 <body class="bg-white text-gray-900">
     

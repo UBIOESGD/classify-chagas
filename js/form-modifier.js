@@ -27,18 +27,36 @@ document.addEventListener("DOMContentLoaded", function () {
     function addNYHAField() {
         if (nyhaFieldContainer) return; 
         nyhaFieldContainer = document.createElement("div");
-        nyhaFieldContainer.innerHTML = `
-            <div class="form-container bg-white p-4 rounded-md shadow">
-                <label for="nyha" id="marker" class="block font-semibold text-gray-800 mb-2">NYHA:</label>
-                <select id="nyha" name="nyha" class="form-element w-full p-2 border border-orange-400 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-orange-300 dark:text-white">
-                    <option disabled selected value>-- select an option --</option>
-                    <option value="nyha1">Without any restrictions for physical activity.</option>
-                    <option value="nyha2">Light restriction/s for physical activity.</option>
-                    <option value="nyha3">Heavy restriction/s for physical activity.</option>
-                    <option value="nyha4">Total inability to maintain physical activity of any kind.</option>
-                </select>
-            </div>
-        `;
+        
+        // Use window.getCurrentTheme() to determine current theme
+        const isDark = window.getCurrentTheme ? window.getCurrentTheme() : false;
+        
+        // Adds the same classes as other form containers for consistent styling
+        nyhaFieldContainer.className = isDark 
+            ? "form-container bg-gray-700 p-4 rounded-md shadow" 
+            : "form-container bg-white p-4 rounded-md shadow";
+        
+        nyhaFieldContainer.innerHTML = isDark ? `
+            <label for="nyha" id="marker" class="block font-bold text-orange-400 underline pb-2">NYHA:</label>
+            <select id="nyha" name="nyha" class="w-full p-2 border rounded bg-gray-50">
+                <option disabled selected value>-- select an option --</option>
+                <option value="nyha1">Without any restrictions for physical activity.</option>
+                <option value="nyha2">Light restriction/s for physical activity.</option>
+                <option value="nyha3">Heavy restriction/s for physical activity.</option>
+                <option value="nyha4">Total inability to maintain physical activity of any kind.</option>
+            </select>
+        `: 
+            `
+            <label for="nyha" id="marker" class="block font-bold text-orange-600 underline pb-2">NYHA:</label>
+            <select id="nyha" name="nyha" class="w-full p-2 border rounded bg-gray-50">
+                <option disabled selected value>-- select an option --</option>
+                <option value="nyha1">Without any restrictions for physical activity.</option>
+                <option value="nyha2">Light restriction/s for physical activity.</option>
+                <option value="nyha3">Heavy restriction/s for physical activity.</option>
+                <option value="nyha4">Total inability to maintain physical activity of any kind.</option>
+            </select>
+            `
+        ;
         symptomsDiv.insertAdjacentElement("afterend", nyhaFieldContainer);
     }
 
