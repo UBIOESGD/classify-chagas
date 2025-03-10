@@ -6,9 +6,7 @@
     <link rel="icon" type="image/png" href="public/notfound.png" >
     <title>Chagas Harmonization Tool</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script defer src="js/dark-mode.js"></script>
-    <script defer src="js/form-modifier.js"></script>
-    <script src="path/to/dark-mode.js"></script>
+    <script defer src="js/script.js"></script>
 </head>
 <body class="bg-white text-gray-900">
     
