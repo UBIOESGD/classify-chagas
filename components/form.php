@@ -27,13 +27,13 @@
                 <label class="flex items-center space-x-2"><input type="checkbox" name="ecg[]" value="sinus-node" class="accent-orange-500"> <span>Sinus node dysfunction</span></label>
                 <label class="flex items-center space-x-2"><input type="checkbox" name="ecg[]" value="af" class="accent-orange-500"> <span>Atrial fibrillation</span></label>
                 <label class="flex items-center space-x-2"><input type="checkbox" name="ecg[]" value="ves" class="accent-orange-500"> <span>Polymorphic/repetitive ventricular extrasystoles</span></label>
-                <label class="flex items-center space-x-2"><input type="checkbox" name="ecg[]" value="nsvt"> Non-sustained ventricular tachycardia (NSVT)</label>
-                <label class="flex items-center space-x-2"><input type="checkbox" name="ecg[]" value="avb"> Complete/2nd degree atrioventricular block (AVB)</label>
-                <label class="flex items-center space-x-2"><input type="checkbox" name="ecg[]" value="rbbb"> Complete right bundle branch block (RBBB)</label>
-                <label class="flex items-center space-x-2"><input type="checkbox" name="ecg[]" value="lbbb"> Left bundle branch block (LBBB)</label>
-                <label class="flex items-center space-x-2"><input type="checkbox" name="ecg[]" value="t-changes"> ST-T changes</label>
-                <label class="flex items-center space-x-2"><input type="checkbox" name="ecg[]" value="inactive-zones"> Electrically inactive zones</label>
-                <label class="flex items-center space-x-2"><input type="checkbox" name="ecg[]" value="others"> Others</label>
+                <label class="flex items-center space-x-2"><input type="checkbox" name="ecg[]" value="nsvt" class="accent-orange-500"> Non-sustained ventricular tachycardia (NSVT)</label>
+                <label class="flex items-center space-x-2"><input type="checkbox" name="ecg[]" value="avb" class="accent-orange-500"> Complete/2nd degree atrioventricular block (AVB)</label>
+                <label class="flex items-center space-x-2"><input type="checkbox" name="ecg[]" value="rbbb" class="accent-orange-500"> Complete right bundle branch block (RBBB)</label>
+                <label class="flex items-center space-x-2"><input type="checkbox" name="ecg[]" value="lbbb" class="accent-orange-500"> Left bundle branch block (LBBB)</label>
+                <label class="flex items-center space-x-2"><input type="checkbox" name="ecg[]" value="t-changes" class="accent-orange-500"> ST-T changes</label>
+                <label class="flex items-center space-x-2"><input type="checkbox" name="ecg[]" value="inactive-zones" class="accent-orange-500"> Electrically inactive zones</label>
+                <label class="flex items-center space-x-2"><input type="checkbox" name="ecg[]" value="others" class="accent-orange-500"> Others</label>
             </div>
         </div>
 
