@@ -1,5 +1,5 @@
 <div class="container toggable mx-auto mt-10 p-6 bg-gray-100 rounded-lg shadow-md max-w-lg">
-    <h2 class="text-black-800 text-2xl text-center font-bold mb-5">Results</h2>
+    <h2 class="text-orange-600 text-3xl font-extrabold mb-4 text-center">Results</h2>
 
     <?php
         require_once("utils/Classifier.php");

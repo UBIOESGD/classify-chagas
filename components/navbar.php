@@ -4,30 +4,67 @@
             <img src="public/notfound.png" alt="Logo" class="h-10 w-10 rounded-lg shadow-md">
             <span class="hidden md:inline">Chagas Harmonization Tool</span>
         </a>
-        
+       
         <div class="md:hidden">
             <button id="menu-toggle" class="text-white text-2xl focus:outline-none">☰</button>
         </div>
-        
+       
         <div id="menu" class="hidden md:flex items-center gap-4">
             <a href="index.php?action=showForm" class="px-5 py-2 text-white font-semibold rounded-lg transition hover:bg-orange-500/80 hover:scale-105">Classification</a>
             <a href="index.php?action=about" class="px-5 py-2 text-white font-semibold rounded-lg transition hover:bg-orange-500/80 hover:scale-105">About</a>
+            
             <button class="theme-toggle flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500 shadow-md text-white font-semibold transition hover:ring-2 hover:ring-blue-300 hover:scale-105">
                 <span id="theme-icon">☀️</span>
                 <span id="theme-text"> Mode</span>
             </button>
+
+            <div class="relative">
+                <select id="language-selector" class="appearance-none bg-gray-500 text-white text-sm font-semibold py-2 pl-3 pr-8 rounded-lg shadow-md cursor-pointer transition hover:ring-2 hover:ring-gray-700 hover:scale-105 focus:outline-none">
+                    <option value="en" selected>EN</option>
+                    <option value="es">ES</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-white">
+                    <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                        <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
+                    </svg>
+                </div>
+            </div>
+
         </div>
     </div>
-    
+   
     <div id="mobile-menu" class="hidden md:hidden flex flex-col mt-4 bg-orange-700 p-3 rounded-lg shadow-lg">
+
         <a href="index.php?action=showForm" class="block text-center text-white py-2 rounded-lg transition hover:bg-orange-500/80 hover:scale-105">Classification</a>
         <a href="index.php?action=about" class="block text-center text-white py-2 rounded-lg transition hover:bg-orange-500/80 hover:scale-105">About</a>
+        
         <button class="theme-toggle text-center text-white py-2 px-4 bg-blue-500 rounded-lg transition hover:ring-2 hover:ring-blue-300 hover:scale-105">☀️ Mode</button>
+
+        <div class="relative my-2 mx-auto w-full max-w-[120px]">
+            <select id="mobile-language-selector" class="w-full appearance-none bg-gray-500 text-white text-center text-sm font-semibold py-2 px-4 rounded-lg shadow-md cursor-pointer transition hover:ring-2 hover:ring-gray-700 hover:scale-105 focus:outline-none">
+                <option value="en" selected>EN</option>
+                <option value="es">ES</option>
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-white">
+                <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                    <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
+                </svg>
+            </div>
+        </div>
+
     </div>
 </nav>
-
 <script>
     document.getElementById('menu-toggle').addEventListener('click', function () {
         document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    // Sync both language selectors
+    document.getElementById('language-selector').addEventListener('change', function() {
+        document.getElementById('mobile-language-selector').value = this.value;
+    });
+    
+    document.getElementById('mobile-language-selector').addEventListener('change', function() {
+        document.getElementById('language-selector').value = this.value;
     });
 </script>

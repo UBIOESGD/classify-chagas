@@ -41,6 +41,7 @@
                 <label class="block items-center"><input type="checkbox" name="ecg[]" value="lafb" class="accent-orange-500"> Upper anterior fascicular block (LAFB)</label>
                 <label class="block items-center"><input type="checkbox" name="ecg[]" value="no-t-changes" class="accent-orange-500"> Non-specific ST-T changes</label>
                 <label class="block items-center"><input type="checkbox" name="ecg[]" value="low-voltage" class="accent-orange-500"> Low voltage</label>
+                <label class="block items-center"><input type="checkbox" name="ecg[]" value="complex-arr" class="accent-orange-500"> Complex ventricular arrythmias</label>
             </div>
         </div>
 

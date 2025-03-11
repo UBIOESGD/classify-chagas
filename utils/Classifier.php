@@ -39,12 +39,10 @@
             $ecgFindings = isset($params["ecg"]) && !empty($params["ecg"]) && !$hasNormalEcg;
 
             // Define which ECG findings are not suggestive for CCC
-            $nonSuggestiveEcgFindings = ["sinus-brad", "inactive-zones", "irbb", "lafb", "no-t-changes", "low-voltage"];
-
+            $nonSuggestiveEcgFindings = ["sinus-brad", "inactive-zones", "irbb", "lafb", "no-t-changes", "low-voltage", "complex-arr"];
             if ($ecgFindings) {
-                // Check if any of the ECG findings are suggestive (not in the non-suggestive list)
-                $suggestiveEcg = false;
-                foreach ($params["ecg"] as $finding) {
+                $suggestiveEcg = false; 
+                foreach ($params["ecg"] as $finding) { // check if any of the ECG findings are suggestive (not in the non-suggestive list)
                     if (!in_array($finding, $nonSuggestiveEcgFindings)) {
                         $suggestiveEcg = true;
                         break;
@@ -68,9 +66,9 @@
             }
 
             // Brazilian classification
-            if ($hasCHF && isset($CHFtype) && $CHFtype == "advanced" && $ecgFindings && $suggestiveEcg && $params["ecocardio"] == "abnormal") {
+            if ($hasCHF && isset($CHFtype) && $CHFtype == "advanced" && $ecgFindings && $suggestiveEcg) {
                 $classifications["brazilian"] = "D";
-            } else if ($hasCHF && isset($CHFtype) && $CHFtype == "compensated" && $ecgFindings && $suggestiveEcg && $params["ecocardio"] == "abnormal") {
+            } else if ($hasCHF && isset($CHFtype) && $CHFtype == "compensated" && $ecgFindings && $suggestiveEcg) {
                 $classifications["brazilian"] = "C";
             } else if (!$hasCHF && $ecgFindings && $suggestiveEcg && $params["ecocardio"] == "abnormal" && !empty($params["lvef"])) {
                 if (intval($params["lvef"]) < 45) {
