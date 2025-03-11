@@ -44,6 +44,10 @@
             if (filter_has_var(INPUT_POST, "lvef")) {
                 $lvef = filter_input(INPUT_POST, "lvef");
             }
+
+            if (filter_has_var(INPUT_POST, "mri")) {
+                $mri = filter_input(INPUT_POST, "mri");
+            }
             
             // Assign the retrieved data to the params
             $dataRetrieved["symptoms"] = $symptoms;
@@ -52,6 +56,7 @@
             $dataRetrieved["nyha"] = $nyha;
             $dataRetrieved["ecocardio"] = $ecocardio;
             $dataRetrieved["lvef"] = $lvef;
+            $dataRetrieved["mri"] = $mri;
 
             return $dataRetrieved;
 

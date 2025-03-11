@@ -18,16 +18,13 @@
             $classifications = [];
             //var_dump($params);
 
-            // Not implemented yet
-            $classifications["sbc"] = "<p class='text-red-600'>Not implemented yet.</p>";
-
             // AUX ATTRIBUTES
             $hasNoSymptoms = isset($params["symptoms"]) && in_array("no-symptoms", $params["symptoms"]);
             $hasNormalEcg = isset($params["ecg"]) && in_array("normal", $params["ecg"]);
 
             $hasCHF = isset($params["symptoms"]) && !$hasNoSymptoms && in_array("chf", $params["symptoms"]); // detects if at least one symptom is "chf" and "no-symptoms" is not checked
 
-            if ($hasCHF && isset($params["nyha"]) && !empty($params["nyha"])) { // classificates into advanced or compensated CHF for Brazilian classification 
+            if ($hasCHF && isset($params["nyha"]) && !empty($params["nyha"])) { // classificates into advanced or compensated CHF for Brazilian and SBC classifications 
                 if ($params["nyha"] == "nyha4") {
                     $CHFtype = "advanced";
                 } else {
@@ -35,14 +32,13 @@
                 }
             }
 
-            // Detect if there are any ECG findings and "normal" is not checked
-            $ecgFindings = isset($params["ecg"]) && !empty($params["ecg"]) && !$hasNormalEcg;
+            $ecgFindings = isset($params["ecg"]) && !empty($params["ecg"]) && !$hasNormalEcg; // detects if there are any ECG findings and "normal" is not checked
+            $hasSVT = isset($params["ecg"]) && !empty($params["ecg"]) && in_array("svt", $params["ecg"]);
 
-            // Define which ECG findings are not suggestive for CCC
-            $nonSuggestiveEcgFindings = ["sinus-brad", "inactive-zones", "irbb", "lafb", "no-t-changes", "low-voltage", "complex-arr"];
+            $nonSuggestiveEcgFindings = ["sinus-brad", "inactive-zones", "irbb", "lafb", "no-t-changes", "low-voltage", "complex-arr", "svt"]; // check if any of the ECG findings are suggestive (not in the non-suggestive list)
             if ($ecgFindings) {
                 $suggestiveEcg = false; 
-                foreach ($params["ecg"] as $finding) { // check if any of the ECG findings are suggestive (not in the non-suggestive list)
+                foreach ($params["ecg"] as $finding) { 
                     if (!in_array($finding, $nonSuggestiveEcgFindings)) {
                         $suggestiveEcg = true;
                         break;
@@ -51,6 +47,8 @@
             } else {
                 $suggestiveEcg = false;
             }
+
+            // CLASSIFICATIONS
 
             // Kuschnir classification
             if ($hasCHF) {
@@ -95,6 +93,23 @@
                 $classifications["latinAmerican"] = "D";
             } else {
                 $classifications["latinAmerican"] = "<p class='text-red-600'>Cannot determine which classification based on the retrieved inputs.</p>";
+            }
+
+            // SBC classification
+            if ($hasNormalEcg) {
+                $classifications["sbc"] = "A";
+            } else if ($hasCHF && $params["nyha"] == "nyha1" && $ecgFindings && !empty($params["lvef"])) {
+                if ($params["lvef"] >= 55) {
+                    $classifications["sbc"] = "B1";
+                } else {
+                    $classifications["sbc"] = "B2";
+                }
+            } else if ($hasCHF && isset($params["nyha"]) && $hasSVT && $params["lvef"] < 55 && $params["lvef"] > 25  && $params["mri"] == "myocardial-f") {
+                $classifications["sbc"] = "C";
+            } else if ($hasCHF && $CHFtype == "advanced" && $hasSVT && $params["lvef"] <= 25 && $params["mri"] == "myocardial-f") {
+                $classifications["sbc"] = "D";
+            } else {
+                $classifications["sbc"] = "<p class='text-red-600'>Cannot determine which classification based on the retrieved inputs.</p>";
             }
             
             

@@ -30,6 +30,7 @@
                 <label class="block items-center"><input type="checkbox" name="ecg[]" value="af" class="accent-orange-500"> <span>Atrial fibrillation</span></label>
                 <label class="block items-center"><input type="checkbox" name="ecg[]" value="ves" class="accent-orange-500"> <span>Polymorphic/repetitive ventricular extrasystoles</span></label>
                 <label class="block items-center"><input type="checkbox" name="ecg[]" value="nsvt" class="accent-orange-500"> Non-sustained ventricular tachycardia (NSVT)</label>
+                <label class="block items-center"><input type="checkbox" name="ecg[]" value="svt" class="accent-orange-500"> Sustained ventricular tachycardia (SVT)</label>
                 <label class="block items-center"><input type="checkbox" name="ecg[]" value="avb" class="accent-orange-500"> Complete/2nd degree atrioventricular block (AVB)</label>
                 <label class="block items-center"><input type="checkbox" name="ecg[]" value="rbbb" class="accent-orange-500"> Complete right bundle branch block (RBBB)</label>
                 <label class="block items-center"><input type="checkbox" name="ecg[]" value="lbbb" class="accent-orange-500"> Left bundle branch block (LBBB)</label>
@@ -41,7 +42,6 @@
                 <label class="block items-center"><input type="checkbox" name="ecg[]" value="lafb" class="accent-orange-500"> Upper anterior fascicular block (LAFB)</label>
                 <label class="block items-center"><input type="checkbox" name="ecg[]" value="no-t-changes" class="accent-orange-500"> Non-specific ST-T changes</label>
                 <label class="block items-center"><input type="checkbox" name="ecg[]" value="low-voltage" class="accent-orange-500"> Low voltage</label>
-                <label class="block items-center"><input type="checkbox" name="ecg[]" value="complex-arr" class="accent-orange-500"> Complex ventricular arrythmias</label>
             </div>
         </div>
 
@@ -66,6 +66,15 @@
         <div class="form-container bg-white p-4 rounded-md shadow">
             <label for="lvef" id="marker" class="block font-semibold text-orange-600 underline text-lg pb-2">LVEF (%):</label>
             <input type="number" name="lvef" class="w-full p-2 border border-orange-600 rounded bg-gray-50" placeholder="Enter LVEF% (1-100)" min="1" max="100">
+        </div>
+
+        <div class="form-container bg-white p-4 rounded-md shadow">
+            <label for="mri" id="marker" class="block font-semibold text-orange-600 underline text-lg pb-2">Cardiac MRI:</label>
+            <select id="mri" name="mri" class="w-full p-2 border border-orange-600 rounded bg-gray-50">
+                <option disabled selected value>-- select an option --</option>
+                <option value="normal">Normal</option>
+                <option value="myocardial-f">Myocardial fibrosis</option>
+            </select>
         </div>
 
         <div class="pt-3">
