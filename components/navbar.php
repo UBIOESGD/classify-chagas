@@ -13,9 +13,9 @@
             <a href="index.php?action=showForm" class="px-5 py-2 text-white font-semibold rounded-lg transition hover:bg-orange-500/80 hover:scale-105">Classification</a>
             <a href="index.php?action=about" class="px-5 py-2 text-white font-semibold rounded-lg transition hover:bg-orange-500/80 hover:scale-105">About</a>
             
-            <button class="theme-toggle flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500 shadow-md text-white font-semibold transition hover:ring-2 hover:ring-blue-300 hover:scale-105">
+            <button id="theme-toggle-btn" class="theme-toggle flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500 dark:bg-gray-800 shadow-md text-white font-semibold transition hover:ring-2 hover:ring-blue-300 dark:hover:ring-gray-600 hover:scale-105">
                 <span id="theme-icon">☀️</span>
-                <span id="theme-text"> Mode</span>
+                <span id="theme-text">Light Mode</span>
             </button>
 
             <div class="relative">
@@ -38,7 +38,10 @@
         <a href="index.php?action=showForm" class="block text-center text-white py-2 rounded-lg transition hover:bg-orange-500/80 hover:scale-105">Classification</a>
         <a href="index.php?action=about" class="block text-center text-white py-2 rounded-lg transition hover:bg-orange-500/80 hover:scale-105">About</a>
         
-        <button class="theme-toggle text-center text-white py-2 px-4 bg-blue-500 rounded-lg transition hover:ring-2 hover:ring-blue-300 hover:scale-105">☀️ Mode</button>
+        <button id="mobile-theme-toggle-btn" class="theme-toggle text-center text-white py-2 px-4 bg-blue-500 dark:bg-gray-800 rounded-lg transition hover:ring-2 hover:ring-blue-300 dark:hover:ring-gray-600 hover:scale-105">
+            <span id="mobile-theme-icon">☀️</span>
+            <span id="mobile-theme-text">Light Mode</span>
+        </button>
 
         <div class="relative my-2 mx-auto w-full max-w-[120px]">
             <select id="mobile-language-selector" class="w-full appearance-none bg-gray-500 text-white text-center text-sm font-semibold py-2 px-4 rounded-lg shadow-md cursor-pointer transition hover:ring-2 hover:ring-gray-700 hover:scale-105 focus:outline-none">

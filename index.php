@@ -6,9 +6,16 @@
     <link rel="icon" type="image/png" href="public/notfound.png" >
     <title>Chagas Harmonization Tool</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script defer src="js/script.js"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {},
+        }
+      }
+    </script>
 </head>
-<body class="bg-white text-gray-900">
+<body class="bg-gray-100 dark:bg-gray-900 transition-colors duration-200">
     
   <?php
     include "components/navbar.php";
@@ -18,6 +25,7 @@
     (new Controller())->processRequest();
   ?>
     
+    <script defer src="js/script.js"></script>
 </body>
 </html>
 

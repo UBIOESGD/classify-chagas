@@ -1,12 +1,81 @@
 document.addEventListener('DOMContentLoaded', function() {
+    // Theme management
+    initTheme();
+    
+    // Form functionality
+    initFormFunctionality();
+});
+
+function initTheme() {
+    // Check for saved theme in localStorage
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    
+    // Set initial theme based on localStorage or system preference
+    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        setDarkMode();
+    } else {
+        setLightMode();
+    }
+    
+    // Add event listeners for theme toggle buttons
+    const themeToggleButtons = document.querySelectorAll('.theme-toggle');
+    themeToggleButtons.forEach(button => {
+        button.addEventListener('click', toggleTheme);
+    });
+}
+
+function toggleTheme() {
+    if (document.documentElement.classList.contains('dark')) {
+        setLightMode();
+    } else {
+        setDarkMode();
+    }
+}
+
+function setDarkMode() {
+    document.documentElement.classList.add('dark');
+    localStorage.setItem('theme', 'dark');
+    
+    // Update toggle button appearance for main button
+    const themeIcon = document.getElementById('theme-icon');
+    const themeText = document.getElementById('theme-text');
+    if (themeIcon) themeIcon.textContent = '🌙';
+    if (themeText) themeText.textContent = 'Dark Mode';
+    
+    // Update toggle button appearance for mobile button
+    const mobileThemeIcon = document.getElementById('mobile-theme-icon');
+    const mobileThemeText = document.getElementById('mobile-theme-text');
+    if (mobileThemeIcon) mobileThemeIcon.textContent = '🌙';
+    if (mobileThemeText) mobileThemeText.textContent = 'Dark Mode';
+}
+
+function setLightMode() {
+    document.documentElement.classList.remove('dark');
+    localStorage.setItem('theme', 'light');
+    
+    // Update toggle button appearance for main button
+    const themeIcon = document.getElementById('theme-icon');
+    const themeText = document.getElementById('theme-text');
+    if (themeIcon) themeIcon.textContent = '☀️';
+    if (themeText) themeText.textContent = 'Light Mode';
+    
+    // Update toggle button appearance for mobile button
+    const mobileThemeIcon = document.getElementById('mobile-theme-icon');
+    const mobileThemeText = document.getElementById('mobile-theme-text');
+    if (mobileThemeIcon) mobileThemeIcon.textContent = '☀️';
+    if (mobileThemeText) mobileThemeText.textContent = 'Light Mode';
+}
+
+function initFormFunctionality() {
     // Crear el elemento NYHA oculto inicialmente
     const nyhaDiv = document.createElement('div');
-    nyhaDiv.className = 'form-container bg-white p-4 rounded-md shadow mt-6';
+    nyhaDiv.className = 'form-container bg-white dark:bg-gray-700 p-4 rounded-md shadow mt-6';
     nyhaDiv.id = 'nyhaContainer';
     nyhaDiv.style.display = 'none';
     nyhaDiv.innerHTML = `
         <label for="nyha" id="marker" class="block font-semibold text-orange-600 underline text-lg pb-2">NYHA:</label>
-        <select id="nyha" name="nyha" class="w-full p-2 border border-orange-600 rounded bg-gray-50">
+        <select id="nyha" name="nyha" class="w-full p-2 border border-orange-600 rounded bg-gray-50 dark:bg-gray-600 dark:text-white">
             <option disabled selected value>-- select an option --</option>
             <option value="nyha1">Without any restrictions for physical activity.</option>
             <option value="nyha2">Light restriction/s for physical activity.</option>
@@ -17,7 +86,9 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Insertar después del contenedor de síntomas
     const symptomsContainer = document.getElementById('symptoms');
-    symptomsContainer.parentNode.insertBefore(nyhaDiv, symptomsContainer.nextSibling);
+    if (symptomsContainer) {
+        symptomsContainer.parentNode.insertBefore(nyhaDiv, symptomsContainer.nextSibling);
+    }
     
     // Obtener todos los checkboxes de síntomas
     const symptomCheckboxes = document.querySelectorAll('input[name="symptoms[]"]');
@@ -26,6 +97,8 @@ document.addEventListener('DOMContentLoaded', function() {
     // Obtener todos los checkboxes de ECG
     const ecgCheckboxes = document.querySelectorAll('input[name="ecg[]"]');
     const normalSinusCheckbox = document.querySelector('input[name="ecg[]"][value="normal"]');
+    
+    if (!noSymptomsCheckbox || !normalSinusCheckbox) return; // Exit if elements not found
     
     // Función para manejar checkbox "No symptoms"
     function handleNoSymptomsCheckbox() {
@@ -121,4 +194,4 @@ document.addEventListener('DOMContentLoaded', function() {
     // Inicialización
     handleNoSymptomsCheckbox();
     handleNormalSinusCheckbox();
-});
+}
