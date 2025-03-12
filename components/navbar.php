@@ -15,7 +15,7 @@
             
             <button id="theme-toggle-btn" class="theme-toggle flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500 dark:bg-gray-800 shadow-md text-white font-semibold transition hover:ring-2 hover:ring-blue-300 dark:hover:ring-gray-600 hover:scale-105">
                 <span id="theme-icon">☀️</span>
-                <span id="theme-text">Light Mode</span>
+                <span id="theme-text">Mode</span>
             </button>
 
             <div class="relative">
@@ -40,7 +40,7 @@
         
         <button id="mobile-theme-toggle-btn" class="theme-toggle text-center text-white py-2 px-4 bg-blue-500 dark:bg-gray-800 rounded-lg transition hover:ring-2 hover:ring-blue-300 dark:hover:ring-gray-600 hover:scale-105">
             <span id="mobile-theme-icon">☀️</span>
-            <span id="mobile-theme-text">Light Mode</span>
+            <span id="mobile-theme-text">Mode</span>
         </button>
 
         <div class="relative my-2 mx-auto w-full max-w-[120px]">

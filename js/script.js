@@ -1,30 +1,35 @@
+// SCRIPT FOR GENERAL FUNCTIONALITY OF THE FORM / EXTRAS
+
+// Event listener for when the content of the page loads
 document.addEventListener('DOMContentLoaded', function() {
-    // Theme management
-    initTheme();
-    
-    // Form functionality
-    initFormFunctionality();
+    initTheme(); // theme management
+    initFormFunctionality(); // form functionality
 });
 
+/**
+ * Main function that controls theme management by calling other small
+ * functions.
+ */
 function initTheme() {
-    // Check for saved theme in localStorage
-    const savedTheme = localStorage.getItem('theme');
+
+    const savedTheme = localStorage.getItem('theme'); // check for saved theme in localStorage
     const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    
-    // Set initial theme based on localStorage or system preference
-    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+
+    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) { // sets initial theme based on localStorage or system preference
         setDarkMode();
     } else {
         setLightMode();
     }
+
     
-    // Add event listeners for theme toggle buttons
-    const themeToggleButtons = document.querySelectorAll('.theme-toggle');
+    const themeToggleButtons = document.querySelectorAll('.theme-toggle'); // save and add event listeners for theme toggle buttons
     themeToggleButtons.forEach(button => {
         button.addEventListener('click', toggleTheme);
     });
+
 }
 
+// Theme toggler function
 function toggleTheme() {
     if (document.documentElement.classList.contains('dark')) {
         setLightMode();
@@ -33,43 +38,33 @@ function toggleTheme() {
     }
 }
 
+// Sets all page contents into dark mode (changing tailwind classes)
 function setDarkMode() {
     document.documentElement.classList.add('dark');
-    localStorage.setItem('theme', 'dark');
-    
-    // Update toggle button appearance for main button
-    const themeIcon = document.getElementById('theme-icon');
-    const themeText = document.getElementById('theme-text');
+    localStorage.setItem('theme', 'dark'); // update localStorage
+    const themeIcon = document.getElementById('theme-icon'); // updates toggle button icon for main button
     if (themeIcon) themeIcon.textContent = '🌙';
-    if (themeText) themeText.textContent = 'Dark Mode';
-    
-    // Update toggle button appearance for mobile button
-    const mobileThemeIcon = document.getElementById('mobile-theme-icon');
-    const mobileThemeText = document.getElementById('mobile-theme-text');
+    const mobileThemeIcon = document.getElementById('mobile-theme-icon'); // updates toggle button icon for mobile button
     if (mobileThemeIcon) mobileThemeIcon.textContent = '🌙';
-    if (mobileThemeText) mobileThemeText.textContent = 'Dark Mode';
 }
 
+// Sets all page contents into light mode (changing tailwind classes)
 function setLightMode() {
     document.documentElement.classList.remove('dark');
     localStorage.setItem('theme', 'light');
-    
-    // Update toggle button appearance for main button
-    const themeIcon = document.getElementById('theme-icon');
-    const themeText = document.getElementById('theme-text');
+    const themeIcon = document.getElementById('theme-icon'); // updates toggle button icon for main button
     if (themeIcon) themeIcon.textContent = '☀️';
-    if (themeText) themeText.textContent = 'Light Mode';
-    
-    // Update toggle button appearance for mobile button
-    const mobileThemeIcon = document.getElementById('mobile-theme-icon');
-    const mobileThemeText = document.getElementById('mobile-theme-text');
-    if (mobileThemeIcon) mobileThemeIcon.textContent = '☀️';
-    if (mobileThemeText) mobileThemeText.textContent = 'Light Mode';
+    const mobileThemeIcon = document.getElementById('mobile-theme-icon'); // updates toggle button icon for mobile button
+    if (mobileThemeIcon) mobileThemeIcon.textContent = '☀️'; 
 }
 
+/**
+ * Main function that controls form functionality by calling other small
+ * functions.
+ */
 function initFormFunctionality() {
-    // Crear el elemento NYHA oculto inicialmente
-    const nyhaDiv = document.createElement('div');
+    
+    const nyhaDiv = document.createElement('div'); // creates NYHA field; initially hidden
     nyhaDiv.className = 'form-container bg-white dark:bg-gray-700 p-4 rounded-md shadow mt-6';
     nyhaDiv.id = 'nyhaContainer';
     nyhaDiv.style.display = 'none';
@@ -84,27 +79,23 @@ function initFormFunctionality() {
         </select>
     `;
     
-    // Insertar después del contenedor de síntomas
-    const symptomsContainer = document.getElementById('symptoms');
+    const symptomsContainer = document.getElementById('symptoms'); // insert it just next to "symptoms" field
     if (symptomsContainer) {
         symptomsContainer.parentNode.insertBefore(nyhaDiv, symptomsContainer.nextSibling);
     }
     
-    // Obtener todos los checkboxes de síntomas
-    const symptomCheckboxes = document.querySelectorAll('input[name="symptoms[]"]');
+    const symptomCheckboxes = document.querySelectorAll('input[name="symptoms[]"]'); // we get all symptoms checkboxes AND the deactivator one
     const noSymptomsCheckbox = document.querySelector('input[name="symptoms[]"][value="no-symptoms"]');
     
-    // Obtener todos los checkboxes de ECG
-    const ecgCheckboxes = document.querySelectorAll('input[name="ecg[]"]');
+    const ecgCheckboxes = document.querySelectorAll('input[name="ecg[]"]'); // we get all ecg checkboxes AND the deactivator one
     const normalSinusCheckbox = document.querySelector('input[name="ecg[]"][value="normal"]');
     
-    if (!noSymptomsCheckbox || !normalSinusCheckbox) return; // Exit if elements not found
+    if (!noSymptomsCheckbox || !normalSinusCheckbox) return; // exit before next steps if the fields are not found
     
-    // Función para manejar checkbox "No symptoms"
+    // Handler for "No symptoms" checkbox (deactivates the rest)
     function handleNoSymptomsCheckbox() {
         const isChecked = noSymptomsCheckbox.checked;
-        
-        symptomCheckboxes.forEach(checkbox => {
+        symptomCheckboxes.forEach(checkbox => { // if checked deactivates the rest, if not activates them back in 
             if (checkbox !== noSymptomsCheckbox) {
                 if (isChecked) {
                     checkbox.checked = false;
@@ -116,19 +107,16 @@ function initFormFunctionality() {
                 }
             }
         });
-        
-        // Si "No symptoms" está marcado, escondemos NYHA
-        if (isChecked) {
+        if (isChecked) { // ii checked, hide NYHA as well
             nyhaDiv.style.display = 'none';
         } else {
             checkIfShowNyha();
         }
     }
     
-    // Función para manejar checkbox "Normal sinus rhythm"
+    // Handler for "Normal sinus rythm" checkbox (deactivates the rest)
     function handleNormalSinusCheckbox() {
         const isChecked = normalSinusCheckbox.checked;
-        
         ecgCheckboxes.forEach(checkbox => {
             if (checkbox !== normalSinusCheckbox) {
                 if (isChecked) {
@@ -143,33 +131,28 @@ function initFormFunctionality() {
         });
     }
     
-    // Función para revisar si algún síntoma CHF está marcado
+    // Function that manages NYHA field visibility depending if a CHF checkbox is checked
     function checkIfShowNyha() {
         if (noSymptomsCheckbox.checked) {
             nyhaDiv.style.display = 'none';
             return;
         }
-        
         const hasChfSymptom = Array.from(symptomCheckboxes).some(checkbox => 
             checkbox.value === 'chf' && checkbox.checked
         );
-        
         nyhaDiv.style.display = hasChfSymptom ? 'block' : 'none';
     }
     
-    // Agregar event listeners a cada checkbox de síntomas
-    symptomCheckboxes.forEach(checkbox => {
+    symptomCheckboxes.forEach(checkbox => { // aggregate event listeners to each symptom checkbox
         checkbox.addEventListener('change', function() {
             if (this === noSymptomsCheckbox) {
                 handleNoSymptomsCheckbox();
-            } else if (this.checked && this.value === 'chf') {
-                // Si es un síntoma CHF y está marcado, desmarcamos "No symptoms"
+            } else if (this.checked && this.value === 'chf') { // if its a CHF symptom and is checked, uncheck "No symptoms"
                 noSymptomsCheckbox.checked = false;
-                handleNoSymptomsCheckbox(); // Para rehabilitar los otros checkboxes
+                handleNoSymptomsCheckbox(); // reactivates other checkboxes
                 checkIfShowNyha();
             } else {
-                // Para cualquier otro síntoma
-                if (this.checked) {
+                if (this.checked) { // for other symptoms
                     noSymptomsCheckbox.checked = false;
                     handleNoSymptomsCheckbox();
                 }
@@ -178,20 +161,18 @@ function initFormFunctionality() {
         });
     });
     
-    // Agregar event listeners a cada checkbox de ECG
-    ecgCheckboxes.forEach(checkbox => {
+    ecgCheckboxes.forEach(checkbox => { // aggregate event listeners to each ECG checkbox
         checkbox.addEventListener('change', function() {
             if (this === normalSinusCheckbox) {
                 handleNormalSinusCheckbox();
             } else if (this.checked) {
-                // Si marcamos otro checkbox de ECG, desmarcamos "Normal sinus rhythm"
-                normalSinusCheckbox.checked = false;
+                normalSinusCheckbox.checked = false; // if other ECG field is checked, uncheck "Normal sinus rhythm"
                 handleNormalSinusCheckbox();
             }
         });
     });
     
-    // Inicialización
-    handleNoSymptomsCheckbox();
+    handleNoSymptomsCheckbox(); // on init
     handleNormalSinusCheckbox();
+    
 }
