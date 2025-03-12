@@ -24,7 +24,10 @@
     require_once 'controllers/Controller.php';
     (new Controller())->processRequest();
   ?>
-    
+  <?php
+    include "components/footer.php";
+  ?>
+  
     <script defer src="js/script.js"></script>
 </body>
 </html>
