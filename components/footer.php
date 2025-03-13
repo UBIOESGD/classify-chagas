@@ -11,13 +11,13 @@
           <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
-          What is this?
+          <span data-i18n="what_is_this">What is this?</span>
         </a>
-        <a href="mailto:carlos.carvajal@isglobal.org" class="flex items-center hover:underline text-surface dark:text-white">
+        <a href="mailto:carlos.carvajal@isglobal.org" class="flex items-center hover:underline text-surface dark:text-white" >
           <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
           </svg>
-          Contact
+          <span data-i18n="contact">Contact</span>
         </a>
       </div>
 

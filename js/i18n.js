@@ -2,25 +2,46 @@
 
 // Translation dict
 const translations = {
-    en: { // english
-        classification: "Classification",
+    en: { // english (technically not necessary as is already defined in hardcode but defined either way)
+        
+        classification: "Classification", // navbar
         about: "About",
         mode: "Mode",
-        form_title: "Classification Form",
+
+        form_title: "Classification Form", // form
         form_info: "* If any of the next inputs were not performed or do not have data, leave them blank.",
         symptoms_label: "Symptoms:",
+        ecg_label: "ECG / Holter Findings:",
         xray_label: "X-Ray:",
-        send_button: "Send"
+        eco_label: "Ecocardiography:",
+        lvef_label: "LVEF (%):",
+        mri_label: "Cardiac MRI:",
+        send_button: "Send",
+        
+
+        what_is_this: "What is this?", // footer
+        contact: "Contact"
+
     },
     es: { // español
+
         classification: "Clasificación",
         about: "Acerca de",
-        mode: "Modo",
+        mode: "Tema",
+
         form_title: "Formulario de Clasificación",
         form_info: "* Si alguno de los siguientes datos no se ha realizado o no hay información, déjalo en blanco.",
         symptoms_label: "Síntomas:",
-        xray_label: "Radiografía:",
-        send_button: "Enviar"
+        ecg_label: "Hallazgos en ECG / Holter:",
+        xray_label: "Rayos-X:",
+        eco_label: "Ecocardiografía:",
+        lvef_label: "FEVI (%):",
+        mri_label: "Resonancia magnética:",
+        send_button: "Enviar",
+
+        what_is_this: "¿Qué es esto?",
+        contact: "Contacto"
+
     }
 };
 

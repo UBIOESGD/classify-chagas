@@ -10,12 +10,12 @@
         </div>
        
         <div id="menu" class="hidden md:flex items-center gap-4">
-            <a href="index.php?action=showForm" class="px-5 py-2 text-white font-semibold rounded-lg transition hover:bg-orange-500/80 hover:scale-105">Classification</a>
-            <a href="index.php?action=about" class="px-5 py-2 text-white font-semibold rounded-lg transition hover:bg-orange-500/80 hover:scale-105">About</a>
+            <a href="index.php?action=showForm" class="px-5 py-2 text-white font-semibold rounded-lg transition hover:bg-orange-500/80 hover:scale-105" data-i18n="classification">Classification</a>
+            <a href="index.php?action=about" class="px-5 py-2 text-white font-semibold rounded-lg transition hover:bg-orange-500/80 hover:scale-105" data-i18n="about">About</a>
             
             <button id="theme-toggle-btn" class="theme-toggle flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500 dark:bg-gray-800 shadow-md text-white font-semibold transition hover:ring-2 hover:ring-blue-300 dark:hover:ring-gray-600 hover:scale-105">
                 <span id="theme-icon">☀️</span>
-                <span id="theme-text">Mode</span>
+                <span id="theme-text" data-i18n="mode">Mode</span>
             </button>
 
             <div class="relative">
@@ -35,12 +35,12 @@
    
     <div id="mobile-menu" class="hidden md:hidden flex flex-col mt-4 bg-orange-700 p-3 rounded-lg shadow-lg">
 
-        <a href="index.php?action=showForm" class="block text-center text-white py-2 rounded-lg transition hover:bg-orange-500/80 hover:scale-105">Classification</a>
-        <a href="index.php?action=about" class="block text-center text-white py-2 rounded-lg transition hover:bg-orange-500/80 hover:scale-105">About</a>
+        <a href="index.php?action=showForm" class="block text-center text-white py-2 rounded-lg transition hover:bg-orange-500/80 hover:scale-105" data-i18n="classification">Classification</a>
+        <a href="index.php?action=about" class="block text-center text-white py-2 rounded-lg transition hover:bg-orange-500/80 hover:scale-105" data-i18n="about">About</a>
         
         <button id="mobile-theme-toggle-btn" class="theme-toggle text-center text-white py-2 px-4 bg-blue-500 dark:bg-gray-800 rounded-lg transition hover:ring-2 hover:ring-blue-300 dark:hover:ring-gray-600 hover:scale-105">
             <span id="mobile-theme-icon">☀️</span>
-            <span id="mobile-theme-text">Mode</span>
+            <span id="mobile-theme-text" data-i18n="mode">Mode</span>
         </button>
 
         <div class="relative my-2 mx-auto w-full max-w-[120px]">

@@ -22,7 +22,7 @@
         </div>
 
         <div class="form-container bg-white dark:bg-gray-700 p-4 rounded-md shadow">
-            <label id="marker" class="block font-semibold text-orange-600 underline text-lg pb-2">ECG / Holter Findings:</label>
+            <label id="marker" class="block font-semibold text-orange-600 underline text-lg pb-2" data-i18n="ecg_label">ECG / Holter Findings:</label>
             <div class="grid grid-cols-2 gap-3">
                 <label class="block items-center"><input type="checkbox" name="ecg[]" value="normal" class="accent-orange-500"> <span class="dark:text-white"><strong>Normal sinus rythm</strong></span></label>
                 <label class="block items-center"><input type="checkbox" name="ecg[]" value="sinus-brady" class="accent-orange-500"> <span class="dark:text-white">Heart rate < 40 bpm</span></label>
@@ -55,7 +55,7 @@
         </div>
 
         <div class="form-container bg-white dark:bg-gray-700 p-4 rounded-md shadow">
-            <label for="ecocardio" id="marker" class="block font-semibold text-orange-600 underline text-lg pb-2">Ecocardiography:</label>
+            <label for="ecocardio" id="marker" class="block font-semibold text-orange-600 underline text-lg pb-2" data-i18n="eco_label">Ecocardiography:</label>
             <select id="ecocardio" name="ecocardio" class="w-full p-2 border border-orange-600 rounded bg-gray-50 dark:bg-gray-600 dark:text-white">
                 <option disabled selected value>-- select an option --</option>
                 <option value="normal">Normal</option>
@@ -64,12 +64,12 @@
         </div>
 
         <div class="form-container bg-white dark:bg-gray-700 p-4 rounded-md shadow">
-            <label for="lvef" id="marker" class="block font-semibold text-orange-600 underline text-lg pb-2">LVEF (%):</label>
+            <label for="lvef" id="marker" class="block font-semibold text-orange-600 underline text-lg pb-2" data-i18n="lvef_label">LVEF (%):</label>
             <input type="number" name="lvef" class="w-full p-2 border border-orange-600 rounded bg-gray-50 dark:bg-gray-600 dark:text-white" placeholder="Enter LVEF% (1-100)" min="1" max="100">
         </div>
 
         <div class="form-container bg-white dark:bg-gray-700 p-4 rounded-md shadow">
-            <label for="mri" id="marker" class="block font-semibold text-orange-600 underline text-lg pb-2">Cardiac MRI:</label>
+            <label for="mri" id="marker" class="block font-semibold text-orange-600 underline text-lg pb-2" data-i18n="mri_label">Cardiac MRI:</label>
             <select id="mri" name="mri" class="w-full p-2 border border-orange-600 rounded bg-gray-50 dark:bg-gray-600 dark:text-white">
                 <option disabled selected value>-- select an option --</option>
                 <option value="normal">Normal</option>
