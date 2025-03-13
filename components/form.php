@@ -7,73 +7,73 @@
         <div id="symptoms" class="form-container bg-white dark:bg-gray-700 p-4 rounded-md shadow">
             <label id="marker" class="block font-semibold text-orange-600 underline text-lg pb-2" data-i18n="symptoms_label">Symptoms:</label>
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                <label class="block items-center"><input type="checkbox" name="symptoms[]" value="no-symptoms" class="accent-orange-500"> <span class="dark:text-white"><strong>No symptoms</strong></span></label>
-                <label class="block items-center"><input type="checkbox" name="symptoms[]" value="no-chf" class="accent-orange-500"> <span class="dark:text-white">Dizziness</span></label>
-                <label class="block items-center"><input type="checkbox" name="symptoms[]" value="no-chf" class="accent-orange-500"> <span class="dark:text-white">Syncope</span></label>
-                <label class="block items-center"><input type="checkbox" name="symptoms[]" value="no-chf" class="accent-orange-500"> <span class="dark:text-white">Palpitations</span></label>
-                <label class="block items-center"><input type="checkbox" name="symptoms[]" value="chf" class="accent-orange-500"> <span class="dark:text-white">Peripheral Edema (CHF)</span></label>
-                <label class="block items-center"><input type="checkbox" name="symptoms[]" value="chf" class="accent-orange-500"> <span class="dark:text-white">Wheezing (CHF)</span></label>
-                <label class="block items-center"><input type="checkbox" name="symptoms[]" value="chf" class="accent-orange-500"> <span class="dark:text-white">Fatigue (CHF)</span></label>
-                <label class="block items-center"><input type="checkbox" name="symptoms[]" value="chf" class="accent-orange-500"> <span class="dark:text-white">Abdominal Distention (CHF)</span></label>
-                <label class="block items-center"><input type="checkbox" name="symptoms[]" value="chf" class="accent-orange-500"> <span class="dark:text-white">Weight Gain (CHF)</span></label>
-                <label class="block items-center"><input type="checkbox" name="symptoms[]" value="chf" class="accent-orange-500"> <span class="dark:text-white">Dyspnea (CHF)</span></label>
-                <label class="block items-center"><input type="checkbox" name="symptoms[]" value="no-chf" class="accent-orange-500"> <span class="dark:text-white">Chest Pain</span></label>
+                <label class="block items-center"><input type="checkbox" name="symptoms[]" value="no-symptoms" class="accent-orange-500"> <span class="font-bold dark:text-white" data-i18n="no_symptoms">No symptoms</span></label>
+                <label class="block items-center"><input type="checkbox" name="symptoms[]" value="no-chf" class="accent-orange-500"> <span class="dark:text-white" data-i18n="dizziness">Dizziness</span></label>
+                <label class="block items-center"><input type="checkbox" name="symptoms[]" value="no-chf" class="accent-orange-500"> <span class="dark:text-white" data-i18n="syncope">Syncope</span></label>
+                <label class="block items-center"><input type="checkbox" name="symptoms[]" value="no-chf" class="accent-orange-500"> <span class="dark:text-white" data-i18n="palpitations">Palpitations</span></label>
+                <label class="block items-center"><input type="checkbox" name="symptoms[]" value="chf" class="accent-orange-500"> <span class="dark:text-white" data-i18n="peripheral_edema">Peripheral Edema (CHF)</span></label>
+                <label class="block items-center"><input type="checkbox" name="symptoms[]" value="chf" class="accent-orange-500"> <span class="dark:text-white" data-i18n="wheezing">Wheezing (CHF)</span></label>
+                <label class="block items-center"><input type="checkbox" name="symptoms[]" value="chf" class="accent-orange-500"> <span class="dark:text-white" data-i18n="fatigue">Fatigue (CHF)</span></label>
+                <label class="block items-center"><input type="checkbox" name="symptoms[]" value="chf" class="accent-orange-500"> <span class="dark:text-white" data-i18n="abdominal_distention">Abdominal Distention (CHF)</span></label>
+                <label class="block items-center"><input type="checkbox" name="symptoms[]" value="chf" class="accent-orange-500"> <span class="dark:text-white" data-i18n="weight_gain">Weight Gain (CHF)</span></label>
+                <label class="block items-center"><input type="checkbox" name="symptoms[]" value="chf" class="accent-orange-500"> <span class="dark:text-white" data-i18n="dyspnea">Dyspnea (CHF)</span></label>
+                <label class="block items-center"><input type="checkbox" name="symptoms[]" value="no-chf" class="accent-orange-500"> <span class="dark:text-white" data-i18n="chest_pain">Chest Pain</span></label>
             </div>
         </div>
 
         <div class="form-container bg-white dark:bg-gray-700 p-4 rounded-md shadow">
             <label id="marker" class="block font-semibold text-orange-600 underline text-lg pb-2" data-i18n="ecg_label">ECG / Holter Findings:</label>
             <div class="grid grid-cols-2 gap-3">
-                <label class="block items-center"><input type="checkbox" name="ecg[]" value="normal" class="accent-orange-500"> <span class="dark:text-white"><strong>Normal sinus rythm</strong></span></label>
-                <label class="block items-center"><input type="checkbox" name="ecg[]" value="sinus-brady" class="accent-orange-500"> <span class="dark:text-white">Heart rate < 40 bpm</span></label>
-                <label class="block items-center"><input type="checkbox" name="ecg[]" value="sinus-node" class="accent-orange-500"> <span class="dark:text-white">Sinus node dysfunction</span></label>
-                <label class="block items-center"><input type="checkbox" name="ecg[]" value="af" class="accent-orange-500"> <span class="dark:text-white">Atrial fibrillation</span></label>
-                <label class="block items-center"><input type="checkbox" name="ecg[]" value="ves" class="accent-orange-500"> <span class="dark:text-white">Polymorphic/repetitive ventricular extrasystoles</span></label>
-                <label class="block items-center"><input type="checkbox" name="ecg[]" value="nsvt" class="accent-orange-500"> <span class="dark:text-white">Non-sustained ventricular tachycardia (NSVT)</span></label>
-                <label class="block items-center"><input type="checkbox" name="ecg[]" value="svt" class="accent-orange-500"> <span class="dark:text-white">Sustained ventricular tachycardia (SVT)</span></label>
-                <label class="block items-center"><input type="checkbox" name="ecg[]" value="avb" class="accent-orange-500"> <span class="dark:text-white">Complete/2nd degree atrioventricular block (AVB)</span></label>
-                <label class="block items-center"><input type="checkbox" name="ecg[]" value="rbbb" class="accent-orange-500"> <span class="dark:text-white">Complete right bundle branch block (RBBB)</span></label>
-                <label class="block items-center"><input type="checkbox" name="ecg[]" value="lbbb" class="accent-orange-500"> <span class="dark:text-white">Left bundle branch block (LBBB)</span></label>
-                <label class="block items-center"><input type="checkbox" name="ecg[]" value="t-changes" class="accent-orange-500"> <span class="dark:text-white">ST-T changes</span></label>
-                <label class="block items-center"><input type="checkbox" name="ecg[]" value="inactive-zones" class="accent-orange-500"> <span class="dark:text-white">Electrically inactive zones</span></label>
-                <label class="block items-center"><input type="checkbox" name="ecg[]" value="sinus-brad" class="accent-orange-500"> <span class="dark:text-white">Sinus bradycardia</span></label>
-                <label class="block items-center"><input type="checkbox" name="ecg[]" value="inactive-zones" class="accent-orange-500"> <span class="dark:text-white">1st degree atrioventicular block (AVB)</span></label>
-                <label class="block items-center"><input type="checkbox" name="ecg[]" value="irbb" class="accent-orange-500"> <span class="dark:text-white">Incomplete right bundle branch block (IRBB)</span></label>
-                <label class="block items-center"><input type="checkbox" name="ecg[]" value="lafb" class="accent-orange-500"> <span class="dark:text-white">Upper anterior fascicular block (LAFB)</span></label>
-                <label class="block items-center"><input type="checkbox" name="ecg[]" value="no-t-changes" class="accent-orange-500"> <span class="dark:text-white">Non-specific ST-T changes</span></label>
-                <label class="block items-center"><input type="checkbox" name="ecg[]" value="low-voltage" class="accent-orange-500"> <span class="dark:text-white">Low voltage</span></label>
+                <label class="block items-center"><input type="checkbox" name="ecg[]" value="normal" class="accent-orange-500"> <span class="font-bold dark:text-white" data-i18n="normal_sinus">Normal sinus rythm</span></label>
+                <label class="block items-center"><input type="checkbox" name="ecg[]" value="sinus-brady" class="accent-orange-500"> <span class="dark:text-white" data-i18n="heart_rate_40">Heart rate < 40 bpm</span></label>
+                <label class="block items-center"><input type="checkbox" name="ecg[]" value="sinus-node" class="accent-orange-500"> <span class="dark:text-white" data-i18n="sinus_node_dysfunction">Sinus node dysfunction</span></label>
+                <label class="block items-center"><input type="checkbox" name="ecg[]" value="af" class="accent-orange-500"> <span class="dark:text-white" data-i18n="atrial_fibrillation">Atrial fibrillation</span></label>
+                <label class="block items-center"><input type="checkbox" name="ecg[]" value="ves" class="accent-orange-500"> <span class="dark:text-white" data-i18n="extrasystoles">Polymorphic/repetitive ventricular extrasystoles</span></label>
+                <label class="block items-center"><input type="checkbox" name="ecg[]" value="nsvt" class="accent-orange-500"> <span class="dark:text-white" data-i18n="nsvt">Non-sustained ventricular tachycardia (NSVT)</span></label>
+                <label class="block items-center"><input type="checkbox" name="ecg[]" value="svt" class="accent-orange-500"> <span class="dark:text-white" data-i18n="svt">Sustained ventricular tachycardia (SVT)</span></label>
+                <label class="block items-center"><input type="checkbox" name="ecg[]" value="avb" class="accent-orange-500"> <span class="dark:text-white" data-i18n="avb_2nd">Complete/2nd degree atrioventricular block (AVB)</span></label>
+                <label class="block items-center"><input type="checkbox" name="ecg[]" value="rbbb" class="accent-orange-500"> <span class="dark:text-white" data-i18n="rbbb">Complete right bundle branch block (RBBB)</span></label>
+                <label class="block items-center"><input type="checkbox" name="ecg[]" value="lbbb" class="accent-orange-500"> <span class="dark:text-white" data-i18n="lbbb">Left bundle branch block (LBBB)</span></label>
+                <label class="block items-center"><input type="checkbox" name="ecg[]" value="t-changes" class="accent-orange-500"> <span class="dark:text-white" data-i18n="stt_changes">ST-T changes</span></label>
+                <label class="block items-center"><input type="checkbox" name="ecg[]" value="inactive-zones" class="accent-orange-500"> <span class="dark:text-white" data-i18n="electrically_inactive_zones">Electrically inactive zones</span></label>
+                <label class="block items-center"><input type="checkbox" name="ecg[]" value="sinus-brad" class="accent-orange-500"> <span class="dark:text-white" data-i18n="sinus_bradycardia">Sinus bradycardia</span></label>
+                <label class="block items-center"><input type="checkbox" name="ecg[]" value="inactive-zones" class="accent-orange-500"> <span class="dark:text-white" data-i18n="avb_1st">1st degree atrioventicular block (AVB)</span></label>
+                <label class="block items-center"><input type="checkbox" name="ecg[]" value="irbb" class="accent-orange-500"> <span class="dark:text-white" data-i18n="irbb">Incomplete right bundle branch block (IRBB)</span></label>
+                <label class="block items-center"><input type="checkbox" name="ecg[]" value="lafb" class="accent-orange-500"> <span class="dark:text-white" data-i18n="lafb">Upper anterior fascicular block (LAFB)</span></label>
+                <label class="block items-center"><input type="checkbox" name="ecg[]" value="no-t-changes" class="accent-orange-500"> <span class="dark:text-white" data-i18n="non_stt_changes">Non-specific ST-T changes</span></label>
+                <label class="block items-center"><input type="checkbox" name="ecg[]" value="low-voltage" class="accent-orange-500"> <span class="dark:text-white" data-i18n="low_voltage">Low voltage</span></label>
             </div>
         </div>
 
         <div class="form-container bg-white dark:bg-gray-700 p-4 rounded-md shadow">
             <label for="xray" id="marker" class="block font-semibold text-orange-600 underline text-lg pb-2" data-i18n="xray_label">X-Ray:</label>
             <select id="xray" name="xray" class="w-full p-2 border border-orange-600 rounded bg-gray-50 dark:bg-gray-600 dark:text-white">
-                <option disabled selected value>-- select an option --</option>
-                <option value="normal">Normal</option>
-                <option value="cardiomegaly">Mild/Moderate Cardiomegaly</option>
+                <option disabled selected value data-i18n="select_opt">-- select an option --</option>
+                <option value="normal" data-i18n="select_xray_normal">Normal</option>
+                <option value="cardiomegaly" data-i18n="select_xray_cardiomegaly">Mild/Moderate Cardiomegaly</option>
             </select>
         </div>
 
         <div class="form-container bg-white dark:bg-gray-700 p-4 rounded-md shadow">
             <label for="ecocardio" id="marker" class="block font-semibold text-orange-600 underline text-lg pb-2" data-i18n="eco_label">Ecocardiography:</label>
             <select id="ecocardio" name="ecocardio" class="w-full p-2 border border-orange-600 rounded bg-gray-50 dark:bg-gray-600 dark:text-white">
-                <option disabled selected value>-- select an option --</option>
-                <option value="normal">Normal</option>
-                <option value="abnormal">Abnormal</option>
+                <option disabled selected value data-i18n="select_opt">-- select an option --</option>
+                <option value="normal" data-i18n="select_eco_normal">Normal</option>
+                <option value="abnormal" data-i18n="select_eco_abnormal">Abnormal</option>
             </select>
         </div>
 
         <div class="form-container bg-white dark:bg-gray-700 p-4 rounded-md shadow">
             <label for="lvef" id="marker" class="block font-semibold text-orange-600 underline text-lg pb-2" data-i18n="lvef_label">LVEF (%):</label>
-            <input type="number" name="lvef" class="w-full p-2 border border-orange-600 rounded bg-gray-50 dark:bg-gray-600 dark:text-white" placeholder="Enter LVEF% (1-100)" min="1" max="100">
+            <input type="number" name="lvef" class="w-full p-2 border border-orange-600 rounded bg-gray-50 dark:bg-gray-600 dark:text-white" placeholder="% (1-100)" min="1" max="100">
         </div>
 
         <div class="form-container bg-white dark:bg-gray-700 p-4 rounded-md shadow">
             <label for="mri" id="marker" class="block font-semibold text-orange-600 underline text-lg pb-2" data-i18n="mri_label">Cardiac MRI:</label>
             <select id="mri" name="mri" class="w-full p-2 border border-orange-600 rounded bg-gray-50 dark:bg-gray-600 dark:text-white">
-                <option disabled selected value>-- select an option --</option>
-                <option value="normal">Normal</option>
-                <option value="myocardial-f">Myocardial fibrosis</option>
+                <option disabled selected value data-i18n="select_opt">-- select an option --</option>
+                <option value="normal" data-i18n="select_mri_normal">Normal</option>
+                <option value="myocardial-f" data-i18n="select_mri_fibrosis">Myocardial fibrosis</option>
             </select>
         </div>
 

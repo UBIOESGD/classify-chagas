@@ -70,13 +70,13 @@ function initFormFunctionality() {
     nyhaDiv.id = 'nyhaContainer';
     nyhaDiv.style.display = 'none';
     nyhaDiv.innerHTML = `
-        <label for="nyha" id="marker" class="block font-semibold text-orange-600 underline text-lg pb-2">NYHA:</label>
+        <label for="nyha" id="marker" class="block font-semibold text-orange-600 underline text-lg pb-2" data-i18n="nyha_label">NYHA:</label>
         <select id="nyha" name="nyha" class="w-full p-2 border border-orange-600 rounded bg-gray-50 dark:bg-gray-600 dark:text-white">
-            <option disabled selected value>-- select an option --</option>
-            <option value="nyha1">Without any restrictions for physical activity.</option>
-            <option value="nyha2">Light restriction/s for physical activity.</option>
-            <option value="nyha3">Heavy restriction/s for physical activity.</option>
-            <option value="nyha4">Total inability to maintain physical activity of any kind.</option>
+            <option disabled selected value data-i18n="select_opt">-- select an option --</option>
+            <option value="nyha1" data-i18n="nyha1">Without any restrictions for physical activity.</option>
+            <option value="nyha2" data-i18n="nyha2">Light restriction/s for physical activity.</option>
+            <option value="nyha3" data-i18n="nyha3">Heavy restriction/s for physical activity.</option>
+            <option value="nyha4" data-i18n="nyha4">Total inability to maintain physical activity of any kind.</option>
         </select>
     `;
     
