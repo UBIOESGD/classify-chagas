@@ -4,6 +4,7 @@
 document.addEventListener('DOMContentLoaded', function() {
     initTheme(); // theme management
     initFormFunctionality(); // form functionality
+    translatePage(localStorage.getItem("lang") || "en"); // loads initial translation calling method from i18n.js (english by default)
 });
 
 /**

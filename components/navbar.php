@@ -58,16 +58,35 @@
     </div>
 </nav>
 <script>
+
+    // Event listener for mobile menu toggler
     document.getElementById('menu-toggle').addEventListener('click', function () {
         document.getElementById('mobile-menu').classList.toggle('hidden');
     });
 
-    // Sync both language selectors
-    document.getElementById('language-selector').addEventListener('change', function() {
-        document.getElementById('mobile-language-selector').value = this.value;
-    });
-    
-    document.getElementById('mobile-language-selector').addEventListener('change', function() {
-        document.getElementById('language-selector').value = this.value;
+    // Event listener for page loaded handling translation aspects
+    document.addEventListener("DOMContentLoaded", () => {
+
+        const lang = localStorage.getItem("lang") || "en"; // save localstorage language item
+        document.getElementById("language-selector").value = lang;
+        document.getElementById("mobile-language-selector").value = lang;
+
+        function syncLanguageSelectors(value) { // function to sync both language selectors
+            document.getElementById("language-selector").value = value;
+            document.getElementById("mobile-language-selector").value = value;
+            translatePage(value);
+        }
+
+        // Event listener for language selector to sync values
+        document.getElementById("language-selector").addEventListener("change", function() {
+            syncLanguageSelectors(this.value);
+        });
+
+        // Event listener for mobile language selector to sync values
+        document.getElementById("mobile-language-selector").addEventListener("change", function() {
+            syncLanguageSelectors(this.value);
+        });
+
+        translatePage(lang); // call method from i18n.js to translate the page to the current lang
     });
 </script>

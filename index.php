@@ -31,8 +31,9 @@
     <?php
       include "components/footer.php";
     ?>
-    
+
     <script defer src="js/script.js"></script>
+    <script defer src="js/i18n.js"></script>
 </body>
 </html>
 
