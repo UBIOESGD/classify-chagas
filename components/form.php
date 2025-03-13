@@ -1,4 +1,4 @@
-<div class="container toggable mx-auto mt-10 p-6 bg-gray-100 dark:bg-gray-800 rounded-lg shadow-md max-w-lg">
+<div class="container toggable mx-auto mt-10 mb-10 p-6 bg-gray-100 dark:bg-gray-800 rounded-lg shadow-md max-w-lg">
     <h2 class="text-orange-600 text-3xl font-extrabold mb-4 text-center">Classification Form</h2>
     <p id="inform" class="text-gray-800 dark:text-gray-200 mt-4 mb-6 text-sm font-semibold italic">* If any of the next inputs were not performed or do not have data, leave them blank.</p>
 

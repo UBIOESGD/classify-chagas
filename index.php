@@ -15,19 +15,23 @@
       }
     </script>
 </head>
-<body class="bg-gray-100 dark:bg-gray-900 transition-colors duration-200">
+<body class="flex flex-col min-h-screen bg-gray-100 dark:bg-gray-900 transition-colors duration-200">
+
+    <?php
+      include "components/navbar.php";
+    ?>
+
+    <main class="flex-grow">
+      <?php // Dynamic HTML content will be generated in the same page
+        require_once 'controllers/Controller.php';
+        (new Controller())->processRequest();
+      ?>
+    </main>
+
+    <?php
+      include "components/footer.php";
+    ?>
     
-  <?php
-    include "components/navbar.php";
-  ?>
-  <?php // Dynamic HTML content will be generated in the same page
-    require_once 'controllers/Controller.php';
-    (new Controller())->processRequest();
-  ?>
-  <?php
-    include "components/footer.php";
-  ?>
-  
     <script defer src="js/script.js"></script>
 </body>
 </html>
