@@ -60,7 +60,7 @@
             } else if (!$hasCHF && (!$ecgFindings || $hasNormalEcg) && $params["xray"] == "normal") {
                 $classifications["kuschnir"] = "0";
             } else {
-                $classifications["kuschnir"] = "<p class='text-red-600'>Cannot determine which classification based on the retrieved inputs.</p>";
+                $classifications["kuschnir"] = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
             }
 
             // Brazilian classification
@@ -77,7 +77,7 @@
             } else if (!$hasCHF && $ecgFindings && $suggestiveEcg && $params["ecocardio"] == "normal") {
                 $classifications["brazilian"] = "A";
             } else {
-                $classifications["brazilian"] = "<p class='text-red-600'>Cannot determine which classification based on the retrieved inputs.</p>";
+                $classifications["brazilian"] = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
             }
 
             // Latin-American classification
@@ -92,7 +92,7 @@
             } else if ($hasCHF && isset($CHFtype) && $CHFtype == "advanced" && $ecgFindings && $params["ecocardio"] == "abnormal") {
                 $classifications["latinAmerican"] = "D";
             } else {
-                $classifications["latinAmerican"] = "<p class='text-red-600'>Cannot determine which classification based on the retrieved inputs.</p>";
+                $classifications["latinAmerican"] = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
             }
 
             // SBC classification
@@ -109,7 +109,7 @@
             } else if ($hasCHF && $CHFtype == "advanced" && $hasSVT && $params["lvef"] <= 25 && $params["mri"] == "myocardial-f") {
                 $classifications["sbc"] = "D";
             } else {
-                $classifications["sbc"] = "<p class='text-red-600'>Cannot determine which classification based on the retrieved inputs.</p>";
+                $classifications["sbc"] = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
             }
             
             

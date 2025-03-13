@@ -61,7 +61,14 @@ const translations = {
         
 
         what_is_this: "What is this?", // footer
-        contact: "Contact"
+        contact: "Contact",
+
+        unexpected: "Something unexpected ocurred while classifiyng data. Please try again.", // results
+        results_title: "Results",
+        results_classification: "Classification",
+        results_value: "Value",
+        cannot_determine: "Cannot determine which classification based on the retrieved inputs."
+
 
     },
     es: { // español
@@ -122,7 +129,13 @@ const translations = {
         send_button: "Enviar",
 
         what_is_this: "¿Qué es esto?",
-        contact: "Contacto"
+        contact: "Contacto",
+
+        unexpected: "Ha ocurrido un error inesperado mientras se clasificaban los datos. Por favor, inténtalo de nuevo.", 
+        results_title: "Resultados",
+        results_classification: "Clasificación",
+        results_value: "Valor",
+        cannot_determine: "No se ha podido determinar el valor basándonos en los datos recibidos."
 
     }
 };
