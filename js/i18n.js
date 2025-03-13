@@ -63,6 +63,9 @@ const translations = {
         what_is_this: "What is this?", // footer
         contact: "Contact",
 
+        about1: "Chagas Harmonization Tool is an application designed to standardize clinical data for Chagas disease by converting various healthcare inputs into classifications based on Kuschnir, the 2nd Brazilian Consensus, the Latin American Guidelines, and the SBC Guidelines. It streamlines medical interpretation and ensures consistency across different classification systems.", // about
+        about2: "Learn more about Chagas disease:",
+
         unexpected: "Something unexpected ocurred while classifiyng data. Please try again.", // results
         results_title: "Results",
         results_classification: "Classification",
@@ -130,6 +133,9 @@ const translations = {
 
         what_is_this: "¿Qué es esto?",
         contact: "Contacto",
+
+        about1: "Chagas Harmonization Tool (Herramienta de Armonización de Chagas) es una aplicación diseñada para estandarizar datos clínicos de la enfermedad de Chagas, convirtiendo diversos inputs sanitarios en clasificaciones según Kuschnir, el 2° Consenso Brasileño, las Guías Latinoamericanas y las Guías de la SBC. Optimiza la interpretación médica y garantiza coherencia entre distintos sistemas de clasificación.",
+        about2: "Aprende más sobre la enfermedad de Chagas:",
 
         unexpected: "Ha ocurrido un error inesperado mientras se clasificaban los datos. Por favor, inténtalo de nuevo.", 
         results_title: "Resultados",

@@ -1,5 +1,6 @@
 <div class="container toggable mx-auto mt-10 p-6 bg-gray-100 dark:bg-gray-800 rounded-lg shadow-md max-w-lg">
     <h2 class="text-orange-600 text-3xl font-extrabold mb-4 text-center">Chagas Harmonization Tool</h2>
-    <p class="dark:text-white">Lorem ipsum dolor sit amet, consectetur adipiscing elit. In vitae enim et nunc bibendum scelerisque nec et tellus. Maecenas at. </p>
-    <p class="dark:text-white">Exemple de descripció</p>
+    <p class="mt-4 dark:text-white" data-i18n="about1">Chagas Harmonization Tool is an application designed to standardize clinical data for Chagas disease by converting various healthcare inputs into classifications based on Kuschnir, the 2nd Brazilian Consensus, the Latin American Guidelines, and the SBC Guidelines. It streamlines medical interpretation and ensures consistency across different classification systems. </p>
+    <p class="mt-6 dark:text-white" data-i18n="about2">Learn more about Chagas disease:</p>
+    <p class="dark:text-white"><a href="https://www.who.int/es/news-room/fact-sheets/detail/chagas-disease-(american-trypanosomiasis)" target="_blank" class="underline hover:text-orange-600">https://www.who.int/es/news-room/fact-sheets/detail/chagas-disease-(american-trypanosomiasis)</a></pc>
 </div>
