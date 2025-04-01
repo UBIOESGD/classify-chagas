@@ -81,7 +81,7 @@
             }
 
             // Latin-American classification
-            if (($hasNoSymptoms || !$hasCHF) && ($hasNormalEcg || !$ecgFindings) && $params["ecocardio"] == "normal" && $params["xray"] == "normal") {
+            if (($hasNoSymptoms || !$hasCHF) && ($hasNormalEcg || !$ecgFindings) && $params["ecocardio"] == "normal") {
                 $classifications["latinAmerican"] = "A";
             } else if (!$hasCHF && $ecgFindings && $params["ecocardio"] == "abnormal" && isset($params["lvef"]) && $params["lvef"] >= 45) {
                 $classifications["latinAmerican"] = "B1";
@@ -96,7 +96,7 @@
             }
 
             // SBC classification
-            if ($hasNormalEcg) {
+            if ($hasNormalEcg && !$ecgFindings && $params["xray"] == "normal") {
                 $classifications["sbc"] = "A";
             } else if ($hasCHF && $params["nyha"] == "nyha1" && $ecgFindings && !empty($params["lvef"])) {
                 if ($params["lvef"] >= 55) {
