@@ -38,4 +38,4 @@ You can modify the parameters to the specified values of `$params` commented in 
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the LICENSE file for further details.
+This project is licensed under the Apache 2.0 License - see the LICENSE file for further details.
