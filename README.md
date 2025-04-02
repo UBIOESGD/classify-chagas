@@ -17,7 +17,7 @@ If you want to know more about these classification systems, check this [paper](
 
 To access via web to the most recent stable version of the tool, enter using your browser of choice at: [https://datacapture.isglobal.org/chagastool/](https://datacapture.isglobal.org/chagastool/)
 
-## 🚀 Local instalation
+## 🚀 Local installation
 
 You can always clone this repo to test and deploy this project locally:
 
@@ -31,7 +31,7 @@ cd chagas-tool
 If you have access to the project locally, you can test the classification system via console:
 
 ```bash
-   php tests/classificationTest.php
+php tests/classificationTest.php
 ```
 
 You can modify the parameters to the specified values of `$params` commented in the script to simulate the form submitting.
