@@ -1,42 +1,41 @@
 # Chagas Harmonization Tool
+
 A simple web application for classifying and managing variables related to Chagas disease according to the Kuschnir, Brazilian, Latin-American, and SBC classifications. Developed in PHP and JS, it presents a questionnaire format that displays the "severity" level for each classification based on user inputs.
 
-## Usage
-To use and test this app, you will need to first clone this repo into your directory of choice and make sure your PWD is in the root of **/chagas-tool**. Make sure you have also installed Docker, as it is not mandatory, but it will make the process easier. If everything is completed, you can follow these steps:
+## 📊 Classifications
 
-> **1.- Create a Docker image using the *dockerfile* (if you don't want to use Docker, skip this step)**
->
->> docker build -t chagas-tool-image
->
-> **2.- When you have your image created, you can create a container depending on your needs**
->
->> #### For development purposes (if anything on the code changes it will be reflected in real time)
->>
->>> docker run -d --restart unless-stopped -p 5550:80 -v "$(pwd)":/var/www/html --name chagas-tool-container chagas-tool-image - *(Recommended: it will create a persistent development container)*
->>
->> **or**
->>
->>> docker run -p 5550:80 -v "$(pwd)":/var/www/html --name chagas-tool-container chagas-tool-image - *(If you prefer to manually start the container everytime)*
->>
->> **or**
->>
->>> php -S localhost:80 - *(If you don't have Docker installed)*
->>
->>
->> #### For usage only (it will NOT reflect changes in real time)
->>
->>> docker run -d --restart unless-stopped -p 5550:80 --name chagas-tool-container chagas-tool-image - *(Recommended: it will create a persistent container)*
->>
->> **or**
->>
->>> docker run -p 5550:80 --name chagas-tool-container chagas-tool-image - *(If you prefer to manually start the container everytime)*  
->>
->> &nbsp;
->
-> **3.- With your container/server of choice created, you can access in your browser using localhost**
->
->> localhost:5550
->
-> **(Note: You can change the names and ports of the image/container/server as you please, but these are good examples of differentiated ones)**
+This tool provides results for four different classification systems:
 
+- **Kuschnir Classification**: Ranges from 0 to III
+- **2nd Brazilian Consensus**: Ranges from A to D
+- **Latin-American Guidelines**: Ranges from A to D
+- **SBC Guidelines**: Ranges from A to D
 
+If you want to know more about these classification systems, check this [paper](https://drive.google.com/file/d/1bzqSaidY4T7NaXUtzwBXle9FEv3fOPgT/view?usp=sharing).
+
+## 🌐 Access
+
+To access via web to the most recent stable version of the tool, enter using your browser of choice at: [https://datacapture.isglobal.org/chagastool/](https://datacapture.isglobal.org/chagastool/)
+
+## 🚀 Local instalation
+
+You can always clone this repo to test and deploy this project locally:
+
+```bash
+git clone https://github.com/username/chagas-tool.git
+cd chagas-tool
+```
+
+## 💻 Console Testing
+
+If you have access to the project locally, you can test the classification system via console:
+
+```bash
+   php tests/classificationTest.php
+```
+
+You can modify the parameters to the specified values of `$params` commented in the script to simulate the form submitting.
+
+## 📄 License
+
+This project is licensed under the MIT License - see the LICENSE file for further details.
