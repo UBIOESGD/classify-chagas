@@ -22,7 +22,7 @@ To access via web to the most recent stable version of the tool, enter using you
 You can always clone this repo to test and deploy this project locally:
 
 ```bash
-git clone https://github.com/username/chagas-tool.git
+git clone https://github.com/UBIOESGD/chagas-tool.git
 cd chagas-tool
 ```
 
