@@ -17,7 +17,7 @@ If you want to know more about these classification systems, check this [paper](
 
 To access via web to the most recent stable version of the tool, enter using your browser of choice at: [https://datacapture.isglobal.org/chagastool/](https://datacapture.isglobal.org/chagastool/)
 
-## 🚀 Local installation
+## 💻 Local installation
 
 You can always clone this repo to test and deploy this project locally:
 
@@ -26,7 +26,7 @@ git clone https://github.com/username/chagas-tool.git
 cd chagas-tool
 ```
 
-## 💻 Console Testing
+## 🔧​ Console Testing
 
 If you have access to the project locally, you can test the classification system via console:
 
