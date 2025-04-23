@@ -12,8 +12,8 @@ This is **NOT** the main README of the tool. Check the root of the project to fi
 
 **3.-** Extract the CSV downloaded file in the root of this folder (/csvTestWriter) and change its name to **"data.csv"**. 
 > [!IMPORTANT]
-> The file name MUST be data.csv in order for the script to work.
+> The file name **MUST** be **data.csv** in order for the script to work. You theoretically **COULD** change its name into something else using the attributes in the script, but it is not recommended.
 
 ## Disclaimer
 
-As mentioned earlier, this testing script intended use is to read a pre-formatted CSV file to test different rows of different cases and to compare them with the results of the "Classifier.php" class and write the outcome into the same CSV file. If you are not familiar with this tool or the pre-built format of the CSV, please refrain from using this script. Instead, you can use "classificationTest.php", which its instructions are mentioned in the main README file in the root of the project.
+As mentioned earlier, this testing script intended use is to read a pre-formatted CSV file to test different rows of different cases and to compare them with the results of the "Classifier.php" class and write the outcome into the same CSV file. If you are not familiar with this tool or the pre-built format of the CSV, please refrain from using this script. Instead, you can use "classification_test.php", which its instructions are mentioned in the main README file in the root of the project.
