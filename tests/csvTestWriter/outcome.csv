@@ -1,0 +1,2 @@
+id,SYMPTOMS,ECG,XRAY,NYHA,ECOCARDIO,LVEF,MRI,->,KUSCHNIR,BRAZILIAN,LATIN-AME.,SBC,-,PASSED?
+1,chf,"svt, nsvt",cardiomegaly,null,abnormal,55,normal,,0,B1,B2,D,,false
