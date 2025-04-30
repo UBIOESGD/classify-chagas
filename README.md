@@ -31,7 +31,7 @@ cd chagas-tool
 If you have access to the project locally, you can test the classification system via console:
 
 ```bash
-php tests/classificationTest.php
+php tests/classification_test.php
 ```
 
 You can modify the parameters to the specified values of `$params` commented in the script to simulate the form submitting.
