@@ -61,10 +61,15 @@ const translations = {
         
 
         what_is_this: "What is this?", // footer
-        contact: "Contact",
+        contact: "Contact:",
 
-        about1: "Chagas Harmonization Tool is an application designed to standardize clinical data for Chagas disease by converting various healthcare inputs into classifications based on Kuschnir, the 2nd Brazilian Consensus, the Latin American Guidelines, and the SBC Guidelines. It streamlines medical interpretation and ensures consistency across different classification systems.", // about
+        about_desc: "Here you will find all the information you need before proceeding to use this app.",
+        about_sec_1: "What is this app for?",
+        about1: "Chagas Harmonization Tool is an application designed to standardize clinical data for Chagas disease by converting various healthcare inputs into classifications based on Kuschnir, the 2nd Brazilian Consensus, the Latin American Guidelines, and the SBC Guidelines. It streamlines medical interpretation and ensures consistency across different classification systems.",
+        about_sec_2: "References and external links",
         about2: "Learn more about Chagas disease:",
+        about_sec_3: "Classification assumptions",
+        about3: "In the absence of a standardized consensus for several classification scenarios, certain inputs have been interpreted or assumed at our discretion. Below is a list of the assumptions made.",
 
         unexpected: "Something unexpected ocurred while classifiyng data. Please try again.", // results
         results_title: "Results",
@@ -132,10 +137,15 @@ const translations = {
         send_button: "Enviar",
 
         what_is_this: "¿Qué es esto?",
-        contact: "Contacto",
+        contact: "Contacto:",
 
+        about_desc: "Aquí encontrarás toda la información que necesitas para empezar a usar la aplicación.",
+        about_sec_1: "¿Para qué sirve esta aplicación?",
         about1: "Chagas Harmonization Tool (Herramienta de Armonización de Chagas) es una aplicación diseñada para estandarizar datos clínicos de la enfermedad de Chagas, convirtiendo diversos inputs sanitarios en clasificaciones según Kuschnir, el 2° Consenso Brasileño, las Guías Latinoamericanas y las Guías de la SBC. Optimiza la interpretación médica y garantiza coherencia entre distintos sistemas de clasificación.",
+        about_sec_2: "Referencias y enlaces externos",
         about2: "Aprende más sobre la enfermedad de Chagas:",
+        about_sec_3: "Criterios asumidos para la clasificación",
+        about3: "Ante la ausencia de un consenso estandarizado para varios escenarios de clasificación, ciertos datos de entrada han sido interpretados o asumidos a nuestra discreción. A continuación se presenta una lista de las suposiciones realizadas.",
 
         unexpected: "Ha ocurrido un error inesperado mientras se clasificaban los datos. Por favor, inténtalo de nuevo.", 
         results_title: "Resultados",
