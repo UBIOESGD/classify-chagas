@@ -173,14 +173,24 @@ function initFormFunctionality() {
         });
     });
 
+    // Function that checks if any of the symptoms checkboxes is checked to enable/disable send button
     function handleSubmitButton() {
-        const symptomsCheckboxes = document.querySelectorAll("input[name='symptoms[]']");
-        symptomCheckboxes.forEach(checkbox => {
-            if (checkbox.checked && document.querySelector("#submit").disabled) {
-                document.querySelector("#submit").disabled = false;
-            }
-        });
+        const symptomCheckboxes = document.querySelectorAll("input[name='symptoms[]']");
+        const submitButton = document.querySelector("#submit");
+        const requiredText = document.querySelector("#required_text");
+        const anyChecked = Array.from(symptomCheckboxes).some(checkbox => checkbox.checked);
+        submitButton.disabled = !anyChecked;
+        if (requiredText.classList.contains("hidden")) {
+            requiredText.classList.remove("hidden");
+        } else {
+            requiredText.classList.add("hidden");
+        }
     }
+    
+    symptomCheckboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', handleSubmitButton);
+    });
+    
     
     handleNoSymptomsCheckbox(); // on init
     handleNormalSinusCheckbox();

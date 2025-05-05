@@ -22,7 +22,7 @@
                 <label class="block items-center"><input type="checkbox" name="symptoms[]" value="chf" class="accent-orange-500"> <span class="dark:text-white" data-i18n="dyspnea">Dyspnea (CHF)</span></label>
                 <label class="block items-center"><input type="checkbox" name="symptoms[]" value="no-chf" class="accent-orange-500"> <span class="dark:text-white" data-i18n="chest_pain">Chest Pain</span></label>
             </div>
-            <div class="mt-6 font-semibold text-red-600 hidden">
+            <div id="required_text" class="mt-6 font-semibold text-red-600 hidden">
                 <label>* This field is required.</label>
             </div>
         </div>
@@ -85,7 +85,7 @@
 
         <div class="pt-3">
             <input type="hidden" id="action" name="action" value="classificationSubmit">
-            <button disabled id="submit" type="submit" class="w-full bg-orange-300 text-white p-3 rounded-lg transition duration-300" data-i18n="send_button">Send</button>
+            <button disabled id="submit" type="submit" class="w-full bg-orange-600 disabled:bg-orange-300 text-white p-3 rounded-lg transition duration-300" data-i18n="send_button">Send</button>
         </div>
 
     </form>
