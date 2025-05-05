@@ -9,7 +9,7 @@ const translations = {
         mode: "Mode",
 
         form_title: "Classification Form", // form
-        form_info: "* If any of the next inputs were not performed or do not have data, leave them blank.",
+        form_info: "Note: Most of the following inputs are not required, so if they were not performed or there is no data available, you can leave them blank. However, keep in mind that assumptions will be made for the classifications in certain scenarios if not enough information is provided. Check the 'About' page for further details.",
         symptoms_label: "Symptoms:",
         nyha_label: "NYHA:",
         ecg_label: "ECG / Holter Findings:",
@@ -86,7 +86,7 @@ const translations = {
         mode: "Tema",
 
         form_title: "Formulario de Clasificación",
-        form_info: "* Si alguno de los siguientes datos no se ha realizado o no hay información, déjalo en blanco.",
+        form_info: "Nota: La mayoría de los siguientes campos no son obligatorios, así que si no se han realizado o no hay datos disponibles, puedes dejarlos en blanco. Sin embargo, ten en cuenta que se harán suposiciones de criterio para las clasificaciones en ciertos casos si no se proporciona suficiente información. Consulta la página 'Acerca de' para más detalles.",
         symptoms_label: "Síntomas:",
         nyha_label: "Clasificación NYHA:",
         ecg_label: "Hallazgos en ECG / Holter:",

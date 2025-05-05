@@ -1,7 +1,10 @@
-<div class="container toggable mx-auto mt-10 mb-10 p-6 bg-gray-100 dark:bg-gray-800 rounded-lg shadow-md max-w-lg">
+<div class="container toggable mx-auto mt-10 mb-10 p-6 bg-gray-100 dark:bg-gray-800 rounded-lg shadow-md max-w-2xl">
     <h2 class="text-orange-600 text-3xl font-extrabold mb-4 text-center" data-i18n="form_title">Classification Form</h2>
-    <p id="inform" class="text-gray-800 dark:text-gray-200 mt-4 mb-6 text-sm font-semibold italic" data-i18n="form_info">* If any of the next inputs were not performed or do not have data, leave them blank.</p>
 
+    <div class="bg-red-300 border-l-8 border-red-600 rounded-md p-2 mb-7 mt-7">
+        <p id="inform" class="text-grey-900 mt-4 mb-4 text-sm font-semibold italic" data-i18n="form_info"> Note: most of the next inputs are not required, so if they were not performed or do not have data, you can leave them blank. However, take in note that assumptions will be made for the classifications in some scenarios if not enough information is entered. Learn more about the assumptions <a href="/index.php?action=showForm">here</a>.</p>
+    </div>
+    
     <form action="index.php" method="POST" class="space-y-6">
         
         <div id="symptoms" class="form-container bg-white dark:bg-gray-700 p-4 rounded-md shadow">
@@ -18,6 +21,9 @@
                 <label class="block items-center"><input type="checkbox" name="symptoms[]" value="chf" class="accent-orange-500"> <span class="dark:text-white" data-i18n="weight_gain">Weight Gain (CHF)</span></label>
                 <label class="block items-center"><input type="checkbox" name="symptoms[]" value="chf" class="accent-orange-500"> <span class="dark:text-white" data-i18n="dyspnea">Dyspnea (CHF)</span></label>
                 <label class="block items-center"><input type="checkbox" name="symptoms[]" value="no-chf" class="accent-orange-500"> <span class="dark:text-white" data-i18n="chest_pain">Chest Pain</span></label>
+            </div>
+            <div class="mt-6 font-semibold text-red-600 hidden">
+                <label>* This field is required.</label>
             </div>
         </div>
 
@@ -79,7 +85,7 @@
 
         <div class="pt-3">
             <input type="hidden" id="action" name="action" value="classificationSubmit">
-            <button type="submit" class="w-full bg-orange-600 text-white p-3 rounded-lg hover:bg-orange-700 transition duration-300" data-i18n="send_button">Send</button>
+            <button disabled id="submit" type="submit" class="w-full bg-orange-300 text-white p-3 rounded-lg transition duration-300" data-i18n="send_button">Send</button>
         </div>
 
     </form>

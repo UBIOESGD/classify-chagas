@@ -172,8 +172,18 @@ function initFormFunctionality() {
             }
         });
     });
+
+    function handleSubmitButton() {
+        const symptomsCheckboxes = document.querySelectorAll("input[name='symptoms[]']");
+        symptomCheckboxes.forEach(checkbox => {
+            if (checkbox.checked && document.querySelector("#submit").disabled) {
+                document.querySelector("#submit").disabled = false;
+            }
+        });
+    }
     
     handleNoSymptomsCheckbox(); // on init
     handleNormalSinusCheckbox();
+    handleSubmitButton();
     
 }

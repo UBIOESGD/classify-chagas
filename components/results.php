@@ -1,4 +1,4 @@
-<div class="container toggable mx-auto mt-10 p-6 bg-gray-100 dark:bg-gray-800 rounded-lg shadow-md max-w-lg">
+<div class="container toggable mx-auto mt-10 p-6 bg-gray-100 dark:bg-gray-800 rounded-lg shadow-md max-w-xl">
     <h2 class="text-orange-600 text-3xl font-extrabold mb-4 text-center" data-i18n="results_title">Results</h2>
 
     <?php
