@@ -23,7 +23,7 @@
                 <label class="block items-center"><input type="checkbox" name="symptoms[]" value="no-chf" class="accent-orange-500"> <span class="dark:text-white" data-i18n="chest_pain">Chest Pain</span></label>
             </div>
             <div id="required_text" class="mt-6 font-semibold text-red-600 hidden">
-                <label>* This field is required.</label>
+                <label data-i18n="required_text">* This field is required.</label>
             </div>
         </div>
 
