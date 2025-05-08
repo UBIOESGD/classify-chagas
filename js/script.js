@@ -179,11 +179,13 @@ function initFormFunctionality() {
         const submitButton = document.querySelector("#submit");
         const requiredText = document.querySelector("#required_text");
         const anyChecked = Array.from(symptomCheckboxes).some(checkbox => checkbox.checked);
+        
         submitButton.disabled = !anyChecked;
-        if (requiredText.classList.contains("hidden")) {
-            requiredText.classList.remove("hidden");
-        } else {
+        
+        if (anyChecked) {
             requiredText.classList.add("hidden");
+        } else {
+            requiredText.classList.remove("hidden");
         }
     }
     
