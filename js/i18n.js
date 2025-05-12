@@ -76,7 +76,11 @@ const translations = {
         results_title: "Results",
         results_classification: "Classification",
         results_value: "Value",
-        cannot_determine: "Cannot determine which classification based on the retrieved inputs."
+        cannot_determine: "Cannot determine which classification based on the retrieved inputs.",
+        min_kuschnir: "The minimum criteria to classify was not met. Please, enter at least data for Symptoms and ECG or X-Ray.",
+        min_others: "The minimum criteria to classify was not met. Please, enter at least data for Symptoms and ECG.",
+        assumptions: "As not enough information has been given to fully classify, assumptions has been taken. Learn more in the 'About' page.",
+        taking_in_account: "Taking in account:"
 
 
     },
@@ -153,7 +157,11 @@ const translations = {
         results_title: "Resultados",
         results_classification: "Clasificación",
         results_value: "Valor",
-        cannot_determine: "No se ha podido determinar el valor basándonos en los datos recibidos."
+        cannot_determine: "No se ha podido determinar el valor basándonos en los datos recibidos.",
+        min_kuschnir: "Los criterios mínimos de clasificación no se han cumplido. Por favor, introduce datos mínimo para los Síntomas y ECG o Rayos-X.",
+        min_others: "Los criterios mínimos de clasificación no se han cumplido. Por favor, introduce datos mínimo para los Síntomas y ECG.",
+        assumptions: "No se ha introducido suficiente información para clasificar correctamente, así que se han asumido ciertos criterios. Consulta la página 'Acerca de' para saber como funciona.",
+        taking_in_account: "Teniendo en cuenta:"
 
     }
 };
