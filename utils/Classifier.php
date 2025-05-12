@@ -16,7 +16,7 @@
 
             // Create the classifications array and establish if assumptions has been taken (default false)
             $classifications = [];
-            $classifications["assumptions"] = true;
+            $classifications["assumptions"] = false;
             //var_dump($params);
 
             // AUX ATTRIBUTES
