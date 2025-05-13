@@ -7,7 +7,7 @@ A simple web application for classifying and managing variables related to Chaga
 This tool provides results for four different classification systems:
 
 - **Kuschnir Classification**: Ranges from 0 to III
-- **2nd Brazilian Consensus**: Ranges from A to D
+- **2nd Brazilian Consensus**: Ranges from 0 to D
 - **Latin-American Guidelines**: Ranges from A to D
 - **SBC Guidelines**: Ranges from A to D
 
