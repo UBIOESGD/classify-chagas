@@ -38,7 +38,7 @@
                 </li>
                 <li class="dark:text-white">
                     <strong data-i18n="brazilian_classification">2nd Brazilian Consenus classification:</strong>
-                    <span data-i18n="brazilian_li">No specific assumptions were taken.</span>
+                    <span data-i18n="brazilian_li">No specific assumptions were taken, however, a new classification value not originally present in the classification table was added for cases of no affectation, '0'.</span>
                 </li>
                 <li class="dark:text-white">
                     <strong data-i18n="la_classification">Latin-American classification:</strong>
