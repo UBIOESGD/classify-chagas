@@ -88,6 +88,7 @@
                     $classifications["brazilian"] = "A";
                 } else if (!$hasCHF && $hasNormalEcg && $params["ecocardio"] == "normal") {
                     $classifications["brazilian"] = "0";
+                    $classifications["assumptions"] = true;
                 } else {
                     $classifications["brazilian"] = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
                 }
