@@ -46,7 +46,7 @@
                 </li>
                 <li class="dark:text-white">
                     <strong data-i18n="sbc_classification">SBC classification:</strong>
-                    <span data-i18n="sbc_li">No specific assumptions were taken.</span>
+                    <span data-i18n="sbc_li">We assumed a 'B2' classification value requires a 'normal' input on X-Ray.</span>
                 </li>
             </ul>        
         </div>

@@ -123,15 +123,16 @@
             // SBC classification
             if (isset($params["symptoms"]) && isset($params["ecg"])) { // first check, if not Symptoms + ECG does not classify
 
-                if ($hasCHF && $CHFtype == "advanced" && $hasSVT && $params["lvef"] <= 25 && $params["mri"] == "myocardial-f") {
+                if ($hasCHF && $CHFtype == "advanced" && $hasSVT && $params["lvef"] <= 25 && $params["mri"] == "myocardial-f" && $params["xray"] == "cardiomegaly") {
                     $classifications["sbc"] = "D";
-                } else if ($hasCHF && isset($params["nyha"]) && $hasSVT && $params["lvef"] < 55 && $params["lvef"] > 25 && $params["mri"] == "myocardial-f") {
+                } else if ($hasCHF && isset($params["nyha"]) && $hasSVT && $params["lvef"] < 55 && $params["lvef"] > 25 && $params["mri"] == "myocardial-f" && $params["xray"] == "cardiomegaly") {
                     $classifications["sbc"] = "C";
-                } else if ($hasCHF && $params["nyha"] == "nyha1" && $ecgFindings && !empty($params["lvef"])) {
-                    if ($params["lvef"] >= 55) {
-                        $classifications["sbc"] = "B1";
-                    } else {
+                } else if ($hasCHF && $params["nyha"] == "nyha1" && $ecgFindings && !empty($params["lvef"]) && $params["xray"] == "normal") {
+                    if ($params["lvef"] < 55) {
                         $classifications["sbc"] = "B2";
+                        $classifications["assumptions"] = true;
+                    } else {
+                        $classifications["sbc"] = "B1";
                     }
                 } else if ($hasNormalEcg && !$ecgFindings && $params["xray"] == "normal") {
                     $classifications["sbc"] = "A";
