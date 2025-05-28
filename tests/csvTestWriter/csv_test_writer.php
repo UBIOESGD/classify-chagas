@@ -1,10 +1,4 @@
 <?php
-/**
- * Script simplificado para probar clasificaciones contra CSV
- * Genera flags individuales para cada clasificación
- * @author UBIOESGD 
- */
-
 require_once '../../utils/Classifier.php';
 
 // FILE NAMES
