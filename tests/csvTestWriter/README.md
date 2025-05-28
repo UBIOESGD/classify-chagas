@@ -10,9 +10,14 @@ This is **NOT** the main README of the tool. Check the root of the project to fi
 
 **2.-** Download the "Casos de prueba" tab from "Comparative table chagas classification" Google Spreadsheet in the shared drive folder as a CSV format. If you don't know or don't recognise this document, you shouldn't use this test.
 
-**3.-** Extract the CSV downloaded file in the root of this folder (/csvTestWriter) and change its name to **"data.csv"**. 
+**3.-** Move the CSV downloaded file in the root of this folder (/csvTestWriter) and change its name to **"data.csv"**. 
 > [!IMPORTANT]
 > The file name **MUST** be **data.csv** in order for the script to work. You theoretically **COULD** change its name into something else using the attributes in the script, but it is not recommended.
+
+**4.-** Run the script making sure you are in the root of /csvTestWriter:
+```bash
+php csv_test_writer.php
+```
 
 ## Disclaimer
 
