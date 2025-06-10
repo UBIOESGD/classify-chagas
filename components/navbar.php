@@ -1,7 +1,7 @@
 <nav class="bg-orange-600 p-4 shadow-md">
     <div class="container mx-auto flex items-center justify-between">
         <a href="index.php?action=about" class="flex items-center gap-3 text-white text-lg font-medium tracking-wide transition-transform duration-300 hover:scale-105">
-            <img src="public/notfound.png" alt="Logo" class="h-10 w-10 rounded-lg shadow-md">
+            <img src="public/pattern.png" alt="Logo" class="h-10 w-13 rounded-lg shadow-md">
             <span class="hidden md:inline">Chagas Harmonization Tool</span>
         </a>
        

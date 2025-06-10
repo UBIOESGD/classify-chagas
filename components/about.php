@@ -34,7 +34,7 @@
             <ul class="mt-4 list-disc ml-6 mr-6 space-y-2">
                 <li class="dark:text-white">
                     <strong data-i18n="kuschnir_classification">Kuschnir classification:</strong>
-                    <span data-i18n="kuschnir_li">No specific assumptions were taken.</span>
+                    <span data-i18n="kuschnir_li">We assumed a '0' classification doesn't require a 'normal' X-Ray input if both Symptoms and ECG don't have altered values.</span>
                 </li>
                 <li class="dark:text-white">
                     <strong data-i18n="brazilian_classification">2nd Brazilian Consenus classification:</strong>
@@ -58,7 +58,7 @@
         </summary>
         <div class="p-4 bg-gray-50 dark:bg-gray-700/50 text-gray-700 dark:text-gray-200">
             <p class="dark:text-white" data-i18n="about2">Learn more about Chagas disease:</p>
-            <p class="dark:text-white"><a href="https://www.who.int/es/news-room/fact-sheets/detail/chagas-disease-(american-trypanosomiasis)" target="_blank" class="underline hover:text-orange-600 font-semibold">https://www.who.int/es/news-room/fact-sheets/detail/chagas-disease-(american-trypanosomiasis)</a></p>        
+            <p class="dark:text-white"><a href="https://infochagas.org/" target="_blank" class="underline hover:text-orange-600 font-semibold">https://infochagas.org/</a></p>        
         </div>
     </details>
 

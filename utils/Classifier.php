@@ -60,8 +60,12 @@
                     $classifications["kuschnir"] = "II";
                 } else if (!$hasCHF && $ecgFindings && $params["xray"] == "normal") {
                     $classifications["kuschnir"] = "I";
-                } else if (!$hasCHF && (!$ecgFindings || $hasNormalEcg) && $params["xray"] == "normal") {
+                } else if (!$hasCHF && (!$ecgFindings || $hasNormalEcg)) {
                     $classifications["kuschnir"] = "0";
+                    $classifications["assumptions"] = true; // ASSUMPTION: if we don't detect a value in xray we will assume its normality to classify as a 0
+                    if ($params["xray"] == "normal") { 
+                        $classifications["assumptions"] = false;
+                    }
                 } else {
                     $classifications["kuschnir"] = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
                 }
