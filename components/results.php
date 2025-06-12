@@ -8,34 +8,38 @@
             if(!empty($params["data"])) {
 
                 // Save the individual selected params
-                $symptomsToShow = "<i>No data</i>";
-                if (!empty($params["data"]["symptoms"])) {
-                    $symptomsToShow = implode(", ", $params["data"]["symptoms"]);
+                $symptomsToShow = "<span data-result='no-data'>No data</span>";
+                if (!empty($params["data"]["symptoms"])) { // show only 1 no-chf or chf (the last one with priority)
+                    $symptoms = array_unique($params["data"]["symptoms"]);
+                    if (in_array("chf", $symptoms) && in_array("no-chf", $symptoms)) {
+                        $symptoms = array_diff($symptoms, ["no-chf"]);
+                    }
+                    $symptomsToShow = "<span data-result='symptoms'>" . implode(", ", $symptoms) . "</span>";
                 }
 
-                $ecgToShow = "<i>No data</i>";
+                $ecgToShow = "<span data-result='no-data'>No data</span>";
                 if (!empty($params["data"]["ecg"])) {
-                    $ecgToShow = implode(", ", $params["data"]["ecg"]);
+                    $ecgToShow = "<span data-result='ecg'>" . implode(", ", $params["data"]["ecg"]) . "</span>";
                 }
 
-                $xrayToShow = "<i>No data</i>";
+                $xrayToShow = "<span data-result='no-data'>No data</span>";
                 if (!empty($params["data"]["xray"])) {
-                    $xrayToShow = $params["data"]["xray"];
+                    $xrayToShow = "<span data-result='xray'>" . $params["data"]["xray"] . "</span>";
                 }
 
-                $ecoToShow = "<i>No data</i>";
+                $ecoToShow = "<span data-result='no-data'>No data</span>";
                 if (!empty($params["data"]["ecocardio"])) {
-                    $ecoToShow = $params["data"]["ecocardio"];
+                    $ecoToShow = "<span data-result='ecocardio'>" . $params["data"]["ecocardio"] . "</span>";
                 }
 
-                $lvefToShow = "<i>No data</i>";
+                $lvefToShow = "<span data-result='no-data'>No data</span>";
                 if (!empty($params["data"]["lvef"])) {
                     $lvefToShow = $params["data"]["lvef"] . " %";
                 }
 
-                $mriToShow = "<i>No data</i>";
+                $mriToShow = "<span data-result='no-data'>No data</span>";
                 if (!empty($params["data"]["mri"])) {
-                    $mriToShow = $params["data"]["mri"];
+                    $mriToShow = "<span data-result='mri'>" . $params["data"]["mri"] . "</span>";
                 }
 
                 // Calculate the result for the different classifications
