@@ -209,6 +209,12 @@ function translatePage(lang) {
     document.querySelectorAll("[data-i18n]").forEach(el => { // for each element we translate
         el.innerText = translations[lang][el.dataset.i18n];
     });
+
+    // Dispatch custom event for results page translation
+    const languageChangeEvent = new CustomEvent('languageChanged', {
+        detail: { language: lang }
+    });
+    document.dispatchEvent(languageChangeEvent);
 }
 
 // Event listener for page loaded translating to the saved language in localstorage

@@ -34,6 +34,7 @@
 
     <script defer src="js/script.js"></script>
     <script defer src="js/i18n.js"></script>
+    <script defer src="js/results-data.js"></script>
 </body>
 </html>
 
