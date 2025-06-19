@@ -227,4 +227,5 @@ document.addEventListener("DOMContentLoaded", () => {
 // Event listener for language selector toggle
 document.getElementById("language-selector").addEventListener("change", function() {
     translatePage(this.value);
+    location.reload();
 });

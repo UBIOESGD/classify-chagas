@@ -75,6 +75,7 @@
             document.getElementById("language-selector").value = value;
             document.getElementById("mobile-language-selector").value = value;
             translatePage(value);
+            location.reload();
         }
 
         // Event listener for language selector to sync values

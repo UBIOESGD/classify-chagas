@@ -15,46 +15,6 @@ const dict = {
             "en": "No symptoms",
             "es": "Sin síntomas"
         },
-        "dizziness": {
-            "en": "Dizziness",
-            "es": "Mareo/s"
-        },
-        "syncope": {
-            "en": "Syncope",
-            "es": "Síncope"
-        },
-        "palpitations": {
-            "en": "Palpitations",
-            "es": "Palpitaciones"
-        },
-        "peripheral_edema": {
-            "en": "Peripheral edema (CHF)",
-            "es": "Edema periférico (IC)"
-        },
-        "wheezing": {
-            "en": "Wheezing (CHF)",
-            "es": "Sibilancias (IC)"
-        },
-        "fatigue": {
-            "en": "Fatigue (CHF)",
-            "es": "Fatiga (IC)"
-        },
-        "abdominal_distention": {
-            "en": "Abdominal distention (CHF)",
-            "es": "Distensión abdominal (IC)"
-        },
-        "weight_gain": {
-            "en": "Weight gain (CHF)",
-            "es": "Incremento de peso corporal (IC)"
-        },
-        "dyspnea": {
-            "en": "Dyspnea (CHF)",
-            "es": "Dísnea (IC)"
-        },
-        "chest_pain": {
-            "en": "Chest pain",
-            "es": "Dolor de pecho"
-        },
         "chf": {
             "en": "Chronic Heart Failure symptoms",
             "es": "Síntomas de Insuficiencia Cardíaca crónica"
@@ -66,23 +26,23 @@ const dict = {
     },
 
     "ecg": {
-        "normal_sinus": {
+        "normal": {
             "en": "Normal sinus rhythm",
             "es": "Ritmo sinusal normal" 
         },
-        "heart_rate_40": {
+        "sinus-brady": {
             "en": "Heart rate < 40 bpm",
             "es": "Frecuencia cardíaca < 40 lpm"
         },
-        "sinus_node_dysfunction": {
+        "sinus-node": {
             "en": "Sinus node dysfunction",
             "es": "Disfunción del nodo sinusal"
         },
-        "atrial_fibrillation": {
+        "af": {
             "en": "Atrial fibrillation",
             "es": "Fibrilación auricular"
         },
-        "extrasystoles": {
+        "ves": {
             "en": "Polymorphic/repetitive ventricular extrasystoles",
             "es": "Extrasístoles ventriculares polimórficas/repetitivas"
         },
@@ -94,7 +54,7 @@ const dict = {
             "en": "Sustained ventricular tachycardia (SVT)",
             "es": "Taquicardia ventricular sostenida (TVS)"
         },
-        "avb_2nd": {
+        "avb": {
             "en": "Complete/2nd degree atrioventricular block (AVB)",
             "es": "Bloqueo auriculoventricular completo/de segundo grado"
         },
@@ -106,21 +66,17 @@ const dict = {
             "en": "Left bundle branch block (LBBB)",
             "es": "Bloqueo de rama izquierda (BRI)"
         },
-        "stt_changes": {
+        "t-changes": {
             "en": "ST-T changes",
             "es": "Cambios en el segmento ST/onda T"
         },
-        "electrically_inactive_zones": {
+        "inactive-zones": {
             "en": "Electrically inactive zones",
             "es": "Zonas eléctricamente inactivas"
         },
-        "sinus_bradycardia": {
+        "sinus-brad": {
             "en": "Sinus bradycardia",
             "es": "Bradicardia sinusal"
-        },
-        "avb_1st": {
-            "en": "1st degree atrioventricular block (AVB)",
-            "es": "Bloqueo auriculoventricular de primer grado"
         },
         "irbb": {
             "en": "Incomplete right bundle branch block (IRBB)",
@@ -130,11 +86,11 @@ const dict = {
             "en": "Upper anterior fascicular block (LAFB)",
             "es": "Bloqueo fascicular anterior izquierdo (BFAI)"
         },
-        "non_stt_changes": {
+        "no-t-changes": {
             "en": "Non-specific ST-T changes",
             "es": "Cambios no específicos en el segmento ST/onda T"
         },
-        "low_voltage": {
+        "low-voltage": {
             "en": "Low voltage",
             "es": "Bajo voltaje"
         }
@@ -167,7 +123,7 @@ const dict = {
             "en": "Normal",
             "es": "Normal"
         },
-        "myocardial_fibrosis": {
+        "myocardial-f": {
             "en": "Myocardial fibrosis",
             "es": "Fibrosis miocárdica"
         }
@@ -175,16 +131,26 @@ const dict = {
 };
 
 /**
+ * Stores original values in data attributes for bidirectional translation.
+ */
+function storeOriginalValues() {
+    const resultSpans = document.querySelectorAll('[data-result]');
+    resultSpans.forEach(span => {
+        if (!span.hasAttribute('data-original-value')) { // only stores data if not already stored
+            const originalText = span.textContent.trim();
+            span.setAttribute('data-original-value', originalText);
+        }
+    });
+}
+
+/**
  * Translates the result data fields based on the current language
  * @param {string} lang - Language code ('en' or 'es')
  */
 function translateResultsData(lang) {
-    // Get all result spans
-    const resultSpans = document.querySelectorAll('[data-result]');
-    
-    resultSpans.forEach(span => {
+    const resultSpans = document.querySelectorAll('[data-result]'); // get all result spans
+    resultSpans.forEach(span => {  // for each span attribute translates accordingly
         const resultType = span.getAttribute('data-result');
-        
         if (resultType === 'no-data') {
             span.textContent = dict["no-data"][lang];
         } else if (resultType === 'symptoms') {
@@ -202,104 +168,112 @@ function translateResultsData(lang) {
 }
 
 /**
- * Translates symptoms with CHF priority logic
+ * Translates symptoms with CHF priority logic using original values
  * @param {HTMLElement} span - The span element containing symptoms
  * @param {string} lang - Language code
  */
 function translateSymptoms(span, lang) {
-    const symptomsText = span.textContent.trim();
+    // Use original value if available, otherwise current text
+    const originalText = span.getAttribute('data-original-value') || span.textContent.trim();
     
-    if (symptomsText === 'No data' || symptomsText === 'Sin datos') {
+    // Check if it's "No data" in any language
+    if (originalText === 'No data' || originalText === 'Sin datos') {
         span.textContent = dict["no-data"][lang];
         return;
     }
     
-    const symptoms = symptomsText.split(', ').map(s => s.trim());
+    const symptoms = originalText.split(', ').map(s => s.trim());
     
-    // Check if CHF symptoms are present (priority logic)
-    const chfSymptoms = ['peripheral_edema', 'wheezing', 'fatigue', 'abdominal_distention', 'weight_gain', 'dyspnea'];
-    const hasChfSymptom = symptoms.some(symptom => chfSymptoms.includes(symptom));
-    
-    if (hasChfSymptom && symptoms.includes('no-chf')) {
-        // Remove no-chf if CHF symptoms are present
-        const filteredSymptoms = symptoms.filter(s => s !== 'no-chf');
-        translateSymptomsList(span, filteredSymptoms, lang);
-    } else if (symptoms.includes('chf')) {
-        // If 'chf' is present, show only CHF symptoms message
+    // Priority logic: CHF symptoms take precedence
+    if (symptoms.includes('chf')) {
         span.textContent = dict.symptoms.chf[lang];
     } else if (symptoms.includes('no-chf')) {
-        // If only 'no-chf' is present
         span.textContent = dict.symptoms["no-chf"][lang];
+    } else if (symptoms.includes('no-symptoms')) {
+        span.textContent = dict.symptoms["no-symptoms"][lang];
     } else {
-        // Translate individual symptoms
-        translateSymptomsList(span, symptoms, lang);
+        // If none of the main categories, translate individual symptoms
+        const translatedSymptoms = symptoms.map(symptom => {
+            return dict.symptoms[symptom] ? dict.symptoms[symptom][lang] : symptom;
+        }).filter(s => s); // Remove empty translations
+        
+        span.textContent = translatedSymptoms.length > 0 ? translatedSymptoms.join(', ') : dict["no-data"][lang];
     }
 }
 
 /**
- * Translates a list of individual symptoms
- * @param {HTMLElement} span - The span element
- * @param {Array} symptoms - Array of symptom keys
- * @param {string} lang - Language code
- */
-function translateSymptomsList(span, symptoms, lang) {
-    const translatedSymptoms = symptoms.map(symptom => {
-        return dict.symptoms[symptom] ? dict.symptoms[symptom][lang] : symptom;
-    });
-    span.textContent = translatedSymptoms.join(', ');
-}
-
-/**
- * Translates ECG findings
+ * Translates ECG findings (array of findings) using original values
  * @param {HTMLElement} span - The span element containing ECG data
  * @param {string} lang - Language code
  */
 function translateEcg(span, lang) {
-    const ecgText = span.textContent.trim();
+    // Use original value if available, otherwise current text
+    const originalText = span.getAttribute('data-original-value') || span.textContent.trim();
     
-    if (ecgText === 'No data' || ecgText === 'Sin datos') {
+    // Check if it's "No data" in any language
+    if (originalText === 'No data' || originalText === 'Sin datos') {
         span.textContent = dict["no-data"][lang];
         return;
     }
     
-    const ecgFindings = ecgText.split(', ').map(s => s.trim());
-    const translatedFindings = ecgFindings.map(finding => {
-        return dict.ecg[finding] ? dict.ecg[finding][lang] : finding;
+    const ecgFindings = originalText.split(', ').map(s => s.trim());
+    const translatedFindings = [];
+    
+    ecgFindings.forEach(finding => {
+        if (dict.ecg[finding]) {
+            translatedFindings.push(dict.ecg[finding][lang]);
+        } else {
+            // Keep original if no translation found
+            translatedFindings.push(finding);
+        }
     });
     
-    span.textContent = translatedFindings.join(', ');
+    span.textContent = translatedFindings.length > 0 ? translatedFindings.join(', ') : dict["no-data"][lang];
 }
 
 /**
- * Translates single field values (xray, ecocardio, mri)
+ * Translates single field values (xray, ecocardio, mri) using original values
  * @param {HTMLElement} span - The span element
  * @param {string} lang - Language code
  * @param {string} fieldType - Type of field (xray, ecocardio, mri)
  */
 function translateSingleField(span, lang, fieldType) {
-    const fieldText = span.textContent.trim();
+    // Use original value if available, otherwise current text
+    const originalText = span.getAttribute('data-original-value') || span.textContent.trim();
     
-    if (fieldText === 'No data' || fieldText === 'Sin datos') {
+    // Check if it's "No data" in any language
+    if (originalText === 'No data' || originalText === 'Sin datos') {
         span.textContent = dict["no-data"][lang];
         return;
     }
     
-    if (dict[fieldType][fieldText]) {
-        span.textContent = dict[fieldType][fieldText][lang];
+    if (dict[fieldType] && dict[fieldType][originalText]) {
+        span.textContent = dict[fieldType][originalText][lang];
     }
+    // If no translation found, keep original text (for LVEF numbers, etc.)
 }
 
 /**
- * Syncs with the main translation system
+ * Gets current language from localStorage or defaults to English
+ * @returns {string} Language code
  */
-function syncWithMainTranslation() {
-    const lang = localStorage.getItem("lang") || "en";
+function getCurrentLanguage() {
+    return localStorage.getItem("lang") || "en";
+}
+
+/**
+ * Initial translation on page load
+ */
+function initializeTranslation() {
+    // First store original values, then translate
+    storeOriginalValues();
+    const lang = getCurrentLanguage();
     translateResultsData(lang);
 }
 
 // Event listener for when the page loads
 document.addEventListener("DOMContentLoaded", () => {
-    syncWithMainTranslation();
+    initializeTranslation();
 });
 
 // Listen for language changes from the main translation system
@@ -307,32 +281,56 @@ document.addEventListener("languageChanged", (event) => {
     translateResultsData(event.detail.language);
 });
 
-// Also listen for storage changes in case language is changed in another tab
+// Listen for storage changes in case language is changed in another tab
 window.addEventListener('storage', (event) => {
     if (event.key === 'lang') {
         translateResultsData(event.newValue || 'en');
     }
 });
 
-// Observe changes in language selectors to trigger translation
-const observer = new MutationObserver(() => {
-    syncWithMainTranslation();
-});
+// Additional fallback: Check for language changes periodically
+let lastLanguage = getCurrentLanguage();
+setInterval(() => {
+    const currentLanguage = getCurrentLanguage();
+    if (currentLanguage !== lastLanguage) {
+        translateResultsData(currentLanguage);
+        lastLanguage = currentLanguage;
+    }
+}, 500); // Check every 500ms
 
-// Start observing when selectors are available
-document.addEventListener("DOMContentLoaded", () => {
+// Observer to detect when language selector changes
+const observeLanguageSelectors = () => {
     const languageSelector = document.getElementById("language-selector");
     const mobileLanguageSelector = document.getElementById("mobile-language-selector");
     
     if (languageSelector) {
         languageSelector.addEventListener('change', () => {
-            setTimeout(syncWithMainTranslation, 100); // Small delay to ensure localStorage is updated
+            // Small delay to ensure localStorage is updated by main i18n script
+            setTimeout(() => {
+                translateResultsData(languageSelector.value);
+            }, 100);
         });
     }
     
     if (mobileLanguageSelector) {
         mobileLanguageSelector.addEventListener('change', () => {
-            setTimeout(syncWithMainTranslation, 100);
+            setTimeout(() => {
+                translateResultsData(mobileLanguageSelector.value);
+            }, 100);
         });
     }
+};
+
+// Initialize language selector observers when DOM is ready
+document.addEventListener("DOMContentLoaded", observeLanguageSelectors);
+
+// Also observe when selectors are dynamically added
+const observer = new MutationObserver(() => {
+    observeLanguageSelectors();
+});
+
+// Start observing the document for changes
+observer.observe(document.body, {
+    childList: true,
+    subtree: true
 });
