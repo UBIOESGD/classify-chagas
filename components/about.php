@@ -46,7 +46,7 @@
                 </li>
                 <li class="dark:text-white">
                     <strong data-i18n="sbc_classification">SBC classification:</strong>
-                    <span data-i18n="sbc_li">We assumed a 'B2' classification value requires a 'normal' input on X-Ray.</span>
+                    <span data-i18n="sbc_li">We assumed a 'B2' classification value requires a 'normal' input on X-Ray. In cases of no affectation, if the LVEF input is lower than 55%, it will be treated as a 'B2'.</span>
                 </li>
             </ul>        
         </div>

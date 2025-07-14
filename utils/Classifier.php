@@ -126,7 +126,10 @@
             // SBC classification
             if (isset($params["symptoms"]) && isset($params["ecg"])) { // first check, if not Symptoms + ECG does not classify
 
-                if ($hasCHF && $CHFtype == "advanced" && $hasSVT && $params["lvef"] <= 25 && $params["mri"] == "myocardial-f" && $params["xray"] == "cardiomegaly") {
+                if ($hasNormalEcg && !$ecgFindings && $params["xray"] == "normal" && $params["lvef"] < 55) { // SPECIFIC CASE: Normal Symptoms + Normal ECG + Normal X-Ray + Normal Ecocardio + FEVI < 55 + Normal MRI = B2
+                    $classifications["sbc"] = "B2";
+                    $classifications["assumptions"] = true;
+                } else if ($hasCHF && $CHFtype == "advanced" && $hasSVT && $params["lvef"] <= 25 && $params["mri"] == "myocardial-f" && $params["xray"] == "cardiomegaly") {
                     $classifications["sbc"] = "D";
                 } else if ($hasCHF && isset($params["nyha"]) && $hasSVT && $params["lvef"] < 55 && $params["lvef"] > 25 && $params["mri"] == "myocardial-f" && $params["xray"] == "cardiomegaly") {
                     $classifications["sbc"] = "C";
