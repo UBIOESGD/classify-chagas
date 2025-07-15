@@ -38,15 +38,15 @@
                 </li>
                 <li class="dark:text-white">
                     <strong data-i18n="brazilian_classification">2nd Brazilian Consenus classification:</strong>
-                    <span data-i18n="brazilian_li">No specific assumptions were taken, however, a new classification value not originally present in the classification table was added for cases of no affectation, '0'.</span>
+                    <span data-i18n="brazilian_li">A new classification value not originally present in the classification table was added for cases of no affectation, '0'. We assumed that in a case of 'C' value, it is not required to input Chagas suggestive ECG findings.</span>
                 </li>
                 <li class="dark:text-white">
                     <strong data-i18n="la_classification">Latin-American classification:</strong>
-                    <span data-i18n="la_li">LVEF values "normal" and "reduced" are not strictally defined. We assumed a 45% threshold for normality.</span>
+                    <span data-i18n="la_li">LVEF values 'normal' and 'reduced' are not strictally defined. We assumed a 45% threshold for normality. We also assumed that, in a 'C' value case, it is not mandatory to enter data for ECG findings or Ecocardio.</span>
                 </li>
                 <li class="dark:text-white">
                     <strong data-i18n="sbc_classification">SBC classification:</strong>
-                    <span data-i18n="sbc_li">We assumed a 'B2' classification value requires a 'normal' input on X-Ray. In cases of no affectation, if the LVEF input is lower than 55%, it will be treated as a 'B2'.</span>
+                    <span data-i18n="sbc_li">We assumed a 'B2' classification value requires a 'normal' input on X-Ray. In cases of no affectation, if the LVEF input is lower than 55%, it will be treated as a 'B2'. Also, in a 'B2' or 'B1' case it is not mandatory to enter data for a normal X-Ray.</span>
                 </li>
             </ul>        
         </div>
