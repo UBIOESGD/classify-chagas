@@ -80,8 +80,13 @@
 
                 if ($hasCHF && isset($CHFtype) && $CHFtype == "advanced" && $ecgFindings && $suggestiveEcg) {
                     $classifications["brazilian"] = "D";
-                } else if ($hasCHF && isset($CHFtype) && $CHFtype == "compensated" && $ecgFindings && $suggestiveEcg) {
+                } else if ($hasCHF && isset($CHFtype) && $CHFtype == "compensated" && $ecgFindings) {
                     $classifications["brazilian"] = "C";
+                    if ($suggestiveEcg) {
+                        $classifications["brazilian"] = "C";
+                    } else {
+                        $classifications["assumptions"] = true; // ASSUMPTION: If we don't get suggestive ECG values we will still consider this as a C
+                    }
                 } else if (!$hasCHF && $ecgFindings && $suggestiveEcg && $params["ecocardio"] == "abnormal" && !empty($params["lvef"])) {
                     if (intval($params["lvef"]) < 45) {
                         $classifications["brazilian"] = "B2";
@@ -106,8 +111,13 @@
 
                 if ($hasCHF && isset($CHFtype) && $CHFtype == "advanced" && $ecgFindings && $params["ecocardio"] == "abnormal") {
                     $classifications["latinAmerican"] = "D";
-                } else if ($hasCHF && isset($CHFtype) && $CHFtype == "compensated" && $ecgFindings && $params["ecocardio"] == "abnormal") {
+                } else if ($hasCHF && isset($CHFtype) && $CHFtype == "compensated") {
                     $classifications["latinAmerican"] = "C";
+                    if ($ecgFindings && $params["ecocardio"] == "abnormal") {
+                        $classifications["latinAmerican"] = "C";
+                    } else {
+                        $classifications["assumptions"] = true; // ASSUMPTION: if we don't get values for ECG and ecocardio we still will assume it's a C
+                    }
                 } else if (!$hasCHF && $ecgFindings && isset($params["lvef"]) && $params["lvef"] < 45) {
                     $classifications["latinAmerican"] = "B2";
                 } else if (!$hasCHF && $ecgFindings && $params["ecocardio"] == "abnormal" && isset($params["lvef"]) && $params["lvef"] >= 45) {
@@ -133,13 +143,22 @@
                     $classifications["sbc"] = "D";
                 } else if ($hasCHF && isset($params["nyha"]) && $hasSVT && $params["lvef"] < 55 && $params["lvef"] > 25 && $params["mri"] == "myocardial-f" && $params["xray"] == "cardiomegaly") {
                     $classifications["sbc"] = "C";
-                } else if ($hasCHF && $params["nyha"] == "nyha1" && $ecgFindings && !empty($params["lvef"]) && $params["xray"] == "normal") {
-                    if ($params["lvef"] < 55) {
-                        $classifications["sbc"] = "B2";
-                        $classifications["assumptions"] = true;
-                    } else {
-                        $classifications["sbc"] = "B1";
-                    }
+                } else if ($hasCHF && $params["nyha"] == "nyha1" && $ecgFindings && !empty($params["lvef"])) {
+                    if ($params["xray"] == "normal") {
+                        if ($params["lvef"] < 55) {
+                            $classifications["sbc"] = "B2";
+                        } else {
+                            $classifications["sbc"] = "B1";
+                        }
+                    } else if (empty($params["xray"])) {
+                        if ($params["lvef"] < 55) {
+                            $classifications["sbc"] = "B2";
+                            $classifications["assumptions"] = true; // ASSUMPTION: If we don't have xray value, we will still assume it's B2
+                        } else {
+                            $classifications["sbc"] = "B1";
+                            $classifications["assumptions"] = true; // ASSUMPTION: If we don't have xray value, we will still assume it's B1
+                        }
+                    }  
                 } else if ($hasNormalEcg && !$ecgFindings && $params["xray"] == "normal") {
                     $classifications["sbc"] = "A";
                 } else {
