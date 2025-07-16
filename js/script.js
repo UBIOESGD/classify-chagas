@@ -73,10 +73,10 @@ function initFormFunctionality() {
         <label for="nyha" id="marker" class="block font-semibold text-orange-600 underline text-lg pb-2" data-i18n="nyha_label">NYHA:</label>
         <select id="nyha" name="nyha" class="w-full p-2 border border-orange-600 rounded bg-gray-50 dark:bg-gray-600 dark:text-white">
             <option disabled selected value data-i18n="select_opt">-- select an option --</option>
-            <option value="nyha1" data-i18n="nyha1">Without any restrictions for physical activity.</option>
-            <option value="nyha2" data-i18n="nyha2">Light restriction/s for physical activity.</option>
-            <option value="nyha3" data-i18n="nyha3">Heavy restriction/s for physical activity.</option>
-            <option value="nyha4" data-i18n="nyha4">Total inability to maintain physical activity of any kind.</option>
+            <option value="nyha1" data-i18n="nyha1">No limitation of physical activity. Ordinary physical activity does not cause undue fatigue, palpitation or shortness of breath.</option>
+            <option value="nyha2" data-i18n="nyha2">Slight limitation of physical activity. Comfortable at rest. Ordinary physical activity results in fatigue, palpitation, shortness of breath or chest pain.</option>
+            <option value="nyha3" data-i18n="nyha3">Marked limitation of physical activity. Comfortable at rest. Less than ordinary activity causes fatigue, palpitation, shortness of breath or chest pain.</option>
+            <option value="nyha4" data-i18n="nyha4">Symptoms of heart failure at rest. Any physical activity causes further discomfort.</option>
         </select>
     `;
     
