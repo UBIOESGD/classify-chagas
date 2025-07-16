@@ -36,6 +36,5 @@ php tests/classification_test.php
 
 You can modify the parameters to the specified values of `$params` commented in the script to simulate the form submitting.
 
-## 📄 License
 
-This project is licensed under the Apache 2.0 License - see the LICENSE file for further details.
+
