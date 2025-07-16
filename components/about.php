@@ -38,11 +38,11 @@
                 </li>
                 <li class="dark:text-white">
                     <strong data-i18n="brazilian_classification">2nd Brazilian Consenus classification:</strong>
-                    <span data-i18n="brazilian_li">A new classification value not originally present in the classification table was added for cases of no affectation, '0'. We assumed that in a case of 'C' value, it is not required to input Chagas suggestive ECG findings.</span>
+                    <span data-i18n="brazilian_li">A new classification value not originally present in the classification table was added for cases of no affectation, '0'. We assumed that in a case of 'C' value, it is not required to input Chagas suggestive ECG findings. We also assumed that, in a case of normal inputs but CHF Symptoms its value will be treated as a '0'.</span>
                 </li>
                 <li class="dark:text-white">
                     <strong data-i18n="la_classification">Latin-American classification:</strong>
-                    <span data-i18n="la_li">LVEF values 'normal' and 'reduced' are not strictally defined. We assumed a 45% threshold for normality. We also assumed that, in a 'C' value case, it is not mandatory to enter data for ECG findings or Ecocardio.</span>
+                    <span data-i18n="la_li">LVEF values 'normal' and 'reduced' are not strictally defined. We assumed a 45% threshold for normality. We also assumed that, in a 'C' value case, it is not mandatory to enter data for ECG findings or Ecocardio and that in a case of normal inputs but CHF Symptoms its value will be treated as an 'A'.</span>
                 </li>
                 <li class="dark:text-white">
                     <strong data-i18n="sbc_classification">SBC classification:</strong>
