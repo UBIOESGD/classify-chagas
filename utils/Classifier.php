@@ -78,7 +78,10 @@
             // Brazilian classification
             if (isset($params["symptoms"]) && isset($params["ecg"])) { // first check, if not Symptoms + ECG does not classify
 
-                if ($hasCHF && isset($CHFtype) && $CHFtype == "advanced" && $ecgFindings && $suggestiveEcg) {
+                if ($hasCHF && !$ecgFindings && $params["xray"] == "normal" && $params["ecocardio"] == "normal" && $params["lvef"] > 55 && $params["mri"] == "normal") { // SPECIFIC CASE: All inputs normal but CHF will be considered as a 0 still
+                    $classifications["brazilian"] = "0";
+                    $classifications["assumptions"] = true;
+                } else if ($hasCHF && isset($CHFtype) && $CHFtype == "advanced" && $ecgFindings && $suggestiveEcg) {
                     $classifications["brazilian"] = "D";
                 } else if ($hasCHF && isset($CHFtype) && $CHFtype == "compensated" && $ecgFindings) {
                     $classifications["brazilian"] = "C";
@@ -109,7 +112,10 @@
             // Latin-American classification
             if (isset($params["symptoms"]) && isset($params["ecg"])) { // first check, if not Symptoms + ECG does not classify
 
-                if ($hasCHF && isset($CHFtype) && $CHFtype == "advanced" && $ecgFindings && $params["ecocardio"] == "abnormal") {
+                if ($hasCHF && !$ecgFindings && $params["xray"] == "normal" && $params["ecocardio"] == "normal" && $params["lvef"] > 55 && $params["mri"] == "normal") { // SPECIFIC CASE: All inputs normal but CHF will be considered as an A still
+                    $classifications["latinAmerican"] = "A";
+                    $classifications["assumptions"] = true;
+                } else if ($hasCHF && isset($CHFtype) && $CHFtype == "advanced" && $ecgFindings && $params["ecocardio"] == "abnormal") {
                     $classifications["latinAmerican"] = "D";
                 } else if ($hasCHF && isset($CHFtype) && $CHFtype == "compensated") {
                     $classifications["latinAmerican"] = "C";
