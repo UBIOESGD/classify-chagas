@@ -1,2 +1,20 @@
-id,SYMPTOMS,ECG,XRAY,NYHA,ECOCARDIO,LVEF,MRI,->,KUSCHNIR,BRAZILIAN,LATIN-AME.,SBC,-,PASSED?,passedKuschnir,passedBrazilian,passedLatinAmerican,passedSBC
-1,chf,"svt, nsvt",cardiomegaly,null,abnormal,55,normal,,III,B1,B2,D,,,true,false,false,false
+id,SYMPTOMS,ECG,XRAY,NYHA,ECOCARDIO,LVEF,MRI,KUSCHNIR,BRAZILIAN,LATIN-AME.,SBC,passedKuschnir,actualKuschnir,passedBrazilian,actualBrazilian,passedLatinAmerican,actualLatinAmerican,passedSBC,actualSBC
+1,chf,"svt, nsvt",cardiomegaly,null,abnormal,55,normal,III,,,,true,III,,,
+2,no-chf,nsvt,normal,null,normal,,,I,,,,false,II,,,
+3,no-chf,nsvt,normal,null,abnormal,55,,I,,,,false,II,,,
+4,no-chf,normal,normal,null,normal,,,0,,,,true,0,,,
+5,no-chf,no-t-changes,normal,null,,,,I,,,,false,II,,,
+6,no-chf,af,normal,null,,,,I,,,,false,II,,,
+7,no-chf,normal,normal,null,normal,54,,0,,,,true,0,,,
+8,no-symptoms,normal,normal,null,normal,50,normal,0,,,,true,0,,,
+9,no-symptoms,normal,normal,null,normal,56,normal,0,,,,true,0,,,
+10,chf,sinus-brady,normal,nyha1,normal,56,normal,III,,,,true,III,,,
+11,chf,normal,normal,null,normal,56,normal,III,,,,true,III,,,
+12,no-chf,normal,normal,null,normal,56,normal,0,,,,true,0,,,
+13,no-chf,lbbb,cardiomegaly,null,,,,II,,,,true,II,,,
+14,no-symptoms,normal,cardiomegaly,null,,,,II,,,,true,II,,,
+15,chf,normal,normal,nyha1,,,,III,,,,true,III,,,
+16,no-chf,normal,normal,nyha1,,,,0,,,,true,0,,,
+17,no-chf,low-voltage,normal,,,,,II,,,,true,II,,,
+18,no-chf,sinus-brady,normal,,,,,II,,,,true,II,,,
+19,chf,af,cardiomegaly,,,,,III,,,,true,III,,,
