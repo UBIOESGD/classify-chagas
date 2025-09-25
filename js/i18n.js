@@ -83,7 +83,7 @@ const translations = {
         about_sec_4: "What is the Chagas disease?",
         about4: "Chagas disease is a tropical parasitic illness caused by 'Trypanosoma cruzi', usually spread by triatomine bugs, endemic of South-American regions. It often starts with mild symptoms or mostly unnoticed but, if untreated, it can become a chronic disease developing serious heart or digestive problems.",
         about4_2: "Chagas disease is one of the many NTDs (Neglected Tropical Diseases) and faces a big problem in the form of not having a well-established general or global consensus for the diagnose and classification of chronic patients severity levels.",
-        about4_3: "These issues, as well as the different classification systems we currently dispose of are covered and expanded further in Irene Losada's paper:",
+        about4_3: "These issues, as well as the different classification systems we currently dispose of are covered and expanded further in this journal:",
 
 
         unexpected: "Something unexpected ocurred while classifiyng data. Please try again.", // results
@@ -178,7 +178,7 @@ const translations = {
         about_sec_4: "¿Qué es la enfermedad de Chagas?",
         about4: "La enfermedad de Chagas es una afección parasitaria tropical causada por 'Trypanosoma cruzi' que normalmente se transmite por chinches endémicos de regiones sudamericanas. Suele comenzar con síntomas leves o pasa mayormente desapercibida, pero si no se trata, puede convertirse en una enfermedad crónica que desarrolla problemas graves en el corazón o el sistema digestivo.",
         about4_2: "La enfermedad de Chagas es una de las muchas Enfermedades Tropicales Desatendidas (NTDs, por sus siglas en inglés) y se enfrenta a un gran problema: la falta de un consenso general o global bien establecido para el diagnóstico y la clasificación de los niveles de gravedad en pacientes crónicos.",
-        about4_3: "Estos problemas, así como los diferentes sistemas de clasificación de los que disponemos actualmente, se abordan y desarrollan con más detalle en el artículo de Irene Losada:",
+        about4_3: "Estos problemas, así como los diferentes sistemas de clasificación de los que disponemos actualmente, se abordan y desarrollan con más detalle en este journal:",
 
         unexpected: "Ha ocurrido un error inesperado mientras se clasificaban los datos. Por favor, inténtalo de nuevo.", 
         results_title: "Resultados",
