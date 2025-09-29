@@ -17,7 +17,7 @@
             // Create the classifications array and establish if assumptions has been taken (default false)
             $classifications = [];
             $classifications["assumptions"] = false;
-            //var_dump($params);
+            var_dump($params);
 
             // AUX ATTRIBUTES
             $hasNoSymptoms = isset($params["symptoms"]) && in_array("no-symptoms", $params["symptoms"]);
@@ -142,34 +142,55 @@
             // SBC classification
             if (isset($params["symptoms"]) && isset($params["ecg"])) { // first check, if not Symptoms + ECG does not classify
 
-                if ($hasNormalEcg && !$ecgFindings && $params["xray"] == "normal" && $params["lvef"] < 55) { // SPECIFIC CASE: Normal Symptoms + Normal ECG + Normal X-Ray + Normal Ecocardio + FEVI < 55 + Normal MRI = B2
-                    $classifications["sbc"] = "B2";
-                    $classifications["assumptions"] = true;
-                } else if ($hasCHF && $CHFtype == "advanced" && $hasSVT && $params["lvef"] <= 25 && $params["mri"] == "myocardial-f" && $params["xray"] == "cardiomegaly") {
+
+                if (($params["lvef"] >= 0 && $params["lvef"] <= 25) || $params["xray"] == "cardiomegaly") {
                     $classifications["sbc"] = "D";
-                } else if ($hasCHF && isset($params["nyha"]) && $hasSVT && $params["lvef"] < 55 && $params["lvef"] > 25 && $params["mri"] == "myocardial-f" && $params["xray"] == "cardiomegaly") {
+                } else if (($params["nyha"] = "II" || $params["nyha"] = "III" || $params["nyha"] = "IV") || $hasSVT || (intval($params["lvef"]) >= 26 && intval($params["lvef"]) <= 40)) {
                     $classifications["sbc"] = "C";
-                } else if ($hasCHF && $params["nyha"] == "nyha1" && $ecgFindings && !empty($params["lvef"])) {
-                    if ($params["xray"] == "normal") {
-                        if ($params["lvef"] < 55) {
-                            $classifications["sbc"] = "B2";
-                        } else {
-                            $classifications["sbc"] = "B1";
-                        }
-                    } else if (empty($params["xray"])) {
-                        if ($params["lvef"] < 55) {
-                            $classifications["sbc"] = "B2";
-                            $classifications["assumptions"] = true; // ASSUMPTION: If we don't have xray value, we will still assume it's B2
-                        } else {
-                            $classifications["sbc"] = "B1";
-                            $classifications["assumptions"] = true; // ASSUMPTION: If we don't have xray value, we will still assume it's B1
-                        }
-                    }  
-                } else if ($hasNormalEcg && !$ecgFindings && $params["xray"] == "normal") {
+                } else if ($params["lvef"] >= 41 && $params["lvef"] <= 54) {
+                    $classifications["sbc"] = "B2";
+                } else if ($params["nyha"] = "I" || !$hasNormalEcg) {
+                    $classifications["sbc"] = "B1";
+                } else if ($hasNormalEcg || $params["xray"] == "normal" || $params["lvef"] >= 55) {
                     $classifications["sbc"] = "A";
                 } else {
                     $classifications["sbc"] = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
                 }
+
+
+
+                //**
+                //  OLD ALGORYTHM
+                // */ 
+
+                // if ($hasNormalEcg && !$ecgFindings && $params["xray"] == "normal" && $params["lvef"] < 55) { // SPECIFIC CASE: Normal Symptoms + Normal ECG + Normal X-Ray + Normal Ecocardio + FEVI < 55 + Normal MRI = B2
+                //     $classifications["sbc"] = "B2";
+                //     $classifications["assumptions"] = true;
+                // } else if ($hasCHF && $CHFtype == "advanced" && $hasSVT && $params["lvef"] <= 25 && $params["mri"] == "myocardial-f" && $params["xray"] == "cardiomegaly") {
+                //     $classifications["sbc"] = "D";
+                // } else if ($hasCHF && isset($params["nyha"]) && $hasSVT && $params["lvef"] < 55 && $params["lvef"] > 25 && $params["mri"] == "myocardial-f" && $params["xray"] == "cardiomegaly") {
+                //     $classifications["sbc"] = "C";
+                // } else if ($hasCHF && $params["nyha"] == "nyha1" && $ecgFindings && !empty($params["lvef"])) {
+                //     if ($params["xray"] == "normal") {
+                //         if ($params["lvef"] < 55) {
+                //             $classifications["sbc"] = "B2";
+                //         } else {
+                //             $classifications["sbc"] = "B1";
+                //         }
+                //     } else if (empty($params["xray"])) {
+                //         if ($params["lvef"] < 55) {
+                //             $classifications["sbc"] = "B2";
+                //             $classifications["assumptions"] = true; // ASSUMPTION: If we don't have xray value, we will still assume it's B2
+                //         } else {
+                //             $classifications["sbc"] = "B1";
+                //             $classifications["assumptions"] = true; // ASSUMPTION: If we don't have xray value, we will still assume it's B1
+                //         }
+                //     }  
+                // } else if ($hasNormalEcg && !$ecgFindings && $params["xray"] == "normal") {
+                //     $classifications["sbc"] = "A";
+                // } else {
+                //     $classifications["sbc"] = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
+                // }
 
             } else {
                 $classifications["sbc"] = "<p class='text-red-600' data-i18n='min_others'>The minimum criteria to classify was not met. Please, enter at least data for Symptoms and ECG.</p>";
