@@ -145,18 +145,17 @@
 
                 if (($params["lvef"] >= 0 && $params["lvef"] <= 25) || $params["xray"] == "cardiomegaly") {
                     $classifications["sbc"] = "D";
-                } else if (($params["nyha"] = "II" || $params["nyha"] = "III" || $params["nyha"] = "IV") || $hasSVT || (intval($params["lvef"]) >= 26 && intval($params["lvef"]) <= 40)) {
+                } else if (($params["nyha"] == "nyha2" || $params["nyha"] == "nyha3" || $params["nyha"] == "nyha4") || $hasSVT || (intval($params["lvef"]) >= 26 && intval($params["lvef"]) <= 40)) {
                     $classifications["sbc"] = "C";
                 } else if ($params["lvef"] >= 41 && $params["lvef"] <= 54) {
                     $classifications["sbc"] = "B2";
-                } else if ($params["nyha"] = "I" || !$hasNormalEcg) {
+                } else if ($params["nyha"] == "nyha1" || !$hasNormalEcg) {
                     $classifications["sbc"] = "B1";
                 } else if ($hasNormalEcg || $params["xray"] == "normal" || $params["lvef"] >= 55) {
                     $classifications["sbc"] = "A";
                 } else {
                     $classifications["sbc"] = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
                 }
-
 
 
                 //**
