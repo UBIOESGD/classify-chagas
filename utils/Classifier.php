@@ -17,7 +17,7 @@
             // Create the classifications array and establish if assumptions has been taken (default false)
             $classifications = [];
             $classifications["assumptions"] = false;
-            var_dump($params);
+            //var_dump($params);
 
             // AUX ATTRIBUTES
             $hasNoSymptoms = isset($params["symptoms"]) && in_array("no-symptoms", $params["symptoms"]);

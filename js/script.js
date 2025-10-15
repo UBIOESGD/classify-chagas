@@ -66,18 +66,18 @@ function setLightMode() {
 function initFormFunctionality() {
     
     const nyhaDiv = document.createElement('div'); // creates NYHA field; initially hidden
-    nyhaDiv.className = 'form-container bg-white dark:bg-gray-700 p-4 rounded-md shadow mt-6';
+    nyhaDiv.className = 'form-container bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-all duration-300';
     nyhaDiv.id = 'nyhaContainer';
     nyhaDiv.style.display = 'none';
     nyhaDiv.innerHTML = `
-        <label for="nyha" id="marker" class="block font-semibold text-orange-600 underline text-lg pb-2" data-i18n="nyha_label">NYHA:</label>
-        <select id="nyha" name="nyha" class="w-full p-2 border border-orange-600 rounded bg-gray-50 dark:bg-gray-600 dark:text-white">
-            <option disabled selected value data-i18n="select_opt">-- select an option --</option>
-            <option value="nyha1" data-i18n="nyha1">No limitation of physical activity. Ordinary physical activity does not cause undue fatigue, palpitation or shortness of breath.</option>
-            <option value="nyha2" data-i18n="nyha2">Slight limitation of physical activity. Comfortable at rest. Ordinary physical activity results in fatigue, palpitation, shortness of breath or chest pain.</option>
-            <option value="nyha3" data-i18n="nyha3">Marked limitation of physical activity. Comfortable at rest. Less than ordinary activity causes fatigue, palpitation, shortness of breath or chest pain.</option>
-            <option value="nyha4" data-i18n="nyha4">Symptoms of heart failure at rest. Any physical activity causes further discomfort.</option>
-        </select>
+            <label for="nyha" id="marker" class="block font-bold text-orange-600 dark:text-orange-500 text-xl pb-4 border-b-2 border-orange-200 dark:border-orange-900 mb-4" data-i18n="nyha_label">NYHA:</label>
+            <select id="nyha" name="nyha" class="w-full p-3 border-2 border-orange-300 dark:border-orange-700 rounded-lg bg-gray-50 dark:bg-gray-700 dark:text-white focus:border-orange-500 focus:ring-2 focus:ring-orange-200 dark:focus:ring-orange-900 transition-all outline-none cursor-pointer">
+                <option disabled selected value data-i18n="select_opt">-- select an option --</option>
+                <option value="nyha1" data-i18n="nyha1">No limitation of physical activity. Ordinary physical activity does not cause undue fatigue, palpitation or shortness of breath.</option>
+                <option value="nyha2" data-i18n="nyha2">Slight limitation of physical activity. Comfortable at rest. Ordinary physical activity results in fatigue, palpitation, shortness of breath or chest pain.</option>
+                <option value="nyha3" data-i18n="nyha3">Marked limitation of physical activity. Comfortable at rest. Less than ordinary activity causes fatigue, palpitation, shortness of breath or chest pain.</option>
+                <option value="nyha4" data-i18n="nyha4">Symptoms of heart failure at rest. Any physical activity causes further discomfort.</option>
+            </select>
     `;
     
     const symptomsContainer = document.getElementById('symptoms'); // insert it just next to "symptoms" field
@@ -184,8 +184,10 @@ function initFormFunctionality() {
         
         if (anyChecked) {
             requiredText.classList.add("hidden");
+            submitButton.classList.remove("hover:cursor-not-allowed");
         } else {
             requiredText.classList.remove("hidden");
+            submitButton.classList.add("hover:cursor-not-allowed");
         }
     }
     

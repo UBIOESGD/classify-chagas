@@ -1,4 +1,4 @@
-<div class="container toggable mx-auto mt-10 mb-10 p-6 bg-gray-100 dark:bg-gray-800 rounded-lg shadow-md max-w-5xl">
+<div class="container toggable mx-auto mt-10 mb-10 p-6 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 rounded-2xl shadow-2xl max-w-2xl border border-gray-200 dark:border-gray-700 max-w-5xl">
     <h2 class="text-orange-600 text-3xl font-extrabold mb-8 text-center" data-i18n="results_title">Results</h2>
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
@@ -50,60 +50,90 @@
                     $latinAmericanRes = $classifications["latinAmerican"];
                     $sbcRes = $classifications["sbc"];
                 } else {
-                    echo "<p class='text-center font-semibold text-red-600' data-i18-n='unexpected'>Something unexpected ocurred while classifiyng data. Please try again.</p>";
+                    echo "
+                    <div class=' flex col-span-1 lg:col-span-2 bg-gradient-to-r from-red-100 to-red-200 dark:from-red-900/30 dark:to-red-800/30 border-l-4 border-red-600 dark:border-red-500 rounded-xl p-4 mb-8 mt-6 shadow-md backdrop-blur-sm p-2 mt-6'>
+                        <p class='m-3 text-lg text-center'>⚠️​</p><p class='text-gray-800 dark:text-gray-200 m-4 text-sm font-medium font-semibold leading-relaxed' data-i18-n='unexpected'>Something unexpected ocurred while classifiyng data. Please try again.</p>
+                    </div>
+                    ";
                     exit();
                 }
                 
                 echo <<<EOT
-                    <table class="w-full border-collapse border border-green-800 rounded-lg shadow-md">
+                    <table class="w-full border-separate border-spacing-0 border-2 border-orange-600 rounded-2xl overflow-hidden shadow-lg">
                         <thead>
-                            <tr>
-                                <th class="bg-orange-600 border border-orange-600 font-bold text-white p-3 text-center" data-i18n="results_classification">Classification</th>
-                                <th class="bg-orange-600 border border-orange-600 font-bold text-white p-3 text-center" data-i18n="results_value">Value</th>
+                            <tr class="bg-gradient-to-r from-orange-600 to-orange-700 text-white">
+                            <th class="font-bold p-3 text-center uppercase tracking-wide border-b-2 border-orange-700" data-i18n="results_classification">
+                                Classification
+                            </th>
+                            <th class="font-bold p-3 text-center uppercase tracking-wide border-b-2 border-orange-700" data-i18n="results_value">
+                                Value
+                            </th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
-                                <td class="bg-orange-300 border border-orange-600 font-semibold p-3 text-center">Kuschnir</td>
-                                <td class="bg-orange-300 border border-orange-600 font-semibold p-3 text-center">$kuschnirRes</td>
+                        <tbody class="bg-orange-50">
+                            <tr class="hover:bg-orange-100 transition border-b border-orange-300">
+                                <td class="p-3 text-center font-semibold text-gray-800 border-r border-orange-300">Kuschnir</td>
+                                <td class="p-3 text-center font-semibold text-orange-700">$kuschnirRes</td>
                             </tr>
-                            <tr>
-                                <td class="bg-orange-300 border border-orange-600 font-semibold p-3 text-center">2nd Brazilian Consensus</td>
-                                <td class="bg-orange-300 border border-orange-600 font-semibold p-3 text-center">$brazilianRes</td>
+                            <tr class="hover:bg-orange-100 transition border-b border-orange-300">
+                                <td class="p-3 text-center font-semibold text-gray-800 border-r border-orange-300">2nd Brazilian Consensus</td>
+                                <td class="p-3 text-center font-semibold text-orange-700">$brazilianRes</td>
                             </tr>
-                            <tr>
-                                <td class="bg-orange-300 border border-orange-600 font-semibold p-3 text-center">Latin-American Guidelines</td>
-                                <td class="bg-orange-300 border border-orange-600 font-semibold p-3 text-center">$latinAmericanRes</td>
+                            <tr class="hover:bg-orange-100 transition border-b border-orange-300">
+                                <td class="p-3 text-center font-semibold text-gray-800 border-r border-orange-300">Latin-American Guidelines</td>
+                                <td class="p-3 text-center font-semibold text-orange-700">$latinAmericanRes</td>
                             </tr>
-                            <tr>
-                                <td class="bg-orange-300 border border-orange-600 font-semibold p-3 text-center">SBC Guidelines</td>
-                                <td class="bg-orange-300 border border-orange-600 font-semibold p-3 text-center">$sbcRes</td>
+                            <tr class="hover:bg-orange-100 transition">
+                                <td class="p-3 text-center font-semibold text-gray-800 border-r border-orange-300">SBC Guidelines</td>
+                                <td class="p-3 text-center font-semibold text-orange-700">$sbcRes</td>
                             </tr>
                         </tbody>
                     </table>
 
-                    <div class="bg-blue-300 border border-blue-600">
-                        <p class="bg-blue-600 p-3 font-semibold text-white text-center border border-blue-600" data-i18n="taking_in_account">Taking in account:</p>
-                        <li class="font-semibold p-3 ml-8 underline" data-i18n="symptoms_label">Symptoms:</li>
-                        <p class="text-center">$symptomsToShow</p>
-                        <li class="font-semibold p-3 ml-8 underline" data-i18n="ecg_label">ECG/Holter findings:</li>
-                        <p class="text-center p-2">$ecgToShow</p>
-                        <li class="font-semibold p-3 ml-8 underline" data-i18n="xray_label">X-Ray:</li>
-                        <p class="text-center">$xrayToShow</p>
-                        <li class="font-semibold p-3 ml-8 underline" data-i18n="eco_label">Ecocardiography:</li>
-                        <p class="text-center">$ecoToShow</p>
-                        <li class="font-semibold p-3 ml-8 underline" data-i18n="lvef_label">LVEF:</li>
-                        <p class="text-center">$lvefToShow</p>
-                        <li class="font-semibold p-3 ml-8 underline" data-i18n="mri_label">Cardiac MRI:</li>
-                        <p class="text-center mb-6">$mriToShow</p>
-                    </div>
+                    <div class=" border-2 border-blue-600 rounded-2xl shadow-lg bg-gradient-to-br from-blue-100 to-blue-200 dark:from-blue-900/20 dark:to-blue-800/20 backdrop-blur-sm">
+                        <p class="bg-gradient-to-r from-blue-700 to-blue-600 text-white font-bold text-center py-3 rounded-t-2xl border-b-2 border-blue-700 uppercase tracking-wide" data-i18n="taking_in_account">
+                            Taking in account:
+                        </p>
+
+                        <ul class="p-5 space-y-4">
+                            <li class="border-b border-blue-300 pb-3">
+                                <span class="font-semibold underline text-blue-900 dark:text-blue-200" data-i18n="symptoms_label">Symptoms:</span>
+                                <p class="text-center text-gray-800 dark:text-gray-100 mt-1">$symptomsToShow</p>
+                            </li>
+
+                            <li class="border-b border-blue-300 pb-3">
+                                <span class="font-semibold underline text-blue-900 dark:text-blue-200" data-i18n="ecg_label">ECG/Holter findings:</span>
+                                <p class="text-center text-gray-800 dark:text-gray-100 mt-1">$ecgToShow</p>
+                            </li>
+
+                            <li class="border-b border-blue-300 pb-3">
+                                <span class="font-semibold underline text-blue-900 dark:text-blue-200" data-i18n="xray_label">X-Ray:</span>
+                                <p class="text-center text-gray-800 dark:text-gray-100 mt-1">$xrayToShow</p>
+                            </li>
+
+                            <li class="border-b border-blue-300 pb-3">
+                                <span class="font-semibold underline text-blue-900 dark:text-blue-200" data-i18n="eco_label">Ecocardiography:</span>
+                                <p class="text-center text-gray-800 dark:text-gray-100 mt-1">$ecoToShow</p>
+                            </li>
+
+                            <li class="border-b border-blue-300 pb-3">
+                                <span class="font-semibold underline text-blue-900 dark:text-blue-200" data-i18n="lvef_label">LVEF:</span>
+                                <p class="text-center text-gray-800 dark:text-gray-100 mt-1">$lvefToShow</p>
+                            </li>
+
+                            <li>
+                                <span class="font-semibold underline text-blue-900 dark:text-blue-200" data-i18n="mri_label">Cardiac MRI:</span>
+                                <p class="text-center text-gray-800 dark:text-gray-100 mt-1 mb-1">$mriToShow</p>
+                            </li>
+                        </ul>
+                        </div>
                 EOT;
 
                 // Assumptions note
                 if ($classifications["assumptions"] == true) {
                     echo <<<EOT
-                    <div class="col-span-1 lg:col-span-2 bg-red-300 border-l-8 border-red-600 rounded-md p-2 mt-6">
-                        <p class="text-grey-900 m-4 text-sm font-semibold" data-i18n="assumptions">As not enough information has been given to fully classify, assumptions has been taken. Learn more in the 'About' page.</p>
+                    <div class=" flex col-span-1 lg:col-span-2 bg-gradient-to-r from-red-100 to-red-200 dark:from-red-900/30 dark:to-red-800/30 border-l-4 border-red-600 dark:border-red-500 rounded-xl p-4 mb-8 mt-6 shadow-md backdrop-blur-sm p-2 mt-6">
+                        <p class="m-3 text-lg text-center">⚠️​</p><p class="text-gray-800 dark:text-gray-200 m-4 text-sm font-medium leading-relaxed" data-i18n="assumptions">As not enough information has been given to fully classify, assumptions has been taken. Learn more in the 'About' page.</p>
                     </div>
                     EOT;
                 }
