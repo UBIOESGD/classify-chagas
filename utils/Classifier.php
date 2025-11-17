@@ -21,7 +21,8 @@
 
             // AUX ATTRIBUTES
             $hasNoSymptoms = isset($params["symptoms"]) && in_array("no-symptoms", $params["symptoms"]);
-            $hasNormalEcg = isset($params["ecg"]) && in_array("normal", $params["ecg"]);
+            
+            $hasNormalEcg = isset($params["ecg"]) && in_array("normal_sinus", $params["ecg"]);
 
             $hasCHF = isset($params["symptoms"]) && !$hasNoSymptoms && in_array("chf", $params["symptoms"]); // detects if at least one symptom is "chf" and "no-symptoms" is not checked
 
@@ -33,28 +34,40 @@
                 }
             }
 
-            $ecgFindings = isset($params["ecg"]) && !empty($params["ecg"]) && !$hasNormalEcg; // detects if there are any ECG findings and "normal" is not checked
-            $hasSVT = isset($params["ecg"]) && !empty($params["ecg"]) && in_array("svt", $params["ecg"]);
+            //$hasCVAs = count(array_intersect(["svt", "poly_ves", "nsvt"], $params["ecg"])) > 0; // if one of the three values is in ecg findings, it will have CVAs
 
-            $nonSuggestiveEcgFindings = ["sinus-brad", "inactive-zones", "irbb", "lafb", "no-t-changes", "low-voltage", "complex-arr", "svt"]; // check if any of the ECG findings are suggestive (not in the non-suggestive list)
-            if ($ecgFindings) {
-                $suggestiveEcg = false; 
-                foreach ($params["ecg"] as $finding) { 
-                    if (!in_array($finding, $nonSuggestiveEcgFindings)) {
-                        $suggestiveEcg = true;
-                        break;
-                    }
-                }
-            } else {
-                $suggestiveEcg = false;
-            }
+            //$nonSuggestiveEcgFindings = ["sinus-brad", "inactive-zones", "irbb", "lafb", "no-t-changes", "low-voltage", "complex-arr", "svt"]; // check if any of the ECG findings are suggestive (not in the non-suggestive list)
+            //if ($ecgFindings) {
+                //$suggestiveEcg = false; 
+                //foreach ($params["ecg"] as $finding) { 
+                    //if (!in_array($finding, $nonSuggestiveEcgFindings)) {
+                        //$suggestiveEcg = true;
+                        //break;
+                    //}
+                //}
+            //} else {
+                //$suggestiveEcg = false;
+            //}
+
+            $suggFindsKuschnir = ["sinus_brad", "heart_rate_40", "sinus_node", "sinus_arrhythmia", "sinus_tachycardia", "migratory_atrial", "af_flutter", "pacemaker", "ves", "cva", "first_degree_avb", "irbb", "lafb", "other_avb", "bbb", "st_t_changes", "t_changes", "low_voltage", "inactive_areas"];
+            $suggFindsBrazilian = ["heart_rate_40", "sinus_node", "sinus_arrhythmia", "sinus_tachycardia", "migratory_atrial", "af_flutter", "pacemaker", "ves", "cva", "other_avb", "bbb", "t_changes", "inactive_areas"];
+            $suggFindsLatinAmerican = ["sinus_brad", "heart_rate_40", "sinus_node", "sinus_arrhythmia", "sinus_tachycardia", "migratory_atrial", "af_flutter", "pacemaker", "ves", "cva", "first_degree_avb", "irbb", "lafb", "other_avb", "bbb", "t_changes", "inactive_areas"];
+            $suggFindsSBC = ["heart_rate_40", "sinus_node", "af_flutter", "pacemaker", "cva", "other_avb", "bbb", "t_changes", "low_voltage", "inactive_areas"];
+
+            $suggEcgKuschnir = !empty(array_intersect($params["ecg"], $suggFindsKuschnir));
+            $suggEcgBrazilian = !empty(array_intersect($params["ecg"], $suggFindsBrazilian));
+            $suggEcgLatinAmerican = !empty(array_intersect($params["ecg"], $suggFindsLatinAmerican));
+            $suggEcgSBC = !empty(array_intersect($params["ecg"], $suggFindsSBC));
+
+            $hasCVA = count(array_intersect(["cva"], $params["ecg"])) > 0;
 
             // CLASSIFICATIONS
 
             // Kuschnir classification
             if (isset($params["symptoms"]) && (isset($params["ecg"]) || isset($params["xray"]))) { // first check, if not Symptoms + ECG or X-Ray does not classify
                 
-                if ($hasCHF) {
+                // OLD
+                /* if ($hasCHF) {
                     $classifications["kuschnir"] = "III";
                 } else if (!$hasCHF && ($params["xray"] == "cardiomegaly" || $ecgFindings)) {
                     $classifications["kuschnir"] = "II";
@@ -68,6 +81,18 @@
                     }
                 } else {
                     $classifications["kuschnir"] = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
+                } */
+
+                if ($hasCHF) {
+                    $classifications["kuschnir"] = "III";
+                } else if ($params["xray"] == "cardiomegaly") {
+                    $classifications["kuschnir"] = "II";
+                } else if ($suggEcgKuschnir) {
+                    $classifications["kuschnir"] = "I";
+                } else if (!$hasCHF && !$suggEcgKuschnir && $params["xray"] == "normal") {
+                    $classifications["kuschnir"] = "0";
+                } else {
+                    $classifications["kuschnir"] = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
                 }
 
             } else {
@@ -78,7 +103,7 @@
             // Brazilian classification
             if (isset($params["symptoms"]) && isset($params["ecg"])) { // first check, if not Symptoms + ECG does not classify
 
-                if ($hasCHF && !$ecgFindings && $params["xray"] == "normal" && $params["ecocardio"] == "normal" && $params["lvef"] > 55 && $params["mri"] == "normal") { // SPECIFIC CASE: All inputs normal but CHF will be considered as a 0 still
+                /* if ($hasCHF && !$ecgFindings && $params["xray"] == "normal" && $params["ecocardio"] == "normal" && $params["lvef"] > 55) { // SPECIFIC CASE: All inputs normal but CHF will be considered as a 0 still
                     $classifications["brazilian"] = "0";
                     $classifications["assumptions"] = true;
                 } else if ($hasCHF && isset($CHFtype) && $CHFtype == "advanced" && $ecgFindings && $suggestiveEcg) {
@@ -102,7 +127,7 @@
                     $classifications["brazilian"] = "0";
                 } else {
                     $classifications["brazilian"] = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
-                }
+                } */
 
             } else {
                 $classifications["brazilian"] = "<p class='text-red-600' data-i18n='min_others'>The minimum criteria to classify was not met. Please, enter at least data for Symptoms and ECG.</p>";
@@ -112,7 +137,7 @@
             // Latin-American classification
             if (isset($params["symptoms"]) && isset($params["ecg"])) { // first check, if not Symptoms + ECG does not classify
 
-                if ($hasCHF && !$ecgFindings && $params["xray"] == "normal" && $params["ecocardio"] == "normal" && $params["lvef"] > 55 && $params["mri"] == "normal") { // SPECIFIC CASE: All inputs normal but CHF will be considered as an A still
+                /* if ($hasCHF && !$ecgFindings && $params["xray"] == "normal" && $params["ecocardio"] == "normal" && $params["lvef"] > 55 && $params["mri"] == "normal") { // SPECIFIC CASE: All inputs normal but CHF will be considered as an A still
                     $classifications["latinAmerican"] = "A";
                     $classifications["assumptions"] = true;
                 } else if ($hasCHF && isset($CHFtype) && $CHFtype == "advanced" && $ecgFindings && $params["ecocardio"] == "abnormal") {
@@ -132,7 +157,7 @@
                     $classifications["latinAmerican"] = "A";
                 } else {
                     $classifications["latinAmerican"] = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
-                }
+                } */
 
             } else {
                 $classifications["latinAmerican"] = "<p class='text-red-600' data-i18n='min_others'>The minimum criteria to classify was not met. Please, enter at least data for Symptoms and ECG.</p>";
@@ -145,7 +170,7 @@
 
                 if (($params["lvef"] >= 0 && $params["lvef"] <= 25) || $params["xray"] == "cardiomegaly") {
                     $classifications["sbc"] = "D";
-                } else if (($params["nyha"] == "nyha2" || $params["nyha"] == "nyha3" || $params["nyha"] == "nyha4") || $hasSVT || (intval($params["lvef"]) >= 26 && intval($params["lvef"]) <= 40)) {
+                } else if (($params["nyha"] == "nyha2" || $params["nyha"] == "nyha3" || $params["nyha"] == "nyha4") || $hasCVA || (intval($params["lvef"]) >= 26 && intval($params["lvef"]) <= 40)) {
                     $classifications["sbc"] = "C";
                 } else if ($params["lvef"] >= 41 && $params["lvef"] <= 54) {
                     $classifications["sbc"] = "B2";
