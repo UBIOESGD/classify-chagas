@@ -89,7 +89,7 @@
                     $classifications["kuschnir"] = "II";
                 } else if ($suggEcgKuschnir) {
                     $classifications["kuschnir"] = "I";
-                } else if (!$hasCHF && !$suggEcgKuschnir && $params["xray"] == "normal") {
+                } else if (!$suggEcgKuschnir) {
                     $classifications["kuschnir"] = "0";
                 } else {
                     $classifications["kuschnir"] = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
@@ -129,6 +129,20 @@
                     $classifications["brazilian"] = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
                 } */
 
+                if ($CHFtype == "advanced") {
+                    $classifications["brazilian"] = "D";
+                } else if (($hasCHF || $CHFtype == "compensated") || ($params["ecocardio"] == "abnormal")) {
+                    $classifications["brazilian"] = "C";
+                } else if ($params["lvef"] < 45) {
+                    $classifications["brazilian"] = "B2";
+                } else if ($params["lvef"] >= 45) {
+                    $classifications["brazilian"] = "B1";
+                } else if ($params["ecocardio"] == "normal") {
+                    $classifications["brazilian"] = "A";
+                } else if (!$suggEcgBrazilian) {
+                    $classifications["brazilian"] = "0";
+                }
+
             } else {
                 $classifications["brazilian"] = "<p class='text-red-600' data-i18n='min_others'>The minimum criteria to classify was not met. Please, enter at least data for Symptoms and ECG.</p>";
             }
@@ -159,22 +173,34 @@
                     $classifications["latinAmerican"] = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
                 } */
 
+                if ($CHFtype == "advanced") {
+                    $classifications["latinAmerican"] = "D";
+                } else if ($hasCHF || $CHFtype == "compensated") {
+                    $classifications["latinAmerican"] = "C";
+                } else if ($params["lvef"] < 45) {
+                    $classifications["latinAmerican"] = "B2";
+                } else if ($params["ecocardio"] == "abnormal" || $params["lvef"] >= 45) {
+                    $classifications["latinAmerican"] = "B1";
+                } else if (!$hasCHF || !$suggEcgLatinAmerican || $params["ecocardio"] == "normal") {
+                    $classifications["latinAmerican"] = "A";
+                }
+
             } else {
                 $classifications["latinAmerican"] = "<p class='text-red-600' data-i18n='min_others'>The minimum criteria to classify was not met. Please, enter at least data for Symptoms and ECG.</p>";
             }
 
 
-            // SBC classification
+            // SBC classification!
             if (isset($params["symptoms"]) && isset($params["ecg"])) { // first check, if not Symptoms + ECG does not classify
 
 
                 if (($params["lvef"] >= 0 && $params["lvef"] <= 25) || $params["xray"] == "cardiomegaly") {
                     $classifications["sbc"] = "D";
-                } else if (($params["nyha"] == "nyha2" || $params["nyha"] == "nyha3" || $params["nyha"] == "nyha4") || $hasCVA || (intval($params["lvef"]) >= 26 && intval($params["lvef"]) <= 40)) {
+                } else if (($params["nyha"] == "nyha2" || $params["nyha"] == "nyha3" || $params["nyha"] == "nyha4") || $hasCVA || ($params["lvef"] >= 26 && $params["lvef"] <= 40)) {
                     $classifications["sbc"] = "C";
                 } else if ($params["lvef"] >= 41 && $params["lvef"] <= 54) {
                     $classifications["sbc"] = "B2";
-                } else if ($params["nyha"] == "nyha1" || !$hasNormalEcg) {
+                } else if ($params["nyha"] == "nyha1" || $suggEcgSBC) {
                     $classifications["sbc"] = "B1";
                 } else if ($hasNormalEcg || $params["xray"] == "normal" || $params["lvef"] >= 55) {
                     $classifications["sbc"] = "A";
