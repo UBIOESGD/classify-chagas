@@ -114,7 +114,7 @@ const translations = {
         mode: "Tema",
  
         popup_message: "Esta página sólo usa cookies obligatorias para su correcta funcionalidad. Haz click en 'Política de Cookies' si quieres saber más.", // cookie popup
-        popup_button: "Entendido!",
+        popup_button: "¡Entendido!",
         cookies_popup: "Política de Cookies",
 
         form_title: "Formulario de Clasificación",
@@ -197,7 +197,7 @@ const translations = {
         about4_3: "Estos problemas, así como los diferentes sistemas de clasificación de los que disponemos actualmente, se abordan y desarrollan con más detalle en este journal:",
 
         cookie_policy: "Política de Cookies",
-        wip: "En construcción!",
+        wip: "¡En construcción!",
 
         unexpected: "Ha ocurrido un error inesperado mientras se clasificaban los datos. Por favor, inténtalo de nuevo.", 
         results_title: "Resultados",
