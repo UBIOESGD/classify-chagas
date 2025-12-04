@@ -8,9 +8,9 @@ const translations = {
         about: "ABOUT",
         mode: "Mode",
 
-        popup_message: "This site only uses cookies that are necessary to its correct functionality. Learn more by clicking 'Cookies Policy'.", // cookie popup
+        popup_message: "This site only uses cookies that are necessary to its correct functionality. Learn more by clicking 'Cookie Policy'.", // cookie popup
         popup_button: "Understood!",
-        cookies_popup: "Cookies Policy",
+        cookies_popup: "Cookie Policy",
 
         form_title: "Classification Form", // form
         form_info: "Note: Most of the following inputs are not required, so if they were not performed or there is no data available, you can leave them blank. However, keep in mind that assumptions will be made for the classifications in certain scenarios if not enough information is provided. Check the 'About' page for further details.",
