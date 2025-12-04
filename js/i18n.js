@@ -8,7 +8,7 @@ const translations = {
         about: "ABOUT",
         mode: "Mode",
 
-        popup_message: "This site only uses cookies that are necessary to its correct functionality. Learn more by clicking 'Cookie Policy'.", // cookie popup
+        popup_message: "This site only uses cookies that are necessary to its correct functionality. Learn more by clicking 'Cookies Policy'.", // cookie popup
         popup_button: "Understood!",
         cookies_popup: "Cookies Policy",
 
