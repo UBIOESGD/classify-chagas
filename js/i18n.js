@@ -4,9 +4,13 @@
 const translations = {
     en: { // english (technically not necessary as is already defined in hardcode but defined either way)
         
-        classification: "Classification", // navbar
-        about: "About",
+        classification: "CLASSIFICATION", // navbar
+        about: "ABOUT",
         mode: "Mode",
+
+        popup_message: "This site only uses cookies that are necessary to its correct functionality. Learn more by clicking 'Cookie Policy'.", // cookie popup
+        popup_button: "Understood!",
+        cookies_popup: "Cookies Policy",
 
         form_title: "Classification Form", // form
         form_info: "Note: Most of the following inputs are not required, so if they were not performed or there is no data available, you can leave them blank. However, keep in mind that assumptions will be made for the classifications in certain scenarios if not enough information is provided. Check the 'About' page for further details.",
@@ -60,11 +64,12 @@ const translations = {
         select_eco_abnormal: "Abnormal",
         select_mri_normal: "Normal",
         select_mri_fibrosis: "Myocardial fibrosis",
-        send_button: "Send",
+        send_button: "Classify",
         
 
-        what_is_this: "What is this?", // footer
-        contact: "Contact:",
+        legal: "LEGAL NOTE", // footer
+        cookies: "COOKIE POLICY", 
+        privacy: "PRIVACY POLICY",
 
         about_desc: "Here you will find all the information you need before proceeding to use this app.",
         about_sec_1: "What is this app for?",
@@ -87,6 +92,8 @@ const translations = {
         about4_2: "Chagas disease is one of the many NTDs (Neglected Tropical Diseases) and faces a big problem in the form of not having a well-established general or global consensus for the diagnose and classification of chronic patients severity levels.",
         about4_3: "These issues, as well as the different classification systems we currently dispose of are covered and expanded further in this journal:",
 
+        cookie_policy: "Cookie Policy",
+        wip: "Work in progress!",
 
         unexpected: "Something unexpected ocurred while classifiyng data. Please try again.", // results
         results_title: "Results",
@@ -102,9 +109,13 @@ const translations = {
     },
     es: { // español
 
-        classification: "Clasificación",
-        about: "Acerca de",
+        classification: "CLASIFICACIÓN",
+        about: "ACERCA DE",
         mode: "Tema",
+ 
+        popup_message: "Esta página sólo usa cookies obligatorias para su correcta funcionalidad. Haz click en 'Política de Cookies' si quieres saber más.", // cookie popup
+        popup_button: "Entendido!",
+        cookies_popup: "Política de Cookies",
 
         form_title: "Formulario de Clasificación",
         form_info: "Nota: La mayoría de los siguientes campos no son obligatorios, así que si no se han realizado o no hay datos disponibles, puedes dejarlos en blanco. Sin embargo, ten en cuenta que se harán suposiciones de criterio para las clasificaciones en ciertos casos si no se proporciona suficiente información. Consulta la página 'Acerca de' para más detalles.",
@@ -158,10 +169,11 @@ const translations = {
         select_eco_abnormal: "Anormal/Alterado",
         select_mri_normal: "Normal",
         select_mri_fibrosis: "Fibrosis miocárdica",
-        send_button: "Enviar",
+        send_button: "Clasificar",
 
-        what_is_this: "¿Qué es esto?",
-        contact: "Contacto:",
+        legal: "AVISO LEGAL", // footer
+        cookies: "POLÍTICA DE COOKIES", 
+        privacy: "POLÍTICA DE PRIVACIDAD",
 
         about_desc: "Aquí encontrarás toda la información que necesitas para empezar a usar la aplicación.",
         about_sec_1: "¿Para qué sirve esta aplicación?",
@@ -183,6 +195,9 @@ const translations = {
         about4: "La enfermedad de Chagas es una afección parasitaria tropical causada por 'Trypanosoma cruzi' que normalmente se transmite por chinches endémicos de regiones sudamericanas. Suele comenzar con síntomas leves o pasa mayormente desapercibida, pero si no se trata, puede convertirse en una enfermedad crónica que desarrolla problemas graves en el corazón o el sistema digestivo.",
         about4_2: "La enfermedad de Chagas es una de las muchas Enfermedades Tropicales Desatendidas (NTDs, por sus siglas en inglés) y se enfrenta a un gran problema: la falta de un consenso general o global bien establecido para el diagnóstico y la clasificación de los niveles de gravedad en pacientes crónicos.",
         about4_3: "Estos problemas, así como los diferentes sistemas de clasificación de los que disponemos actualmente, se abordan y desarrollan con más detalle en este journal:",
+
+        cookie_policy: "Política de Cookies",
+        wip: "En construcción!",
 
         unexpected: "Ha ocurrido un error inesperado mientras se clasificaban los datos. Por favor, inténtalo de nuevo.", 
         results_title: "Resultados",

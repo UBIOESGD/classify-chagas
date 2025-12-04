@@ -1,5 +1,5 @@
 <div class="container toggable mx-auto mt-10 mb-10 p-8 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 rounded-2xl shadow-2xl max-w-2xl lg:max-w-4xl border border-gray-200 dark:border-gray-700">
-    <h2 class="text-orange-600 dark:text-orange-500 text-4xl font-black mb-6 text-center tracking-tight" data-i18n="form_title">Classification Form</h2>
+    <h2 class="text-[#ff8100] dark:text-orange-500 text-4xl font-semibold mb-6 text-center tracking-tight" data-i18n="form_title">Classification Form</h2>
 
     <div class="flex bg-gradient-to-r from-red-100 to-red-200 dark:from-red-900/30 dark:to-red-800/30 border-l-4 border-red-600 dark:border-red-500 rounded-xl p-4 mb-8 mt-6 shadow-md backdrop-blur-sm">
         <p class="m-3 me-4 text-lg text-center">⚠️​</p><p id="inform" class="text-gray-800 dark:text-gray-200 mt-2 mb-2 text-sm font-medium leading-relaxed" data-i18n="form_info"> Note: most of the next inputs are not required, so if they were not performed or do not have data, you can leave them blank. However, take in note that assumptions will be made for the classifications in some scenarios if not enough information is entered. Learn more about the assumptions <a href="/index.php?action=showForm" class="text-red-700 dark:text-red-400 underline hover:text-red-800 dark:hover:text-red-300 font-semibold transition-colors">here</a>.</p>
@@ -8,7 +8,7 @@
     <form action="index.php" method="POST" class="space-y-7">
         
         <div id="symptoms" class="form-container bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-all duration-300">
-            <label id="marker" class="block font-bold text-orange-600 dark:text-orange-500 text-xl pb-4 border-b-2 border-orange-200 dark:border-orange-900 mb-4" data-i18n="symptoms_label">Symptoms:</label>
+            <label id="marker" class="block font-medium text-[#ff8100] dark:text-orange-500 text-xl pb-4 border-b-2 border-orange-200 dark:border-orange-900 mb-4" data-i18n="symptoms_label">Symptoms:</label>
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
                 <label class="flex items-center space-x-2 cursor-pointer hover:bg-orange-50 dark:hover:bg-gray-700 p-2 rounded-lg transition-colors"><input type="checkbox" name="symptoms[]" value="no-symptoms" class="accent-orange-500 w-4 h-4"> <span class="font-bold dark:text-white text-sm" data-i18n="no_symptoms">No symptoms</span></label>
                 <label class="flex items-center space-x-2 cursor-pointer hover:bg-orange-50 dark:hover:bg-gray-700 p-2 rounded-lg transition-colors"><input type="checkbox" name="symptoms[]" value="no-chf" class="accent-orange-500 w-4 h-4"> <span class="dark:text-white text-sm" data-i18n="dizziness">Dizziness</span></label>
@@ -28,7 +28,7 @@
         </div>
 
         <div class="form-container bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-all duration-300">
-            <label id="marker" class="block font-bold text-orange-600 dark:text-orange-500 text-xl pb-4 border-b-2 border-orange-200 dark:border-orange-900 mb-4" data-i18n="ecg_label">ECG / Holter Findings:</label>
+            <label id="marker" class="block font-medium text-[#ff8100] dark:text-orange-500 text-xl pb-4 border-b-2 border-orange-200 dark:border-orange-900 mb-4" data-i18n="ecg_label">ECG / Holter Findings:</label>
             <div class="grid grid-cols-2 gap-4">
                 <label class="flex items-center space-x-2 cursor-pointer hover:bg-orange-50 dark:hover:bg-gray-700 p-2 rounded-lg transition-colors"><input type="checkbox" name="ecg[]" value="normal" class="accent-orange-500 w-4 h-4"> <span class="font-bold dark:text-white text-sm" data-i18n="normal_sinus">Normal sinus rythm</span></label>
                 <label class="flex items-center space-x-2 cursor-pointer hover:bg-orange-50 dark:hover:bg-gray-700 p-2 rounded-lg transition-colors"><input type="checkbox" name="ecg[]" value="sinus_brad" class="accent-orange-500 w-4 h-4"> <span class="dark:text-white text-sm" data-i18n="sinus_brad">Sinus bradycardia (Heart rate > 40 bpm)</span></label>
@@ -54,7 +54,7 @@
         </div>
 
         <div class="form-container bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-all duration-300">
-            <label for="xray" id="marker" class="block font-bold text-orange-600 dark:text-orange-500 text-xl pb-4 border-b-2 border-orange-200 dark:border-orange-900 mb-4" data-i18n="xray_label">X-Ray:</label>
+            <label for="xray" id="marker" class="block font-medium text-[#ff8100] dark:text-orange-500 text-xl pb-4 border-b-2 border-orange-200 dark:border-orange-900 mb-4" data-i18n="xray_label">X-Ray:</label>
             <select id="xray" name="xray" class="w-full p-3 border-2 border-orange-300 dark:border-orange-700 rounded-lg bg-gray-50 dark:bg-gray-700 dark:text-white focus:border-orange-500 focus:ring-2 focus:ring-orange-200 dark:focus:ring-orange-900 transition-all outline-none cursor-pointer">
                 <option disabled selected value data-i18n="select_opt">-- select an option --</option>
                 <option value="normal" data-i18n="select_xray_normal">Normal</option>
@@ -63,7 +63,7 @@
         </div>
 
         <div class="form-container bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-all duration-300">
-            <label for="ecocardio" id="marker" class="block font-bold text-orange-600 dark:text-orange-500 text-xl pb-4 border-b-2 border-orange-200 dark:border-orange-900 mb-4" data-i18n="eco_label">Ecocardiography:</label>
+            <label for="ecocardio" id="marker" class="block font-medium text-[#ff8100] dark:text-orange-500 text-xl pb-4 border-b-2 border-orange-200 dark:border-orange-900 mb-4" data-i18n="eco_label">Ecocardiography:</label>
             <select id="ecocardio" name="ecocardio" class="w-full p-3 border-2 border-orange-300 dark:border-orange-700 rounded-lg bg-gray-50 dark:bg-gray-700 dark:text-white focus:border-orange-500 focus:ring-2 focus:ring-orange-200 dark:focus:ring-orange-900 transition-all outline-none cursor-pointer">
                 <option disabled selected value data-i18n="select_opt">-- select an option --</option>
                 <option value="normal" data-i18n="select_eco_normal">Normal</option>
@@ -72,12 +72,12 @@
         </div>
 
         <div class="form-container bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-all duration-300">
-            <label for="lvef" id="marker" class="block font-bold text-orange-600 dark:text-orange-500 text-xl pb-4 border-b-2 border-orange-200 dark:border-orange-900 mb-4" data-i18n="lvef_label">LVEF (%):</label>
+            <label for="lvef" id="marker" class="block font-medium text-[#ff8100] dark:text-orange-500 text-xl pb-4 border-b-2 border-orange-200 dark:border-orange-900 mb-4" data-i18n="lvef_label">LVEF (%):</label>
             <input type="number" name="lvef" class="w-full p-3 border-2 border-orange-300 dark:border-orange-700 rounded-lg bg-gray-50 dark:bg-gray-700 dark:text-white focus:border-orange-500 focus:ring-2 focus:ring-orange-200 dark:focus:ring-orange-900 transition-all outline-none" placeholder="% (1-100)" min="1" max="100">
         </div>
 
         <div class="form-container bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-all duration-300">
-            <label for="mri" id="marker" class="block font-bold text-orange-600 dark:text-orange-500 text-xl pb-4 border-b-2 border-orange-200 dark:border-orange-900 mb-4" data-i18n="mri_label">Cardiac MRI:</label>
+            <label for="mri" id="marker" class="block font-medium text-[#ff8100] dark:text-orange-500 text-xl pb-4 border-b-2 border-orange-200 dark:border-orange-900 mb-4" data-i18n="mri_label">Cardiac MRI:</label>
             <select id="mri" name="mri" class="w-full p-3 border-2 border-orange-300 dark:border-orange-700 rounded-lg bg-gray-50 dark:bg-gray-700 dark:text-white focus:border-orange-500 focus:ring-2 focus:ring-orange-200 dark:focus:ring-orange-900 transition-all outline-none cursor-pointer">
                 <option disabled selected value data-i18n="select_opt">-- select an option --</option>
                 <option value="normal" data-i18n="select_mri_normal">Normal</option>
@@ -87,7 +87,7 @@
 
         <div class="pt-4">
             <input type="hidden" id="action" name="action" value="classificationSubmit">
-            <button disabled id="submit" type="submit" class="w-full bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-700 hover:to-orange-600 disabled:from-orange-300 disabled:to-orange-200 text-white font-bold text-lg p-4 rounded-xl shadow-lg hover:shadow-2xl disabled:shadow-none transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98]" data-i18n="send_button">Send</button>
+            <button disabled id="submit" type="submit" class="w-full bg-[#ff8100] disabled:bg-orange-200 text-white font-bold text-lg p-4 rounded-xl shadow-lg hover:shadow-2xl disabled:shadow-none transition-all duration-300 transform hover:scale-[1.01] active:scale-[0.99]" data-i18n="send_button">Classify</button>
         </div>
 
     </form>

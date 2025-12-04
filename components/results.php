@@ -1,5 +1,5 @@
 <div class="container toggable mx-auto mt-10 mb-10 p-6 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 rounded-2xl shadow-2xl max-w-2xl border border-gray-200 dark:border-gray-700 max-w-5xl">
-    <h2 class="text-orange-600 text-3xl font-extrabold mb-8 text-center" data-i18n="results_title">Results</h2>
+    <h2 class="text-orange-600 text-3xl font-semibold mb-8 text-center" data-i18n="results_title">Results</h2>
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
         <?php

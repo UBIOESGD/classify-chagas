@@ -40,6 +40,9 @@ require_once "utils/FormRetriever.php";
                 case "about":
                     $this->about();
                     break;
+                case "cookie-policy":
+                    $this->cookiePolicy();
+                    break;
                 default: // default case
                     $this->showForm();
                     break;
@@ -71,6 +74,13 @@ require_once "utils/FormRetriever.php";
          */
         public function about() {
             $this->view->show("about.php");
+        }
+
+        /**
+         * Shows the Cookie Policy page.
+         */
+        public function cookiePolicy() {
+            $this->view->show("cookie-policy.php");
         }
 
     }

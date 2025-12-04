@@ -1,76 +1,79 @@
 // SCRIPT FOR GENERAL FUNCTIONALITY OF THE FORM / EXTRAS
 
-// Event listener for when the content of the page loads
 document.addEventListener('DOMContentLoaded', function() {
-    initTheme(); // theme management
-    initFormFunctionality(); // form functionality
-    translatePage(localStorage.getItem("lang") || "en"); // loads initial translation calling method from i18n.js (english by default)
+    initTheme();
+    initFormFunctionality();
+    initPopupBanner();
+    const lang = localStorage.getItem("lang") || "en";
+    translatePage(lang);
+    updateLogos(lang);
 });
 
-/**
- * Main function that controls theme management by calling other small
- * functions.
- */
 function initTheme() {
 
-    const savedTheme = localStorage.getItem('theme'); // check for saved theme in localStorage
+    const savedTheme = localStorage.getItem('theme');
     const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
 
-    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) { // sets initial theme based on localStorage or system preference
+    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
         setDarkMode();
     } else {
         setLightMode();
     }
 
     
-    const themeToggleButtons = document.querySelectorAll('.theme-toggle'); // save and add event listeners for theme toggle buttons
+    const themeToggleButtons = document.querySelectorAll('.theme-toggle');
     themeToggleButtons.forEach(button => {
         button.addEventListener('click', toggleTheme);
     });
 
 }
 
-// Theme toggler function
 function toggleTheme() {
     if (document.documentElement.classList.contains('dark')) {
         setLightMode();
     } else {
         setDarkMode();
     }
+    updateLogos(localStorage.getItem("lang") || "en");
 }
 
-// Sets all page contents into dark mode (changing tailwind classes)
 function setDarkMode() {
     document.documentElement.classList.add('dark');
-    localStorage.setItem('theme', 'dark'); // update localStorage
-    const themeIcon = document.getElementById('theme-icon'); // updates toggle button icon for main button
+    localStorage.setItem('theme', 'dark');
+    const themeIcon = document.getElementById('theme-icon');
     if (themeIcon) themeIcon.textContent = '🌙';
-    const mobileThemeIcon = document.getElementById('mobile-theme-icon'); // updates toggle button icon for mobile button
+    const mobileThemeIcon = document.getElementById('mobile-theme-icon');
     if (mobileThemeIcon) mobileThemeIcon.textContent = '🌙';
 }
 
-// Sets all page contents into light mode (changing tailwind classes)
 function setLightMode() {
     document.documentElement.classList.remove('dark');
     localStorage.setItem('theme', 'light');
-    const themeIcon = document.getElementById('theme-icon'); // updates toggle button icon for main button
+    const themeIcon = document.getElementById('theme-icon');
     if (themeIcon) themeIcon.textContent = '☀️';
-    const mobileThemeIcon = document.getElementById('mobile-theme-icon'); // updates toggle button icon for mobile button
+    const mobileThemeIcon = document.getElementById('mobile-theme-icon');
     if (mobileThemeIcon) mobileThemeIcon.textContent = '☀️'; 
 }
 
-/**
- * Main function that controls form functionality by calling other small
- * functions.
- */
+function updateLogos(lang) {
+    const isDark = document.documentElement.classList.contains('dark');
+    const logoFile = isDark ? 'full-dark.png' : 'full-light.png';
+    const logoPath = `public/brand-logos/${lang}/${logoFile}`;
+    
+    const logos = document.querySelectorAll('.logo');
+    logos.forEach(logo => {
+        logo.src = logoPath;
+    });
+}
+
 function initFormFunctionality() {
     
-    const nyhaDiv = document.createElement('div'); // creates NYHA field; initially hidden
+    const nyhaDiv = document.createElement('div');
     nyhaDiv.className = 'form-container bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-all duration-300';
     nyhaDiv.id = 'nyhaContainer';
     nyhaDiv.style.display = 'none';
     nyhaDiv.innerHTML = `
-            <label for="nyha" id="marker" class="block font-bold text-orange-600 dark:text-orange-500 text-xl pb-4 border-b-2 border-orange-200 dark:border-orange-900 mb-4" data-i18n="nyha_label">NYHA:</label>
+            <label for="nyha" id="marker" class="block font-medium text-orange-600 dark:text-orange-500 text-xl pb-4 border-b-2 border-orange-200 dark:border-orange-900 mb-4" data-i18n="nyha_label">NYHA:</label>
             <select id="nyha" name="nyha" class="w-full p-3 border-2 border-orange-300 dark:border-orange-700 rounded-lg bg-gray-50 dark:bg-gray-700 dark:text-white focus:border-orange-500 focus:ring-2 focus:ring-orange-200 dark:focus:ring-orange-900 transition-all outline-none cursor-pointer">
                 <option disabled selected value data-i18n="select_opt">-- select an option --</option>
                 <option value="nyha1" data-i18n="nyha1">No limitation of physical activity. Ordinary physical activity does not cause undue fatigue, palpitation or shortness of breath.</option>
@@ -80,23 +83,22 @@ function initFormFunctionality() {
             </select>
     `;
     
-    const symptomsContainer = document.getElementById('symptoms'); // insert it just next to "symptoms" field
+    const symptomsContainer = document.getElementById('symptoms');
     if (symptomsContainer) {
         symptomsContainer.parentNode.insertBefore(nyhaDiv, symptomsContainer.nextSibling);
     }
     
-    const symptomCheckboxes = document.querySelectorAll('input[name="symptoms[]"]'); // we get all symptoms checkboxes AND the deactivator one
+    const symptomCheckboxes = document.querySelectorAll('input[name="symptoms[]"]');
     const noSymptomsCheckbox = document.querySelector('input[name="symptoms[]"][value="no-symptoms"]');
     
-    const ecgCheckboxes = document.querySelectorAll('input[name="ecg[]"]'); // we get all ecg checkboxes AND the deactivator one
+    const ecgCheckboxes = document.querySelectorAll('input[name="ecg[]"]');
     const normalSinusCheckbox = document.querySelector('input[name="ecg[]"][value="normal"]');
     
-    if (!noSymptomsCheckbox || !normalSinusCheckbox) return; // exit before next steps if the fields are not found
+    if (!noSymptomsCheckbox || !normalSinusCheckbox) return;
     
-    // Handler for "No symptoms" checkbox (deactivates the rest)
     function handleNoSymptomsCheckbox() {
         const isChecked = noSymptomsCheckbox.checked;
-        symptomCheckboxes.forEach(checkbox => { // if checked deactivates the rest, if not activates them back in 
+        symptomCheckboxes.forEach(checkbox => {
             if (checkbox !== noSymptomsCheckbox) {
                 if (isChecked) {
                     checkbox.checked = false;
@@ -108,14 +110,13 @@ function initFormFunctionality() {
                 }
             }
         });
-        if (isChecked) { // ii checked, hide NYHA as well
+        if (isChecked) {
             nyhaDiv.style.display = 'none';
         } else {
             checkIfShowNyha();
         }
     }
     
-    // Handler for "Normal sinus rythm" checkbox (deactivates the rest)
     function handleNormalSinusCheckbox() {
         const isChecked = normalSinusCheckbox.checked;
         ecgCheckboxes.forEach(checkbox => {
@@ -132,7 +133,6 @@ function initFormFunctionality() {
         });
     }
     
-    // Function that manages NYHA field visibility depending if a CHF checkbox is checked
     function checkIfShowNyha() {
         if (noSymptomsCheckbox.checked) {
             nyhaDiv.style.display = 'none';
@@ -144,16 +144,16 @@ function initFormFunctionality() {
         nyhaDiv.style.display = hasChfSymptom ? 'block' : 'none';
     }
     
-    symptomCheckboxes.forEach(checkbox => { // aggregate event listeners to each symptom checkbox
+    symptomCheckboxes.forEach(checkbox => {
         checkbox.addEventListener('change', function() {
             if (this === noSymptomsCheckbox) {
                 handleNoSymptomsCheckbox();
-            } else if (this.checked && this.value === 'chf') { // if its a CHF symptom and is checked, uncheck "No symptoms"
+            } else if (this.checked && this.value === 'chf') {
                 noSymptomsCheckbox.checked = false;
-                handleNoSymptomsCheckbox(); // reactivates other checkboxes
+                handleNoSymptomsCheckbox();
                 checkIfShowNyha();
             } else {
-                if (this.checked) { // for other symptoms
+                if (this.checked) {
                     noSymptomsCheckbox.checked = false;
                     handleNoSymptomsCheckbox();
                 }
@@ -162,18 +162,17 @@ function initFormFunctionality() {
         });
     });
     
-    ecgCheckboxes.forEach(checkbox => { // aggregate event listeners to each ECG checkbox
+    ecgCheckboxes.forEach(checkbox => {
         checkbox.addEventListener('change', function() {
             if (this === normalSinusCheckbox) {
                 handleNormalSinusCheckbox();
             } else if (this.checked) {
-                normalSinusCheckbox.checked = false; // if other ECG field is checked, uncheck "Normal sinus rhythm"
+                normalSinusCheckbox.checked = false;
                 handleNormalSinusCheckbox();
             }
         });
     });
 
-    // Function that checks if any of the symptoms checkboxes is checked to enable/disable send button
     function handleSubmitButton() {
         const symptomCheckboxes = document.querySelectorAll("input[name='symptoms[]']");
         const submitButton = document.querySelector("#submit");
@@ -196,8 +195,60 @@ function initFormFunctionality() {
     });
     
     
-    handleNoSymptomsCheckbox(); // on init
+    handleNoSymptomsCheckbox();
     handleNormalSinusCheckbox();
     handleSubmitButton();
     
+}
+
+function initPopupBanner() {
+    
+    const hasAccepted = localStorage.getItem('popupAccepted');
+    
+    if (hasAccepted === 'true') {
+        return; 
+    }
+    
+    // HTML popup
+    const bannerHTML = `
+        <div id="popupBanner" class="fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm border-t-2 border-blue-500 shadow-2xl z-50 transform translate-y-full transition-all duration-500 ease-out">
+            <div class="container mx-auto px-4 py-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex-1 text-center sm:text-left">
+                        <p class="text-gray-700 dark:text-gray-200 text-sm sm:text-base" data-i18n="popup_message">
+                            This site only uses cookies that are necessary to its correct functionality. Learn more by clicking 'Cookie Policy'.
+                        </p>
+                    </div>
+                    <button id="acceptPopup" class="px-6 py-2 bg-blue-500 hover:bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:shadow-lg transition-all duration-400 whitespace-nowrap">
+                        <span data-i18n="popup_button">Understood!</span>
+                    </button>
+                    <a 
+                        href="index.php?action=cookie-policy" 
+                        class="text-gray-800 font-light hover:text-blue-500 dark:text-gray-400 dark:hover:text-blue-500 transition-colors">
+                        <span data-i18n="cookies_popup">Cookie Policy</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    document.body.insertAdjacentHTML('beforeend', bannerHTML);
+    
+    const banner = document.getElementById('popupBanner');
+    const acceptButton = document.getElementById('acceptPopup');
+    
+    setTimeout(() => {
+        banner.style.transform = 'translateY(0)';
+    }, 500);
+    
+    acceptButton.addEventListener('click', function() {
+        
+        localStorage.setItem('popupAccepted', 'true');
+        
+        banner.style.transform = 'translateY(100%)';
+        
+        setTimeout(() => {
+            banner.remove();
+        }, 300);
+    });
 }
