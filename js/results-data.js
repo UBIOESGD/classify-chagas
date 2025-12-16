@@ -187,15 +187,12 @@ function translateResultsData(lang) {
 function translateSymptoms(span, lang) {
     // Use original value if available, otherwise current text
     const originalText = span.getAttribute('data-original-value') || span.textContent.trim();
-    
     // Check if it's "No data" in any language
     if (originalText === 'No data' || originalText === 'Sin datos') {
         span.textContent = dict["no-data"][lang];
         return;
     }
-    
     const symptoms = originalText.split(', ').map(s => s.trim());
-    
     // Priority logic: CHF symptoms take precedence
     if (symptoms.includes('chf')) {
         span.textContent = dict.symptoms.chf[lang];
@@ -208,7 +205,6 @@ function translateSymptoms(span, lang) {
         const translatedSymptoms = symptoms.map(symptom => {
             return dict.symptoms[symptom] ? dict.symptoms[symptom][lang] : symptom;
         }).filter(s => s); // Remove empty translations
-        
         span.textContent = translatedSymptoms.length > 0 ? translatedSymptoms.join(', ') : dict["no-data"][lang];
     }
 }
@@ -317,7 +313,6 @@ const observeLanguageSelectors = () => {
     
     if (languageSelector) {
         languageSelector.addEventListener('change', () => {
-            // Small delay to ensure localStorage is updated by main i18n script
             setTimeout(() => {
                 translateResultsData(languageSelector.value);
             }, 100);
@@ -336,7 +331,7 @@ const observeLanguageSelectors = () => {
 // Initialize language selector observers when DOM is ready
 document.addEventListener("DOMContentLoaded", observeLanguageSelectors);
 
-// Also observe when selectors are dynamically added
+// Observe when selectors are dynamically added
 const observer = new MutationObserver(() => {
     observeLanguageSelectors();
 });
