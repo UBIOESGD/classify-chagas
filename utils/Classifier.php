@@ -77,16 +77,18 @@
 
                 if ($CHFtype == "advanced") {
                     $classifications["brazilian"] = "D";
-                } else if ($hasCHF || $CHFtype == "compensated") {
+                } else if ($hasCHF || $CHFtype == "compensated" || $params["ecocardio"] == "abnormal") {
                     $classifications["brazilian"] = "C";
                 } else if ($params["lvef"] < 45) {
                     $classifications["brazilian"] = "B2";
-                } else if (($params["lvef"] >= 45) || ($params["ecocardio"] == "abnormal")) {
+                } else if ($params["lvef"] >= 45) {
                     $classifications["brazilian"] = "B1";
                 } else if ($suggEcgBrazilian) {
                     $classifications["brazilian"] = "A";
                 } else if (!$hasCHF || !$suggEcgBrazilian || $params["ecocardio"] == "normal") {
                     $classifications["brazilian"] = "0";
+                } else {
+                    $classifications["brazilian"] = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
                 }
 
             } else {
@@ -103,10 +105,12 @@
                     $classifications["latinAmerican"] = "C";
                 } else if ($params["lvef"] < 45) {
                     $classifications["latinAmerican"] = "B2";
-                } else if ($suggEcgLatinAmerican || ($params["ecocardio"] == "abnormal" || $params["lvef"] >= 45)) {
+                } else if ($suggEcgLatinAmerican || ($params["ecocardio"] == "abnormal" && $params["lvef"] >= 45)) {
                     $classifications["latinAmerican"] = "B1";
                 } else if (!$hasCHF || !$suggEcgLatinAmerican || $params["ecocardio"] == "normal") {
                     $classifications["latinAmerican"] = "A";
+                } else {
+                    $classifications["latinAmerican"] = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
                 }
 
             } else {
@@ -114,7 +118,7 @@
             }
 
 
-            // SBC classification!
+            // SBC classification
             if (isset($params["symptoms"]) && isset($params["ecg"])) { // first check, if not Symptoms + ECG does not classify
 
 
@@ -126,7 +130,7 @@
                     $classifications["sbc"] = "B2";
                 } else if ($params["nyha"] == "nyha1" || $suggEcgSBC) {
                     $classifications["sbc"] = "B1";
-                } else if (!$suggEcgSBC || $params["xray"] == "normal" || $params["lvef"] >= 55) {
+                } else if (!$suggEcgSBC || $params["ecocardio"] == "normal" || $params["lvef"] >= 55) {
                     $classifications["sbc"] = "A";
                 } else {
                     $classifications["sbc"] = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";

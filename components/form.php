@@ -45,7 +45,7 @@
                 <label class="flex items-center space-x-2 cursor-pointer hover:bg-orange-50 dark:hover:bg-gray-700 p-2 rounded-lg transition-colors"><input type="checkbox" name="ecg[]" value="irbb" class="accent-orange-500 w-4 h-4"> <span class="dark:text-white text-sm" data-i18n="irbb">IRBB: Incomplete right bundle branch block</span></label>
                 <label class="flex items-center space-x-2 cursor-pointer hover:bg-orange-50 dark:hover:bg-gray-700 p-2 rounded-lg transition-colors"><input type="checkbox" name="ecg[]" value="lafb" class="accent-orange-500 w-4 h-4"> <span class="dark:text-white text-sm" data-i18n="lafb">LAFB: Upper anterior fascicular block</span></label>
                 <label class="flex items-center space-x-2 cursor-pointer hover:bg-orange-50 dark:hover:bg-gray-700 p-2 rounded-lg transition-colors"><input type="checkbox" name="ecg[]" value="other_avb" class="accent-orange-500 w-4 h-4"> <span class="dark:text-white text-sm" data-i18n="other_avb">Complete or 2nd degree AVB</span></label>
-                <label class="flex items-center space-x-2 cursor-pointer hover:bg-orange-50 dark:hover:bg-gray-700 p-2 rounded-lg transition-colors"><input type="checkbox" name="ecg[]" value="rbbb" class="accent-orange-500 w-4 h-4"> <span class="dark:text-white text-sm" data-i18n="bbb">Complete right/left bundle branch block</span></label>
+                <label class="flex items-center space-x-2 cursor-pointer hover:bg-orange-50 dark:hover:bg-gray-700 p-2 rounded-lg transition-colors"><input type="checkbox" name="ecg[]" value="bbb" class="accent-orange-500 w-4 h-4"> <span class="dark:text-white text-sm" data-i18n="bbb">Complete right/left bundle branch block</span></label>
                 <label class="flex items-center space-x-2 cursor-pointer hover:bg-orange-50 dark:hover:bg-gray-700 p-2 rounded-lg transition-colors"><input type="checkbox" name="ecg[]" value="st_t_changes" class="accent-orange-500 w-4 h-4"> <span class="dark:text-white text-sm" data-i18n="st_t_changes">Non-specific ST-T changes</span></label>
                 <label class="flex items-center space-x-2 cursor-pointer hover:bg-orange-50 dark:hover:bg-gray-700 p-2 rounded-lg transition-colors"><input type="checkbox" name="ecg[]" value="t_changes" class="accent-orange-500 w-4 h-4"> <span class="dark:text-white text-sm" data-i18n="t_changes">T changes</span></label>
                 <label class="flex items-center space-x-2 cursor-pointer hover:bg-orange-50 dark:hover:bg-gray-700 p-2 rounded-lg transition-colors"><input type="checkbox" name="ecg[]" value="low_voltage" class="accent-orange-500 w-4 h-4"> <span class="dark:text-white text-sm" data-i18n="low_voltage">Low voltage</span></label>
@@ -63,7 +63,13 @@
         </div>
 
         <div class="form-container bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-all duration-300">
-            <label for="ecocardio" id="marker" class="block font-medium text-[#ff8100] dark:text-orange-500 text-xl pb-4 border-b-2 border-orange-200 dark:border-orange-900 mb-4" data-i18n="eco_label">Ecocardiography:</label>
+            <div class="pb-4 border-b-2 border-orange-200 dark:border-orange-900 mb-4">
+                <label for="ecocardio" id="marker" class="font-medium text-[#ff8100] dark:text-orange-500 text-xl group relative inline-flex items-center">
+                    <span data-i18n="eco_label">Ecocardiography:</span>
+                    <span class="ml-2 inline-flex items-center justify-center w-5 h-5 text-xs font-bold text-[#ff8100] dark:text-[#ff8100] border-2 border-[#ff8100] dark:border-[#ff8100] rounded-full cursor-help">i</span>
+                    <span class="invisible group-hover:visible opacity-0 group-hover:opacity-100 transition-opacity duration-300 absolute left-0 top-full mt-2 w-64 bg-gray-800 dark:bg-gray-700 text-white text-sm rounded-lg p-3 shadow-xl z-10" data-i18n="eco_note">Select 'Abnormal' only if  there are pathological findings in addition to a reduced LVEF.</span>
+                </label>
+            </div>
             <select id="ecocardio" name="ecocardio" class="w-full p-3 border-2 border-orange-300 dark:border-orange-700 rounded-lg bg-gray-50 dark:bg-gray-700 dark:text-white focus:border-orange-500 focus:ring-2 focus:ring-orange-200 dark:focus:ring-orange-900 transition-all outline-none cursor-pointer">
                 <option disabled selected value data-i18n="select_opt">-- select an option --</option>
                 <option value="normal" data-i18n="select_eco_normal">Normal</option>

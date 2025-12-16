@@ -30,69 +30,81 @@ const dict = {
             "en": "Normal sinus rhythm",
             "es": "Ritmo sinusal normal" 
         },
-        "sinus-brady": {
-            "en": "Heart rate < 40 bpm",
+        "sinus_brad": {
+            "en": "Sinus bradycardia (Heart rate > 40 bpm)",
+            "es": "Bradicardia sinusal (Frecuencia cardíaca > 40 lpm)"
+        },
+        "heart_rate_40": {
+            "en": "Heart rate < 40 bm",
             "es": "Frecuencia cardíaca < 40 lpm"
         },
-        "sinus-node": {
+        "sinus_node": {
             "en": "Sinus node dysfunction",
             "es": "Disfunción del nodo sinusal"
         },
-        "af": {
-            "en": "Atrial fibrillation",
-            "es": "Fibrilación auricular"
+        "sinus_arrhythmia": {
+            "en": "Sinus arrhythmia",
+            "es": "Arritmia sinusal"
+        },
+        "sinus_tachycardia": {
+            "en": "Sinus tachycardia",
+            "es": "Taquicardia sinusal"
+        },
+        "migratory_atrial": {
+            "en": "Migratory atrial pacemaker",
+            "es": "Marcapasos auricular migratorio"
+        },
+        "af_flutter": {
+            "en": "Fibrilación auricular / Flutter auricular",
+            "es": "Atrial fibrillation / Flutter"
+        },
+        "pacemaker": {
+            "en": "Pacemaker rhythm",
+            "es": "Ritmo de marcapasos"
         },
         "ves": {
-            "en": "Polymorphic/repetitive ventricular extrasystoles",
-            "es": "Extrasístoles ventriculares polimórficas/repetitivas"
+            "en": "Isolated monomorphic ventricular extrasystoles",
+            "es": "Extrasístoles ventriculares monomórficas aisladas"
         },
-        "nsvt": {
-            "en": "Non-sustained ventricular tachycardia (NSVT)",
-            "es": "Taquicardia ventricular no sostenida (TVNS)"
+        "cva": {
+            "en": "Ventricular arrhythmias",
+            "es": "Arritmias ventriculares"
         },
-        "svt": {
-            "en": "Sustained ventricular tachycardia (SVT)",
-            "es": "Taquicardia ventricular sostenida (TVS)"
-        },
-        "avb": {
-            "en": "Complete/2nd degree atrioventricular block (AVB)",
-            "es": "Bloqueo auriculoventricular completo/de segundo grado"
-        },
-        "rbbb": {
-            "en": "Complete right bundle branch block (RBBB)",
-            "es": "Bloqueo completo de rama derecha (BCRD)"
-        },
-        "lbbb": {
-            "en": "Left bundle branch block (LBBB)",
-            "es": "Bloqueo de rama izquierda (BRI)"
-        },
-        "t-changes": {
-            "en": "ST-T changes",
-            "es": "Cambios en el segmento ST/onda T"
-        },
-        "inactive-zones": {
-            "en": "Electrically inactive zones",
-            "es": "Zonas eléctricamente inactivas"
-        },
-        "sinus-brad": {
-            "en": "Sinus bradycardia",
-            "es": "Bradicardia sinusal"
+        "first_degree_avb": {
+            "en": "First degree atrioventricular block",
+            "es": "Bloqueo auriculoventricular de primer grado"
         },
         "irbb": {
-            "en": "Incomplete right bundle branch block (IRBB)",
-            "es": "Bloqueo incompleto de rama derecha (BIRD)"
+            "en": "Incomplete right bundle branch block",
+            "es": "Bloqueo incompleto de rama derecha"
         },
         "lafb": {
-            "en": "Upper anterior fascicular block (LAFB)",
-            "es": "Bloqueo fascicular anterior izquierdo (BFAI)"
+            "en": "Upper anterior fascicular block",
+            "es": "Hemibloqueo anterior de rama izquierda"
         },
-        "no-t-changes": {
+        "other_avb": {
+            "en": "Complete or 2nd degree AVB",
+            "es": "BAV completo o de 2º grado"
+        },
+        "bbb": {
+            "en": "Complete right/left bundle branch block",
+            "es": "Bloqueo completo de la rama derecha y/o izquierda"
+        },
+        "st_t_changes": {
             "en": "Non-specific ST-T changes",
-            "es": "Cambios no específicos en el segmento ST/onda T"
+            "es": "Cambios inespecíficos en el segmento ST-T"
         },
-        "low-voltage": {
+        "t_changes": {
+            "en": "Primary T wave changes",
+            "es": "Cambios primarios en la onda T"
+        },
+        "inactive_areas": {
+            "en": "Electricaly inactive zones",
+            "es": "Zonas eléctricamente inactivas"
+        },
+        "low_voltage": {
             "en": "Low voltage",
-            "es": "Bajo voltaje"
+            "es": "Voltajes bajos"
         }
     },
 

@@ -13,7 +13,7 @@
             <img src="" alt="Logo" class="logo h-24 pe-4 dark:hidden">
             <img src="" alt="Logo" class="logo h-24 pe-4 hidden dark:flex">
             <span class="whitespace-nowrap pe-4">·</span>
-            <span class="whitespace-nowrap font-medium">Chagas Harmonization Tool</span>
+            <span class="whitespace-nowrap font-medium">Classify Chagas</span>
         </a>
        
         <div class="xl:hidden flex justify-center flex-1">
@@ -21,7 +21,7 @@
                 <a href="index.php?action=about" class="flex flex-col items-center">
                     <img src="public/brand-logos/simple-light.png" alt="Logo" class="h-16 dark:hidden">
                     <img src="public/brand-logos/simple-dark.png" alt="Logo" class="h-16 hidden dark:block">
-                    <span class="font-medium text-xl text-center mt-2">Chagas Harmonization Tool</span>
+                    <span class="font-medium text-xl text-center mt-2">Classify Chagas</span>
                 </a>
                 <button id="menu-toggle" class="text-gray-800 dark:text-white text-3xl focus:outline-none hover:opacity-70 transition-opacity mt-10">☰</button>
             </div>
