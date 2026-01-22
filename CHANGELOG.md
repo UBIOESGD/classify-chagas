@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.3] - In progress
+## [0.3] - 22/01/2026
 ### Added
 - Splitted 'Classifier.php' into two new classes for splitted functionality; 'Algorithm.php' and 'Classifier.php'. Algorithm class contains the pure-clean algorithm classification logic of the different systems, and Classifier still recieves the information retrieved from the user from other classes, calls the algorithm class and interprets its returns for each classification.
 - Added a first version of the 'Cookie Policy' texts both in Spanish & English.
