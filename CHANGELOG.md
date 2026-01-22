@@ -6,7 +6,6 @@
 - Added a first version of the 'Cookie Policy' texts both in Spanish & English.
 
 ### Changed
-- Now the 'assumptions' message in the Results page will appear if the user doesn't complete all the fields in the form (except for NYHA or MRI).
 - The version number appearing in the footers' opacity has been increased to 100%.
 - Updated all the language pieces to reflect a more formal tone.
 
