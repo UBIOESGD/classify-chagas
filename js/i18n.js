@@ -100,6 +100,8 @@ const translations = {
         about5_2: "Most of the fields are not mandatory, so if a test has not been performed or data is not available, you can leave them blank. However, when key information is missing, the algorithm will apply certain assumptions based on standardized criteria in order to compute some classifications. Therefore, the more data you enter, the more accurate the final result will be and the fewer assumptions the algorithm will have to make. In some cases, if the minimum essential information is not available, the application will not be able to generate any classification.",
 
         cookie_policy: "Cookie Policy",
+        cookie_policy_1: "This website uses only functional cookies that are strictly necessary for its proper operation and to ensure the delivery of the services requested by users. These cookies enable essential features such as navigation, security, and access to protected areas of the website, and do not collect personal data for marketing, analytical, or advertising purposes.",
+        cookie_policy_2: "No optional cookies of any kind are collected or stored on this website. We do not use cookies for tracking, profiling, or third-party services. For further information regarding our use of cookies or our data protection practices, please contact us at:",
         wip: "Work in progress!",
 
         unexpected: "Something unexpected ocurred while classifiyng data. Please try again.", // results
@@ -120,7 +122,7 @@ const translations = {
         about: "ACERCA DE",
         mode: "Tema",
  
-        popup_message: "Esta página sólo usa cookies obligatorias para su correcta funcionalidad. Haz click en 'Política de Cookies' si quieres saber más.", // cookie popup
+        popup_message: "Esta página sólo usa cookies obligatorias para su correcta funcionalidad. Haga click en 'Política de Cookies' si quieres saber más.", // cookie popup
         popup_button: "¡Entendido!",
         cookies_popup: "Política de Cookies",
 
@@ -211,6 +213,8 @@ const translations = {
         about5_2: "La mayoría de los campos no son obligatorios, por lo que, si alguna prueba no se ha realizado o no se dispone de datos, es posible dejarlos en blanco. No obstante, cuando falte información clave, el algoritmo aplicará ciertas suposiciones basadas en criterios estandarizados para poder computar algunas clasificaciones. Por tanto, cuantos más datos se introduzcan, más preciso será el resultado final y menos suposiciones deberá realizar el algoritmo; en algunos casos, si no se dispone de información mínima indispensable, la aplicación no podrá generar ninguna clasificación.",
 
         cookie_policy: "Política de Cookies",
+        cookie_policy_1: "Este sitio web utiliza únicamente cookies funcionales que son estrictamente necesarias para su correcto funcionamiento y para garantizar la prestación de los servicios solicitados por los usuarios. Estas cookies permiten funciones esenciales como la navegación, la seguridad y el acceso a áreas protegidas del sitio web, y no recopilan datos personales con fines de marketing, analíticos o publicitarios.",
+        cookie_policy_2: "No se recopilan ni almacenan cookies opcionales de ningún tipo en este sitio web. No utilizamos cookies para el seguimiento, la elaboración de perfiles ni servicios de terceros. Para obtener más información sobre el uso de cookies o sobre nuestras prácticas de protección de datos, puede contactar con nosotros en:",
         wip: "¡En construcción!",
 
         unexpected: "Ha ocurrido un error inesperado mientras se clasificaban los datos. Por favor, inténtalo de nuevo.", 

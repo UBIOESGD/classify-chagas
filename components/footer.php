@@ -30,7 +30,7 @@
         <span data-i18n="privacy">Privacy Policy</span>
       </a>
 
-      <p class="text-xs text-[#ff8100] opacity-50">
+      <p class="text-xs text-[#ff8100]">
         v<?= APP_VERSION ?>
       </p>
 

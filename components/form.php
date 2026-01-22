@@ -1,8 +1,10 @@
+<!-- FORM -->
+
 <div class="container toggable mx-auto mt-10 mb-10 p-8 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 rounded-2xl shadow-2xl max-w-2xl lg:max-w-4xl border border-gray-200 dark:border-gray-700">
-    <h2 class="text-[#ff8100] dark:text-orange-500 text-4xl font-semibold mb-6 text-center tracking-tight" data-i18n="form_title">Classification Form</h2>
+    <h2 class="text-[#ff8100] dark:text-orange-500 text-4xl font-semibold mb-6 text-center tracking-tight" data-i18n="form_title">-</h2>
 
     <div class="flex bg-gradient-to-r from-red-100 to-red-200 dark:from-red-900/30 dark:to-red-800/30 border-l-4 border-red-600 dark:border-red-500 rounded-xl p-4 mb-8 mt-6 shadow-md backdrop-blur-sm">
-        <p class="m-3 me-4 text-lg text-center">⚠️​</p><p id="inform" class="text-gray-800 dark:text-gray-200 mt-2 mb-2 text-sm font-medium leading-relaxed" data-i18n="form_info"> Note: most of the next inputs are not required, so if they were not performed or do not have data, you can leave them blank. However, take in note that assumptions will be made for the classifications in some scenarios if not enough information is entered. Learn more about the assumptions <a href="/index.php?action=showForm" class="text-red-700 dark:text-red-400 underline hover:text-red-800 dark:hover:text-red-300 font-semibold transition-colors">here</a>.</p>
+        <p class="m-3 me-4 text-lg text-center">⚠️​</p><p id="inform" class="text-gray-800 dark:text-gray-200 mt-2 mb-2 text-sm font-medium leading-relaxed" data-i18n="form_info">-</p>
     </div>
     
     <form action="index.php" method="POST" class="space-y-7">

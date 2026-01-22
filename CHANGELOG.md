@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.3] - In progress
+### Added
+- Splitted 'Classifier.php' into two new classes for splitted functionality; 'Algorithm.php' and 'Classifier.php'. Algorithm class contains the pure-clean algorithm classification logic of the different systems, and Classifier still recieves the information retrieved from the user from other classes, calls the algorithm class and interprets its returns for each classification.
+- Added a first version of the 'Cookie Policy' texts both in Spanish & English.
+
+### Changed
+- Now the 'assumptions' message in the Results page will appear if the user doesn't complete all the fields in the form (except for NYHA or MRI).
+- The version number appearing in the footers' opacity has been increased to 100%.
+- Updated all the language pieces to reflect a more formal tone.
+
 ## [0.2] - 16/12/2025
 ### Added
 - Added changelog and version control. Users can find now in the footer the version of the tool they are using.
