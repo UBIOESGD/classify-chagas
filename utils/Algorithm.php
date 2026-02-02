@@ -3,8 +3,7 @@
 /**
  * Chagas classification algorithm class.
  * Contains methods for different classification systems commonly used in the classifying of Chagas patients.
- * IMPORTANT NOTE: Specifications for the mandatory status of each attribute can be found in the documentation for each method.
- * All methods are designed to have, at minimum, CHF symptoms and ECG as mandatory attributes, while the others can be set to `null`.
+ * IMPORTANT NOTE: All methods are designed to have, at minimum, CHF symptoms and ECG as mandatory attributes, while the others can be set to `null`.
  * It is recommended to use the standard classes for each attribute. For example, if the patient did not undergo a chest X-ray,
  * the `$hasCardiomegaly` attribute should be set to `null`.
  * @author UBIOESGD
@@ -13,10 +12,10 @@ class Algorithm {
     
     /**
      * Kuschnir classification algorithm. Ranges from 'III' - 'II' - 'I' - '0'.
-     * @param boolean $hasCHF as true or false depending if it has Chronic Heart Failure or not
-     * @param boolean|null $chagasSuggEcg as true or false depending if there were Chagas Suggestive finds (for Kuschnir) in the ECG
-     * @param boolean|null $hasCardiomegaly as true or false depending if it has Cardiomegaly
-     * @return string|null as the classification output or null if it wasn't able to classify
+     * @param mixed $hasCHF as true or false depending if it has Chronic Heart Failure or not
+     * @param mixed $chagasSuggEcg as true or false depending if there were Chagas Suggestive finds (for Kuschnir) in the ECG
+     * @param mixed $hasCardiomegaly as true or false depending if it has Cardiomegaly
+     * @return string as the classification output or null if it wasn't able to classify
      */
     public static function getKuschnir($hasCHF, $chagasSuggEcg, $hasCardiomegaly): string|null {
         
@@ -46,18 +45,18 @@ class Algorithm {
     public static function get2ndBrazilian($hasCHF, $CHFtype, $hasAbnormalEco, $lvef, $chagasSuggEcg): string|null {
 
         if ($CHFtype == "advanced") {
-                return "D";
-            } else if ($hasCHF || $CHFtype == "compensated" || $hasAbnormalEco) {
-                return "C";
-            } else if ($lvef < 45) {
-                return "B2";
-            } else if ($lvef >= 45) {
-                return "B1";
-            } else if ($chagasSuggEcg) {
-                return "A";
-            } else if (!$hasCHF || !$chagasSuggEcg || !$hasAbnormalEco) {
-                return "0";
-            }
+            return "D";
+        } else if ($hasCHF || $CHFtype == "compensated") {
+            return "C";
+        } else if ($lvef < 45) {
+            return "B2";
+        } else if (($lvef >= 45 && $hasAbnormalEco) || $hasAbnormalEco) {
+            return "B1";
+        } else if ($chagasSuggEcg) {
+            return "A";
+        } else if (!$hasCHF || !$chagasSuggEcg || !$hasAbnormalEco) {
+            return "0";
+        }
 
         return null;
 
@@ -70,9 +69,10 @@ class Algorithm {
      * @param mixed $hasAbnormalEco as ture or false depending if it has an abnormal considered ecocardiography
      * @param mixed $lvef as the % representing Left Ventricular Ejection Fraction measure
      * @param mixed $chagasSuggEcg as true or false depending if there were Chagas Suggestive finds (for Latin American) in the ECG
+     * @param mixed $hasCardiomegaly as true or false depending if it has Cardiomegaly
      * @return string as the classification output or null if it wasn't able to classify
      */
-    public static function getLatinAmerican($hasCHF, $CHFtype, $hasAbnormalEco, $lvef, $chagasSuggEcg): string|null {
+    public static function getLatinAmerican($hasCHF, $CHFtype, $hasAbnormalEco, $lvef, $chagasSuggEcg, $hasCardiomegaly): string|null {
 
         if ($CHFtype == "advanced") {
             return "D";
@@ -80,9 +80,9 @@ class Algorithm {
             return "C";
         } else if ($lvef < 45) {
             return "B2";
-        } else if ($chagasSuggEcg || ($hasAbnormalEco && $lvef >= 45)) {
+        } else if ($chagasSuggEcg || ($hasAbnormalEco && $lvef >= 45) || $hasCardiomegaly) {
             return "B1";
-        } else if (!$hasCHF || !$chagasSuggEcg || !$hasAbnormalEco) {
+        } else if (!$hasCHF || !$chagasSuggEcg || !$hasAbnormalEco || !$hasCardiomegaly) {
             return "A";
         }
 
@@ -103,15 +103,15 @@ class Algorithm {
      */
     public static function getSBC($hasCHF, $nyha, $hasCardiomegaly, $lvef, $hasCVA, $hasAbnormalEco, $chagasSuggEcg): string|null {
 
-        if (($lvef >= 0 && $lvef <= 25) || $hasCardiomegaly) {
+        if ($lvef >= 0 && $lvef <= 25) {
             return "D";
-        } else if (($hasCHF || $nyha == "nyha2" || $nyha == "nyha3" || $nyha == "nyha4") || $hasCVA || ($lvef >= 26 && $lvef <= 40)) {
+        } else if (($nyha == "nyha2" || $nyha == "nyha3" || $nyha == "nyha4") || $hasCVA || ($lvef >= 26 && $lvef <= 40)) {
             return "C";
-        } else if ($lvef >= 41 && $lvef <= 54) {
+        } else if (($lvef >= 41 && $lvef <= 54) || $hasCardiomegaly) {
             return "B2";
-        } else if ($nyha == "nyha1" || $chagasSuggEcg) {
+        } else if (($hasCHF || $nyha == "nyha1") || $chagasSuggEcg || ($hasAbnormalEco && $lvef >= 55) || $hasAbnormalEco) {
             return "B1";
-        } else if (!$chagasSuggEcg || !$hasAbnormalEco || $lvef >= 55) {
+        } else if (!$chagasSuggEcg || !$hasAbnormalEco) {
             return "A";
         }
 

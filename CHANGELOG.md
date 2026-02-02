@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.4] - 02/02/2026
+### Added
+- Added back the 'LICENSE' file.
+- Now, if the user does not input all the fields in the classification form the assumption message will appear in the 'Results' page. This message currently does not take into account NYHA or MRI fields, as one is completely optional depending if the user checks a CHF symptom or not and the other does not have actual involvement in any of the classifications, respectively.
+- Assumptions texts were added for the English language in the 'About' page.
+
+### Changed
+- Now, the mobile menu will only be displayed with medium screen/window resolutions or lower, rather than large as before.
+- Now, the 'Classify Chagas' title will be displayed under the ISGlobal logo ONLY in large screen/window resolution to save space between elements.
+- Some descriptions and/or labels were updated in the 'About' page.
+- Updated format, contents and visualization of the README file.
+- Updated the title of 'index.php' to mimic ISGlobal's title of their web.
+
+### Fixes
+- Fixed some pieces of language in different pages not reflecting the formal tone established in the previous version.
+- Fixed general issues in the algorithmic logic of different classifications.
+- Fixed an issue in the calling of getSBC() in 'Classifier.php' that led to incorrect classification outputs.
+
 ## [0.3] - 22/01/2026
 ### Added
 - Splitted 'Classifier.php' into two new classes for splitted functionality; 'Algorithm.php' and 'Classifier.php'. Algorithm class contains the pure-clean algorithm classification logic of the different systems, and Classifier still recieves the information retrieved from the user from other classes, calls the algorithm class and interprets its returns for each classification.

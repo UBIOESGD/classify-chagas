@@ -7,16 +7,16 @@
 
 
     <!-- DESKTOP -->
-    <div class="container mx-auto px-4 xl:py-2 xl:my-2 flex items-center justify-between">
+    <div class="container mx-auto px-4 lg:py-2 lg:my-2 flex items-center justify-between">
         
-        <a href="index.php?action=about" class="hidden xl:flex items-center gap-3 text-gray-800 dark:text-white text-xl font-bold tracking-wide">
+        <a href="index.php?action=showForm" class="hidden lg:flex lg:flex-col xl:flex-row items-center gap-3 text-gray-800 dark:text-white text-xl font-bold tracking-wide">
             <img src="" alt="Logo" class="logo h-24 pe-4 dark:hidden">
             <img src="" alt="Logo" class="logo h-24 pe-4 hidden dark:flex">
-            <span class="whitespace-nowrap pe-4">·</span>
+            <span class="whitespace-nowrap pe-4 hidden xl:flex">·</span>
             <span class="whitespace-nowrap font-medium">Classify Chagas</span>
         </a>
        
-        <div class="xl:hidden flex justify-center flex-1">
+        <div class="lg:hidden flex justify-center flex-1">
             <div class="flex flex-col items-center py-2 mt-2 text-gray-800 dark:text-white text-sm font-bold tracking-wide">
                 <a href="index.php?action=about" class="flex flex-col items-center">
                     <img src="public/brand-logos/simple-light.png" alt="Logo" class="h-16 dark:hidden">
@@ -28,7 +28,7 @@
         </div>
        
         
-        <div class="hidden xl:flex items-center gap-4">
+        <div class="hidden lg:flex items-center gap-4">
             
             <div id="menu" class="grid grid-rows-2 gap-3 gap-y-5">
                 
@@ -83,7 +83,7 @@
 
 
     <!-- MOBILE -->
-    <div id="mobile-menu" class="hidden xl:hidden bg-white dark:bg-gray-800 border-t mt-6 border-gray-200 dark:border-gray-700">
+    <div id="mobile-menu" class="hidden lg:hidden bg-white dark:bg-gray-800 border-t mt-6 border-gray-200 dark:border-gray-700">
 
         <div class="container mx-auto px-4 py-4 space-y-3">
 

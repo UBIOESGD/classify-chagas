@@ -1,4 +1,4 @@
-<div class="container toggable mx-auto mt-10 p-8 mb-10 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 rounded-2xl shadow-2xl max-w-2xl lg:max-w-4xl border border-gray-200 dark:border-gray-700">
+<div class="container toggable mx-auto mt-10 p-8 mb-10 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 rounded-2xl shadow-2xl lg:max-w-3xl xl:max-w-4xl border border-gray-200 dark:border-gray-700">
 
     <h2 class="text-[#ff8100] text-4xl font-semibold mb-6 text-center tracking-tight" data-i18n="about_title">Classify Chagas - About</h2>
     
@@ -68,8 +68,19 @@
             References and external links
         </summary>
         <div class="p-6 bg-white dark:bg-gray-800/50 text-gray-700 dark:text-gray-200">
-            <p class="dark:text-white leading-relaxed" data-i18n="about2">---</p>
-            <p class="dark:text-white mt-3"><a href="https://infochagas.org/" target="_blank" class="underline hover:text-[#ff8100] dark:hover:text-orange-500 font-semibold transition-colors">https://infochagas.org/</a></p>        
+            <li class="dark:text-white leading-relaxed ms-2" data-i18n="about2">---</li>
+            <p class="dark:text-white mt-3 ms-3"><a href="https://infochagas.org/" target="_blank" class="hover:underline text-[#ff8100] font-semibold transition-colors">https://infochagas.org/</a></p>        
+            <p class="dark:text-white mt-3 ms-3"><a href="https://diccionario.isglobal.org/en/chagas-disease/" target="_blank" class="hover:underline text-[#ff8100] font-semibold transition-colors">https://diccionario.isglobal.org/en/chagas-disease/</a></p>        
+            <li class="dark:text-white leading-relaxed mt-4 ms-2">Kuschnir E, Sgammini H, Castro R, Evequoz C, Ledesma R, Brunetto J. <strong>“[Evaluation of Cardiac Function by Radioisotopic Angiography, in Patients with Chronic Chagas Cardiopathy]”</strong>. Arquivos brasileiros de cardiologia. 1985.</li>
+            <p class="dark:text-white mt-3 ms-3"><a href="https://pubmed.ncbi.nlm.nih.gov/3835868/" target="_blank" class="hover:underline text-[#ff8100] font-semibold transition-colors">[Evaluation of cardiac function by radioisotopic angiography, in patients with chronic Chagas cardiopathy] - PubMed</a></p>        
+            <li class="dark:text-white leading-relaxed mt-4 ms-2">Dias JC, Ramos AN Jr., Gontijo ED, Luquetti A, Shikanai-Yasuda MA, Coura JR, et al. <strong>2 nd Brazilian Consensus on Chagas Disease</strong>, 2015. Rev Soc Bras Med Trop. 2016; 49 Suppl 1(Suppl 1):3–60.</li>
+            <p class="dark:text-white mt-3 ms-3"><a href="https://pubmed.ncbi.nlm.nih.gov/27982292/" target="_blank" class="hover:underline text-[#ff8100] font-semibold transition-colors">2 nd Brazilian Consensus on Chagas Disease, 2015 - PubMed</a></p>
+            <li class="dark:text-white leading-relaxed mt-4 ms-2">de Andrade JP, Neto JAM, de Paola AAV, Vilas-Boas F, Oliveira GMM, Bacal F, et al. <strong>I Latin American guidelines for the diagnosis and treatment of chagas’ heart disease</strong>. Executive summary. Arquivos Brasileiros de Cardiologia. 2011; 96(6):434–42.</li>
+            <p class="dark:text-white mt-3 ms-3"><a href="https://pubmed.ncbi.nlm.nih.gov/21789345/" target="_blank" class="hover:underline text-[#ff8100] font-semibold transition-colors">I Latin American Guidelines for the diagnosis and treatment of Chagas' heart disease: executive summary - PubMed</a></p>
+            <li class="dark:text-white leading-relaxed mt-4 ms-2">Marin-Neto JA, Rassi A Jr., Oliveira GMM, Correia LCL, Ramos Junior AN, Luquetti AO, et al. <strong>SBC Guideline on the Diagnosis and Treatment of Patients with Cardiomyopathy of Chagas Disease—2023</strong>. Arq Bras Cardiol. 2023; 120(6):e20230269.</li>
+            <p class="dark:text-white mt-3 ms-3"><a href="https://pubmed.ncbi.nlm.nih.gov/37377258/" target="_blank" class="hover:underline text-[#ff8100] font-semibold transition-colors">SBC Guideline on the Diagnosis and Treatment of Patients with Cardiomyopathy of Chagas Disease - 2023 - PubMed</a></p>
+            <li class="dark:text-white leading-relaxed mt-4 ms-2">Losada Galván I, García M, Hasslocher-Moreno AM, Ortiga A, Sanz S, Molina I et al. <strong>How do we classify organ involvement in Chagas disease? A systematic review of organ involvement since 1909, Highlighting the urgent need for a universal classification system in Chronic Chagas disease</strong>. 2024 PLoS Negl Trop Dis.</li>
+            <p class="dark:text-white mt-3 ms-3"><a href="https://pubmed.ncbi.nlm.nih.gov/39102443/" target="_blank" class="hover:underline text-[#ff8100] font-semibold transition-colors">How do we classify organ involvement in Chagas disease? A systematic review of organ involvement since 1909, Highlighting the urgent need for a universal classification system in Chronic Chagas disease - PubMed</a></p>
         </div>
     </details>
 

@@ -1,57 +1,39 @@
-&nbsp;
+# **_Classify Chagas (Chagas Harmonization Tool)_**
 
-<div align="center">
-    <img src="public/full-title.png">
-</div>
+## What is this project?
 
-&nbsp;
+This repository contains a web application designed for the classification and management of clinical variables related to Chagas disease. The application is implemented using a combination of basic, _zero-dependency_ PHP and JavaScript and provides a questionnaire-based interface that allows users to input clinical parameters and automatically obtain the corresponding severity level for each classification system, directly on client-side.
 
-## ❓​ What's this?
+## Supported classifications
 
-A simple web application for classifying and managing variables related to Chagas disease according to the Kuschnir, Brazilian, Latin-American, and SBC classifications. Developed in PHP and JS, it presents a questionnaire format that displays the "severity" level for each classification based on user inputs.
+The tool currently generates results according to these different classification frameworks (stages ordered by severity): 
+>- **The Kuschnir classification**, that categorizes patients in stages **"III", "II", "I" and "0"**. 
+>- **The Second Brazilian Consensus**, that classifies cases in stages **"D", "C", "B2", "B1", "A" and "0"**. 
+>- **The Latin-American Guidelines**, that classifies patients in stages **"D", "C", "B2", "B1" and "A"**.
+>- **The guidelines of the Brazilian Society of Cardiology (SBC)**, that uses categories **"D", "C", "B2", "B1" and "A"**.
 
-&nbsp;
+These systems are well established in the clinical management of Chagas disease, and further methodological and clinical details can be found and are discussed forward in the following: [Losada Galván I, García M, Hasslocher-Moreno AM, Ortiga A, Sanz S, Molina I et al. How do we classify organ involvement in Chagas disease? A systematic review of organ involvement since 1909, Highlighting the urgent need for a universal classification system in Chronic Chagas disease. 2024 PLoS Negl Trop Dis](https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0012367).
 
-## 📊 Classifications
+## Web access
 
-This tool provides results for four different classification systems:
+There are two main ways of accessing the tool via web:
+> - The official ISGlobal subdomain, worldwide available at -> https://classifychagas.isglobal.org/chagastool/
+> - A second option used for testing purposes at the REDCap server of ISGlobal's UBIOESGD -> https://datacapture.isglobal.org/chagastool/
 
-- **Kuschnir Classification**: Ranges from 0 to III
-- **2nd Brazilian Consensus**: Ranges from 0 to D
-- **Latin-American Guidelines**: Ranges from A to D
-- **SBC Guidelines**: Ranges from A to D
+If the doubt exists, it is always recommended to use the tool via their default gateway option (the first one).
 
-If you want to know more about these classification systems, check this [journal](https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0012367).
+## Local installation
 
-&nbsp;
+Only if you have permissions, the project can be deployed and tested locally by cloning the repository from GitHub and accessing the project directory, using the following commands: 
 
-## 🌐 Access
+`git clone https://github.com/UBIOESGD/chagas-tool.git`
 
-To access via web to the most recent stable version of the tool, enter using your browser of choice at: [https://datacapture.isglobal.org/chagastool/](https://datacapture.isglobal.org/chagastool/)
+`cd chagas-tool`
 
-&nbsp;
+For development and validation purposes, the classification logic can be executed directly from the command line by running the script `php tests/classification_test.php`. Within this script, the parameters defined in the `$params` variable can be modified to simulate different form submissions and to verify the behavior and correctness of the classification rules.
 
-## 💻 Local installation
+## Changelog
 
-You can always clone this repo to test and deploy this project locally:
-
-```bash
-git clone https://github.com/UBIOESGD/chagas-tool.git
-cd chagas-tool
-```
-
-&nbsp;
-
-## 🔧​ Console Testing
-
-If you have access to the project locally, you can test the classification system via console:
-
-```bash
-php tests/classification_test.php
-```
-
-You can modify the parameters to the specified values of `$params` commented in the script to simulate the form submitting.
-
-&nbsp;
+If you want to check them, the history of changes can be found [here](https://github.com/UBIOESGD/chagas-tool/blob/main/CHANGELOG.md).
 
 

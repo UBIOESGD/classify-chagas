@@ -143,7 +143,8 @@ const dict = {
 };
 
 /**
- * Stores original values in data attributes for bidirectional translation.
+ * Function that stores original values in data attributes for bidirectional translation of the
+ * table.
  */
 function storeOriginalValues() {
     const resultSpans = document.querySelectorAll('[data-result]');
@@ -157,7 +158,7 @@ function storeOriginalValues() {
 
 /**
  * Translates the result data fields based on the current language
- * @param {string} lang - Language code ('en' or 'es')
+ * @param {string} lang as the Language code present in the navbar
  */
 function translateResultsData(lang) {
     const resultSpans = document.querySelectorAll('[data-result]'); // get all result spans

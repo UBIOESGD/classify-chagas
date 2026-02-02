@@ -1,5 +1,9 @@
-// SCRIPT FOR GENERAL FUNCTIONALITY OF THE FORM / EXTRAS
+/**
+ * This script contains the handling of necessary functionality and extras of the page, such as
+ * the dark mode, dynamic fields, some elements of the translation and validation of the form.
+ */
 
+// Main event listener
 document.addEventListener('DOMContentLoaded', function() {
     initTheme();
     initFormFunctionality();
@@ -9,6 +13,9 @@ document.addEventListener('DOMContentLoaded', function() {
     updateLogos(lang);
 });
 
+/**
+ * Function that inits the saved theme in localStorage.
+ */
 function initTheme() {
 
     const savedTheme = localStorage.getItem('theme');
@@ -28,6 +35,9 @@ function initTheme() {
 
 }
 
+/**
+ * Function that handles the toggle between dark/light themes.
+ */
 function toggleTheme() {
     if (document.documentElement.classList.contains('dark')) {
         setLightMode();
@@ -37,6 +47,9 @@ function toggleTheme() {
     updateLogos(localStorage.getItem("lang") || "en");
 }
 
+/**
+ * Function that handles the setting of dark mode when clicked.
+ */
 function setDarkMode() {
     document.documentElement.classList.add('dark');
     localStorage.setItem('theme', 'dark');
@@ -46,6 +59,9 @@ function setDarkMode() {
     if (mobileThemeIcon) mobileThemeIcon.textContent = '🌙';
 }
 
+/**
+ * Function that handles the setting of light mode when clicked.
+ */
 function setLightMode() {
     document.documentElement.classList.remove('dark');
     localStorage.setItem('theme', 'light');
@@ -55,6 +71,10 @@ function setLightMode() {
     if (mobileThemeIcon) mobileThemeIcon.textContent = '☀️'; 
 }
 
+/**
+ * Function that handles the update of the ISGlobal logos when toggled the
+ * change of theme.
+ */
 function updateLogos(lang) {
     const isDark = document.documentElement.classList.contains('dark');
     const logoFile = isDark ? 'full-dark.png' : 'full-light.png';
@@ -66,6 +86,12 @@ function updateLogos(lang) {
     });
 }
 
+/**
+ * Function that handles the init of different functionalities of 
+ * the form, such as the NYHA field container, and such.
+ * Inside contains different functions that all lead to micro-management tools
+ * of these main functionalities handled by the tool.
+ */
 function initFormFunctionality() {
     
     const nyhaDiv = document.createElement('div');
@@ -201,6 +227,10 @@ function initFormFunctionality() {
     
 }
 
+/**
+ * Function that handles the cookie popup banner when opened
+ * the page for the first time.
+ */
 function initPopupBanner() {
     
     const hasAccepted = localStorage.getItem('popupAccepted');

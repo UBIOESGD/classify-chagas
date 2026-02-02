@@ -71,18 +71,6 @@ require_once("Algorithm.php");
                     $classifications["kuschnir"] == "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
                 }
 
-                /* if ($hasCHF) {
-                    $classifications["kuschnir"] = "III";
-                } else if ($params["xray"] == "cardiomegaly") {
-                    $classifications["kuschnir"] = "II";
-                } else if ($suggEcgKuschnir) {
-                    $classifications["kuschnir"] = "I";
-                } else if (!$hasCHF || !$suggEcgKuschnir || $params["xray"] == "normal") {
-                    $classifications["kuschnir"] = "0";
-                } else {
-                    $classifications["kuschnir"] = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
-                } */
-
             } else {
                 $classifications["kuschnir"] = "<p class='text-red-600' data-i18n='min_kuschnir'>The minimum criteria to classify was not met. Please, enter at least data for Symptoms and ECG OR X-Ray.</p>";
             }
@@ -97,22 +85,6 @@ require_once("Algorithm.php");
                     $classifications["brazilian"] == "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
                 }
 
-                /* if ($CHFtype == "advanced") {
-                    $classifications["brazilian"] = "D";
-                } else if ($hasCHF || $CHFtype == "compensated" || $params["ecocardio"] == "abnormal") {
-                    $classifications["brazilian"] = "C";
-                } else if ($params["lvef"] < 45) {
-                    $classifications["brazilian"] = "B2";
-                } else if ($params["lvef"] >= 45) {
-                    $classifications["brazilian"] = "B1";
-                } else if ($suggEcgBrazilian) {
-                    $classifications["brazilian"] = "A";
-                } else if (!$hasCHF || !$suggEcgBrazilian || $params["ecocardio"] == "normal") {
-                    $classifications["brazilian"] = "0";
-                } else {
-                    $classifications["brazilian"] = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
-                } */
-
             } else {
                 $classifications["brazilian"] = "<p class='text-red-600' data-i18n='min_others'>The minimum criteria to classify was not met. Please, enter at least data for Symptoms and ECG.</p>";
             }
@@ -121,25 +93,11 @@ require_once("Algorithm.php");
             // Latin-American classification
             if (isset($params["symptoms"]) && isset($params["ecg"])) { // first check, if not Symptoms + ECG does not classify
 
-                $classifications["latinAmerican"] = Algorithm::getLatinAmerican($hasCHF, $CHFtype, $hasAbnormalEco, $params["lvef"], $suggEcgLatinAmerican);
+                $classifications["latinAmerican"] = Algorithm::getLatinAmerican($hasCHF, $CHFtype, $hasAbnormalEco, $params["lvef"], $suggEcgLatinAmerican, $hasCardiomegaly);
 
                 if ($classifications["latinAmerican"] == null) {
                     $classifications["latinAmerican"] == "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
                 }    
-
-                /* if ($CHFtype == "advanced") {
-                    $classifications["latinAmerican"] = "D";
-                } else if ($hasCHF || $CHFtype == "compensated") {
-                    $classifications["latinAmerican"] = "C";
-                } else if ($params["lvef"] < 45) {
-                    $classifications["latinAmerican"] = "B2";
-                } else if ($suggEcgLatinAmerican || ($params["ecocardio"] == "abnormal" && $params["lvef"] >= 45)) {
-                    $classifications["latinAmerican"] = "B1";
-                } else if (!$hasCHF || !$suggEcgLatinAmerican || $params["ecocardio"] == "normal") {
-                    $classifications["latinAmerican"] = "A";
-                } else {
-                    $classifications["latinAmerican"] = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
-                } */
 
             } else {
                 $classifications["latinAmerican"] = "<p class='text-red-600' data-i18n='min_others'>The minimum criteria to classify was not met. Please, enter at least data for Symptoms and ECG.</p>";
@@ -149,25 +107,11 @@ require_once("Algorithm.php");
             // SBC classification
             if (isset($params["symptoms"]) && isset($params["ecg"])) { // first check, if not Symptoms + ECG does not classify
 
-                $classifications["sbc"] = Algorithm::getSBC($hasCHF, $CHFtype, $hasCardiomegaly, $params["lvef"], $hasCVA, $hasAbnormalEco, $suggEcgSBC);
+                $classifications["sbc"] = Algorithm::getSBC($hasCHF, $params["nyha"], $hasCardiomegaly, $params["lvef"], $hasCVA, $hasAbnormalEco, $suggEcgSBC);
 
                 if ($classifications["sbc"] == null) {
                     $classifications["sbc"] == "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
                 }
-
-                /* if (($params["lvef"] >= 0 && $params["lvef"] <= 25) || $params["xray"] == "cardiomegaly") {
-                    $classifications["sbc"] = "D";
-                } else if (($hasCHF || $params["nyha"] == "nyha2" || $params["nyha"] == "nyha3" || $params["nyha"] == "nyha4") || $hasCVA || ($params["lvef"] >= 26 && $params["lvef"] <= 40)) {
-                    $classifications["sbc"] = "C";
-                } else if ($params["lvef"] >= 41 && $params["lvef"] <= 54) {
-                    $classifications["sbc"] = "B2";
-                } else if ($params["nyha"] == "nyha1" || $suggEcgSBC) {
-                    $classifications["sbc"] = "B1";
-                } else if (!$suggEcgSBC || $params["ecocardio"] == "normal" || $params["lvef"] >= 55) {
-                    $classifications["sbc"] = "A";
-                } else {
-                    $classifications["sbc"] = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
-                } */
 
             } else {
                 $classifications["sbc"] = "<p class='text-red-600' data-i18n='min_others'>The minimum criteria to classify was not met. Please, enter at least data for Symptoms and ECG.</p>";
