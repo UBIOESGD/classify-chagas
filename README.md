@@ -19,7 +19,7 @@ These systems are well established in the clinical management of Chagas disease,
 ## Web access
 
 There are two main ways of accessing the tool via web:
-> - The official ISGlobal subdomain, worldwide available at -> https://classifychagas.isglobal.org/chagastool/
+> - The official ISGlobal subdomain, worldwide available at -> https://classifychagas.isglobal.org
 > - A second option used for testing purposes at the REDCap server of ISGlobal's UBIOESGD -> https://datacapture.isglobal.org/chagastool/
 
 If the doubt exists, it is always recommended to use the tool via their default gateway option (the first one).
