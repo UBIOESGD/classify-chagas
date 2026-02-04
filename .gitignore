@@ -1,2 +1,4 @@
 dockerfile
 custom.ini
+tests/csvTestWriter/data.csv
+tests/csvTestWriter/outcome.csv

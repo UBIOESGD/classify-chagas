@@ -11,6 +11,7 @@
 ### Removed
 - Removed the /old folder in /js. It contained old versions of the current JavaScript files for the project that are no longer used and were kept for consistency reasons.
 - Removed /others folder in /public. It contained placeholder images that were used in old versions of the tool that are no longer used.
+- Removed CSV files in /tests/csvTestWriter that were used for testing purposes.
 
 ## [0.4] - 02/02/2026
 ### Added
