@@ -2,7 +2,9 @@
 
 ## What is this project?
 
-This repository contains a web application designed for the classification and management of clinical variables related to Chagas disease. The application is implemented using a combination of basic, _zero-dependency_ PHP and JavaScript and provides a questionnaire-based interface that allows users to input clinical parameters and automatically obtain the corresponding severity level for each classification system, directly on client-side.
+This repository contains a web application designed for the classification and management of clinical variables related to Chagas disease. The application is implemented using a combination of basic, _zero-dependency_* PHP and JavaScript and provides a questionnaire-based interface that allows users to input clinical parameters and automatically obtain the corresponding severity level for each classification system, directly on client-side.
+
+***TailwindCSS and Google Fonts were inserted directly onto the Index for the styles.**
 
 ## Supported classifications
 
@@ -21,6 +23,8 @@ There are two main ways of accessing the tool via web:
 > - A second option used for testing purposes at the REDCap server of ISGlobal's UBIOESGD -> https://datacapture.isglobal.org/chagastool/
 
 If the doubt exists, it is always recommended to use the tool via their default gateway option (the first one).
+
+**NOTE: The second option is no longer supported as of 04/12/2026 (v1.0). Testing phase ended, so you will need to access the tool via the first one.** 
 
 ## Local installation
 

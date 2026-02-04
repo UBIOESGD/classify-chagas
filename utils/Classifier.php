@@ -20,7 +20,6 @@ require_once("Algorithm.php");
             // Create the classifications array and establish if assumptions has been taken (default false)
             $classifications = [];
             $classifications["assumptions"] = false;
-            //var_dump($params); // var dump (FOR DEBUGGING ONLY)
 
             // Check if the user entered values for all items (except for NYHA and MRI) in the form for assumptions display
             if (!isset($params["symptoms"]) || !isset($params["ecg"]) || !isset($params["xray"]) || !isset($params["ecocardio"]) || !isset($params["lvef"])) {
@@ -31,8 +30,6 @@ require_once("Algorithm.php");
             // AUX ATTRIBUTES   
             $hasNoSymptoms = isset($params["symptoms"]) && in_array("no-symptoms", $params["symptoms"]); // detects if "No symptoms" has been checked
             
-            $hasNormalEcg = isset($params["ecg"]) && in_array("normal_sinus", $params["ecg"]); // detects if "Normal sinus rhythm" has been checked
-
             $hasCHF = isset($params["symptoms"]) && !$hasNoSymptoms && in_array("chf", $params["symptoms"]); // detects if at least one symptom is "chf" and "no-symptoms" is not checked
 
             if ($hasCHF && isset($params["nyha"]) && !empty($params["nyha"])) { // classificates into advanced or compensated CHF

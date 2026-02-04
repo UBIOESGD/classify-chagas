@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.0] - First public release - 04/02/2026
+### Changed
+- Updated some lines of 'Web access' and 'What is this project?' of the README file.
+
+### Fixes
+- Fixed a consistency issue were in mobile resolution screens only, that, upon clicked, the ISGlobal logo at the navbar did not take you to the 'Classification' tab but the 'About' tab instead.
+- Fixed a small character issue in one of the texts of the 'About' tab. 
+
+### Removed
+- Removed the /old folder in /js. It contained old versions of the current JavaScript files for the project that are no longer used and were kept for consistency reasons.
+- Removed /others folder in /public. It contained placeholder images that were used in old versions of the tool that are no longer used.
+
 ## [0.4] - 02/02/2026
 ### Added
 - Added back the 'LICENSE' file.

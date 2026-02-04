@@ -18,7 +18,7 @@
        
         <div class="lg:hidden flex justify-center flex-1">
             <div class="flex flex-col items-center py-2 mt-2 text-gray-800 dark:text-white text-sm font-bold tracking-wide">
-                <a href="index.php?action=about" class="flex flex-col items-center">
+                <a href="index.php?action=showForm" class="flex flex-col items-center">
                     <img src="public/brand-logos/simple-light.png" alt="Logo" class="h-16 dark:hidden">
                     <img src="public/brand-logos/simple-dark.png" alt="Logo" class="h-16 hidden dark:block">
                     <span class="font-medium text-xl text-center mt-2">Classify Chagas</span>
@@ -136,7 +136,7 @@
 
 <script>
 
-    // Event listener for mobile menu toggler
+    // Event listener for the mobile menu toggler
     document.getElementById('menu-toggle').addEventListener('click', function () {
         document.getElementById('mobile-menu').classList.toggle('hidden');
     });
@@ -146,7 +146,6 @@
 
         const lang = localStorage.getItem("lang") || "en"; // save localstorage language item
         
-        // Actualizar estado activo de los botones de idioma
         document.querySelectorAll('.lang-btn, .mobile-lang-btn').forEach(btn => {
             if (btn.getAttribute('data-lang') === lang) {
                 btn.classList.add('text-orange-600', 'dark:text-[#ff8100]', 'font-bold');
@@ -154,7 +153,6 @@
         });
 
         function syncLanguageSelectors(value) { // function to sync both language selectors
-            // Actualizar estado visual de todos los botones
             document.querySelectorAll('.lang-btn, .mobile-lang-btn').forEach(btn => {
                 btn.classList.remove('text-orange-600', 'dark:text-[#ff8100]', 'font-bold');
                 if (btn.getAttribute('data-lang') === value) {
