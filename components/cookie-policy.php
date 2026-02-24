@@ -6,7 +6,22 @@
     <p class="text-gray-800 dark:text-gray-200 mt-10 mb-2 text-medium font-medium leading-relaxed" data-i18n="cookie_policy_2">
         -
     </p>
-    <p class="mt-10 text-center text-[#ff8100] font-semibold hover:underline">
-        <a href="mailto:lopd@isglobal.org">lopd@isglobal.org</a>
+
+    <p class="text-gray-800 dark:text-gray-200 mt-10 mb-2 text-medium font-medium leading-relaxed" data-i18n="cookie_policy_3">
+        -
     </p>
+
+    <div class="block lg:flex lg:justify-center lg:text-center">
+
+        <p class="px-4 py-3 mt-10 text-center text-[#ff8100] font-semibold hover:underline">
+            <a href="mailto:lopd@isglobal.org">lopd@isglobal.org</a>
+        </p>
+
+        <div class="mt-10 mb-6 text-center">
+            <button id="manageCookiesBtn" class="px-8 py-3 bg-[#ff8100] hover:bg-orange-600 text-white font-semibold rounded-lg shadow-md hover:shadow-lg transition-all duration-300">
+                <span data-i18n="manage_cookies">-</span>
+            </button>
+        </div>
+
+    </div>  
 </div>

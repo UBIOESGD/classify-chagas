@@ -11,8 +11,12 @@ const translations = {
         about: "ABOUT",
         mode: "Mode",
 
-        popup_message: "This site only uses cookies that are necessary to its correct functionality. Learn more by clicking 'Cookie Policy'.", // cookie popup
-        popup_button: "Understood!",
+        popup_message: "This site uses cookies to achieve its intended functionality. Edit your preferences below, or learn more by clicking 'Cookie Policy'.", // cookie popup
+        popup_functional: "Functional Cookies",
+        popup_analytics: "Analytic Cookies",
+        popup_purpose_mandatory: "Mandatory",
+        popup_purpose_optional: "Optional",
+        popup_button: "Confirm your choices",
         cookies_popup: "Cookie Policy",
 
         form_title: "Classification Form", // form
@@ -103,8 +107,11 @@ const translations = {
         about5_2: "Most of the fields are not mandatory, so if a test has not been performed or data is not available, you can leave them blank. However, when key information is missing, the algorithm will apply certain assumptions based on standardized criteria in order to compute some classifications. Therefore, the more data you enter, the more accurate the final result will be and the fewer assumptions the algorithm will have to make. In some cases, if the minimum essential information is not available, the application will not be able to generate any classification.",
 
         cookie_policy: "Cookie Policy",
-        cookie_policy_1: "This website uses only functional cookies that are strictly necessary for its proper operation and to ensure the delivery of the services requested by users. These cookies enable essential features such as navigation, security, and access to protected areas of the website, and do not collect personal data for marketing, analytical, or advertising purposes.",
-        cookie_policy_2: "No optional cookies of any kind are collected or stored on this website. We do not use cookies for tracking, profiling, or third-party services. For further information regarding our use of cookies or our data protection practices, please contact us at:",
+        cookie_policy_1: "This website uses cookies—files downloaded to your device to store and retrieve data regarding your browsing habits. The use of functional and technical cookies is strictly necessary to guarantee security, enable navigation, and provide the requested services. These first-party cookies allow us to optimize service quality and ensure that essential functions, such as access to specific pages or features, operate correctly.",
+        cookie_policy_2: "Additionally, and on an optional basis, we use third-party analytical cookies (Google Analytics) to obtain statistical information on website usage, such as the most visited sections or time spent on the site. Processing this information helps us distinguish you from other users and identify operational errors. These third-party tools may also include cookies from social networks or other external sites if you interact with such elements.",
+        cookie_policy_3: "As a user, you have the right to accept or reject the use of optional cookies at any time. Withholding consent for analytical cookies will not limit your access to content nor affect the website's core functionality. For any questions or inquiries, you may contact us at the following email address or manage your preferences via:",
+        manage_cookies: "Manage cookies",
+
         wip: "Work in progress!",
 
         unexpected: "Something unexpected ocurred while classifiyng data. Please try again.", // results
@@ -125,8 +132,12 @@ const translations = {
         about: "ACERCA DE",
         mode: "Tema",
  
-        popup_message: "Esta página sólo usa cookies obligatorias para su correcta funcionalidad. Haga click en 'Política de Cookies' si quieres saber más.", // cookie popup
-        popup_button: "¡Entendido!",
+        popup_message: "Esta página usa cookies para su correcta funcionalidad. Edite sus preferencias abajo, o haga click en 'Política de Cookies' si quiere saber más.", // cookie popup
+        popup_functional: "Cookies funcionales",
+        popup_analytics: "Cookies analíticas",
+        popup_purpose_mandatory: "Obligatoria/s",
+        popup_purpose_optional: "Opcional/es",
+        popup_button: "Confirmar las opciones",
         cookies_popup: "Política de Cookies",
 
         form_title: "Formulario de Clasificación",
@@ -216,8 +227,11 @@ const translations = {
         about5_2: "La mayoría de los campos no son obligatorios, por lo que, si alguna prueba no se ha realizado o no se dispone de datos, es posible dejarlos en blanco. No obstante, cuando falte información clave, el algoritmo aplicará ciertas suposiciones basadas en criterios estandarizados para poder computar algunas clasificaciones. Por tanto, cuantos más datos se introduzcan, más preciso será el resultado final y menos suposiciones deberá realizar el algoritmo; en algunos casos, si no se dispone de información mínima indispensable, la aplicación no podrá generar ninguna clasificación.",
 
         cookie_policy: "Política de Cookies",
-        cookie_policy_1: "Este sitio web utiliza únicamente cookies funcionales que son estrictamente necesarias para su correcto funcionamiento y para garantizar la prestación de los servicios solicitados por los usuarios. Estas cookies permiten funciones esenciales como la navegación, la seguridad y el acceso a áreas protegidas del sitio web, y no recopilan datos personales con fines de marketing, analíticos o publicitarios.",
-        cookie_policy_2: "No se recopilan ni almacenan cookies opcionales de ningún tipo en este sitio web. No utilizamos cookies para el seguimiento, la elaboración de perfiles ni servicios de terceros. Para obtener más información sobre el uso de cookies o sobre nuestras prácticas de protección de datos, puede contactar con nosotros en:",
+        cookie_policy_1: "Este sitio web utiliza cookies, archivos que se descargan en su dispositivo para almacenar y recuperar datos sobre su navegación. El uso de cookies funcionales y técnicas es estrictamente necesario para garantizar la seguridad, permitir la navegación y prestar los servicios solicitados. Estas cookies propias nos permiten optimizar la calidad del servicio y asegurar que funciones esenciales, como el acceso a determinadas páginas o funcionalidades operen correctamente.",
+        cookie_policy_2: "Asimismo, y de forma opcional, utilizamos cookies de análisis de terceros (Google Analytics) para obtener información estadística sobre el uso de la web, como las secciones más visitadas o el tiempo de permanencia. El tratamiento de esta información nos ayuda a distinguirle de otros usuarios e identificar errores de funcionamiento. Estas herramientas de terceros pueden incluir también cookies de redes sociales u otras páginas externas si interactúa con dichos elementos.",
+        cookie_policy_3: "Como usuario, tiene la facultad de aceptar o rechazar el uso de las cookies opcionales en cualquier momento. La denegación del consentimiento para las cookies de análisis no limitará el acceso al contenido ni afectará a la funcionalidad principal del sitio web. Para cualquier duda o consulta, puede contactar con nosotros en la siguiente dirección de correo, o editar sus preferencias de cookies desde:",
+        manage_cookies: "Gestionar cookies",
+
         wip: "¡En construcción!",
 
         unexpected: "Ha ocurrido un error inesperado mientras se clasificaban los datos. Por favor, inténtelo de nuevo.", 
@@ -240,16 +254,18 @@ const translations = {
  * @param {string} lang as the language from the dict 
  */
 function translatePage(lang) {
-
     localStorage.setItem("lang", lang); // save config in localstorage
-
-    document.getElementById("language-selector").value = lang; // we sync both language selectors
+    document.getElementById("language-selector").value = lang; // sync both language selectors
     document.getElementById("mobile-language-selector").value = lang;
-
+    const privacyLink = document.getElementById("privacy_policy");
+    const legalLink = document.getElementById("legal_note");
+    if (lang == "es") {
+        privacyLink.href = "https://www.isglobal.org/es/privacy-policy";
+        legalLink.href = "https://www.isglobal.org/es/legal-warning";
+    }
     document.querySelectorAll("[data-i18n]").forEach(el => { // for each element we translate
         el.innerText = translations[lang][el.dataset.i18n];
     });
-
     const languageChangeEvent = new CustomEvent('languageChanged', { // dispatch custom event for results page translation
         detail: { language: lang }
     });

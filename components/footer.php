@@ -10,7 +10,9 @@
     <div class="flex flex-col xl:flex-row items-center space-y-2 xl:space-y-0 xl:space-x-3">
       <a 
         href="https://www.isglobal.org/en/legal-warning" 
-        class="text-gray-800 font-light hover:text-orange-600 dark:text-gray-400 dark:hover:text-[#ff8100] transition-colors">
+        class="text-gray-800 font-light hover:text-orange-600 dark:text-gray-400 dark:hover:text-[#ff8100] transition-colors"
+        id="legal_note"  
+      >
         <span data-i18n="legal">Legal Note</span>
       </a>
 
@@ -26,7 +28,9 @@
       
       <a 
         href="https://www.isglobal.org/en/privacy-policy" 
-        class="text-gray-800 font-light hover:text-orange-600 dark:text-gray-400 dark:hover:text-[#ff8100] transition-colors">
+        class="text-gray-800 font-light hover:text-orange-600 dark:text-gray-400 dark:hover:text-[#ff8100] transition-colors"
+        id="privacy_policy"
+      >
         <span data-i18n="privacy">Privacy Policy</span>
       </a>
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.1] - 24/02/2026
+### Added
+- Added Google Tag Manager support, used for analytic cookie tracking purposes (Google Analytics).
+- Added switches for toggling on/off analytic cookie tracking in the pop-up banner.
+- Added a 'Manage Cookies' button in Cookie Policy to re-open the cookie consent pop-up banner.
+
+### Changed
+- Updated Cookie Policy page texts' to reflect the new cookie tracking policy.
+- Now, entering Legal Note or Privacy Policy in a specific language will redirect to the specific language page in ISGlobal's main web.
+
 ## [1.0] - First public release - 04/02/2026
 ### Changed
 - Updated some lines of 'Web access' and 'What is this project?' of the README file.
