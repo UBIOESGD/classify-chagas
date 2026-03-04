@@ -93,8 +93,8 @@
                     </table>
 
                     <div class=" border-2 border-blue-600 rounded-2xl shadow-lg bg-gradient-to-br from-blue-100 to-blue-200 dark:from-blue-900/20 dark:to-blue-800/20 backdrop-blur-sm">
-                        <p class="bg-gradient-to-r from-blue-700 to-blue-600 text-white font-bold text-center py-3 rounded-t-2xl border-b-2 border-blue-700 uppercase tracking-wide" data-i18n="taking_in_account">
-                            Taking in account:
+                        <p class="bg-gradient-to-r from-blue-700 to-blue-600 text-white font-bold text-center py-3 rounded-t-2xl border-b-2 border-blue-700 uppercase tracking-wide" data-i18n="taking_into_account">
+                            Taking into account:
                         </p>
 
                         <ul class="p-5 space-y-4">

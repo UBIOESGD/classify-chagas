@@ -109,7 +109,7 @@ const translations = {
         cookie_policy: "Cookie Policy",
         cookie_policy_1: "This website uses cookies—files downloaded to your device to store and retrieve data regarding your browsing habits. The use of functional and technical cookies is strictly necessary to guarantee security, enable navigation, and provide the requested services. These first-party cookies allow us to optimize service quality and ensure that essential functions, such as access to specific pages or features, operate correctly.",
         cookie_policy_2: "Additionally, and on an optional basis, we use third-party analytical cookies (Google Analytics) to obtain statistical information on website usage, such as the most visited sections or time spent on the site. Processing this information helps us distinguish you from other users and identify operational errors. These third-party tools may also include cookies from social networks or other external sites if you interact with such elements.",
-        cookie_policy_3: "As a user, you have the right to accept or reject the use of optional cookies at any time. Withholding consent for analytical cookies will not limit your access to content nor affect the website's core functionality. For any questions or inquiries, you may contact us at the following email address or manage your preferences via:",
+        cookie_policy_3: "As a user, you have the right to accept or reject the use of optional cookies at any time. Withholding consent for analytical cookies will not limit your access to content nor affect the website's core functionality. For any questions or inquiries, you may contact us at the following email address or manage your preferences via: <a class='text-[#ff8100] font-semibold hover:underline' href='mailto:lopd@isglobal.org'>lopd@isglobal.org</a>",
         manage_cookies: "Manage cookies",
 
         wip: "Work in progress!",
@@ -122,7 +122,7 @@ const translations = {
         min_kuschnir: "The minimum criteria to classify was not met. Please, enter at least data for Symptoms and ECG or X-Ray.",
         min_others: "The minimum criteria to classify was not met. Please, enter at least data for Symptoms and ECG.",
         assumptions: "As not enough information has been given to fully classify, assumptions has been taken. Learn more in the 'About' page.",
-        taking_in_account: "Taking in account:"
+        taking_into_account: "Taking into account:"
 
 
     },
@@ -229,7 +229,7 @@ const translations = {
         cookie_policy: "Política de Cookies",
         cookie_policy_1: "Este sitio web utiliza cookies, archivos que se descargan en su dispositivo para almacenar y recuperar datos sobre su navegación. El uso de cookies funcionales y técnicas es estrictamente necesario para garantizar la seguridad, permitir la navegación y prestar los servicios solicitados. Estas cookies propias nos permiten optimizar la calidad del servicio y asegurar que funciones esenciales, como el acceso a determinadas páginas o funcionalidades operen correctamente.",
         cookie_policy_2: "Asimismo, y de forma opcional, utilizamos cookies de análisis de terceros (Google Analytics) para obtener información estadística sobre el uso de la web, como las secciones más visitadas o el tiempo de permanencia. El tratamiento de esta información nos ayuda a distinguirle de otros usuarios e identificar errores de funcionamiento. Estas herramientas de terceros pueden incluir también cookies de redes sociales u otras páginas externas si interactúa con dichos elementos.",
-        cookie_policy_3: "Como usuario, tiene la facultad de aceptar o rechazar el uso de las cookies opcionales en cualquier momento. La denegación del consentimiento para las cookies de análisis no limitará el acceso al contenido ni afectará a la funcionalidad principal del sitio web. Para cualquier duda o consulta, puede contactar con nosotros en la siguiente dirección de correo, o editar sus preferencias de cookies desde:",
+        cookie_policy_3: "Como usuario, tiene la facultad de aceptar o rechazar el uso de las cookies opcionales en cualquier momento. La denegación del consentimiento para las cookies de análisis no limitará el acceso al contenido ni afectará a la funcionalidad principal del sitio web. Para cualquier duda o consulta, puede contactar con nosotros en la siguiente dirección de correo, o editar sus preferencias de cookies desde: <a class='text-[#ff8100] font-semibold hover:underline' href='mailto:lopd@isglobal.org'>lopd@isglobal.org</a>",
         manage_cookies: "Gestionar cookies",
 
         wip: "¡En construcción!",
@@ -242,7 +242,7 @@ const translations = {
         min_kuschnir: "Los criterios mínimos de clasificación no se han cumplido. Por favor, introduce datos mínimo para los Síntomas y ECG o Rayos-X.",
         min_others: "Los criterios mínimos de clasificación no se han cumplido. Por favor, introduce datos mínimo para los Síntomas y ECG.",
         assumptions: "No se ha introducido suficiente información para clasificar correctamente, así que se han asumido ciertos criterios. Consulte la página 'Acerca de' para saber como funciona.",
-        taking_in_account: "Teniendo en cuenta:"
+        taking_into_account: "Teniendo en cuenta:"
 
     }
 };
@@ -264,7 +264,7 @@ function translatePage(lang) {
         legalLink.href = "https://www.isglobal.org/es/legal-warning";
     }
     document.querySelectorAll("[data-i18n]").forEach(el => { // for each element we translate
-        el.innerText = translations[lang][el.dataset.i18n];
+        el.innerHTML = translations[lang][el.dataset.i18n];
     });
     const languageChangeEvent = new CustomEvent('languageChanged', { // dispatch custom event for results page translation
         detail: { language: lang }

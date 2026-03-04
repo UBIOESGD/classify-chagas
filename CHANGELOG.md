@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2] - In progress
+### Changed
+- Now, the ISGlobal's LOPD mail contact in 'Cookie Policy' will be displayed without a line break (instead of the two button system used previously).
+
+### Fixes
+- Fixed the translation of the 'Taking in account' section of Results. It was meant to say 'Taking into account'.
+
 ## [1.1] - 24/02/2026
 ### Added
 - Added Google Tag Manager support, used for analytic cookie tracking purposes (Google Analytics).
