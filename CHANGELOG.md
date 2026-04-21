@@ -1,6 +1,18 @@
 # Changelog
 
-## [1.2] - In progress
+## [1.3] - 21/04/2026
+### Added
+- Now, NYHA fields in the clinical form will include their respective value quoted between parenthesis e.g: (I) or (II)
+- Added multiple hyperlinks across different pages of the tool (mostly linking to the 'About' page)
+
+### Changed
+- Now, the data categorization logic (Classifier.php) will make a distinction between cases where due to not enough information being passed by the client the Algorithm logic is not even called ('Minimum criteria to classify was not met...'), they will now be labeled as 'none' and cases where the Algorithm logic is called, but it doesn't find any match in any of the classification values, will be labeled still as null. 
+- Some of the abnormal-considered ECG finds were changed for some classifications e.g: low_voltage is now not considered abnormal for SBC classification.
+
+### Fixes
+- Fixed a bug in the Algorithmic logic (Algorithm.php) in where cases with only null data for 'lvef' would result in the first step with an lvef comparison in their respective classification. For example, B2 was being targeted always in 2nd Brazilian and Latin American because null technically is < 45.
+
+## [1.2] - 04/03/2026
 ### Changed
 - Now, the ISGlobal's LOPD mail contact in 'Cookie Policy' will be displayed without a line break (instead of the two button system used previously).
 

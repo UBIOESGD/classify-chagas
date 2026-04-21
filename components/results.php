@@ -1,6 +1,7 @@
 <!-- RESULTS PAGE -->
 
-<div class="container toggable mx-auto mt-10 mb-10 p-6 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 rounded-2xl shadow-2xl lg:max-w-4xl border border-gray-200 dark:border-gray-700 xl:max-w-6xl">
+<div
+    class="container toggable mx-auto mt-10 mb-10 p-6 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 rounded-2xl shadow-2xl lg:max-w-4xl border border-gray-200 dark:border-gray-700 xl:max-w-6xl">
     <h2 class="text-orange-600 text-3xl font-semibold mb-8 text-center" data-i18n="results_title">Results</h2>
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
@@ -18,27 +19,22 @@
                     }
                     $symptomsToShow = "<span data-result='symptoms'>" . implode(", ", $symptoms) . "</span>";
                 }
-
                 $ecgToShow = "<span data-result='no-data'>No data</span>";
                 if (!empty($params["data"]["ecg"])) {
                     $ecgToShow = "<span data-result='ecg'>" . implode(", ", $params["data"]["ecg"]) . "</span>";
                 }
-
                 $xrayToShow = "<span data-result='no-data'>No data</span>";
                 if (!empty($params["data"]["xray"])) {
                     $xrayToShow = "<span data-result='xray'>" . $params["data"]["xray"] . "</span>";
                 }
-
                 $ecoToShow = "<span data-result='no-data'>No data</span>";
                 if (!empty($params["data"]["ecocardio"])) {
                     $ecoToShow = "<span data-result='ecocardio'>" . $params["data"]["ecocardio"] . "</span>";
                 }
-
                 $lvefToShow = "<span data-result='no-data'>No data</span>";
                 if (!empty($params["data"]["lvef"])) {
                     $lvefToShow = $params["data"]["lvef"] . " %";
                 }
-
                 $mriToShow = "<span data-result='no-data'>No data</span>";
                 if (!empty($params["data"]["mri"])) {
                     $mriToShow = "<span data-result='mri'>" . $params["data"]["mri"] . "</span>";
@@ -58,6 +54,31 @@
                     </div>
                     ";
                     exit();
+                }
+
+                // Re-evaluate and tranform algorithm results into HTML
+                if ($kuschnirRes == null) {
+                    $kuschnirRes = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
+                } elseif ($kuschnirRes == "none") {
+                    $kuschnirRes = "<p class='text-red-600' data-i18n='min_kuschnir'>The minimum criteria to classify was not met. Please, enter at least data for Symptoms and ECG OR X-Ray.</p>";
+                }
+
+                if ($brazilianRes == null) {
+                    $brazilianRes = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
+                } elseif ($brazilianRes == "none") {
+                    $brazilianRes = "<p class='text-red-600' data-i18n='min_others'>The minimum criteria to classify was not met. Please, enter at least data for Symptoms and ECG OR X-Ray.</p>";
+                }
+
+                if ($latinAmericanRes == null) {
+                    $latinAmericanRes = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
+                } elseif ($latinAmericanRes == "none") {
+                    $latinAmericanRes = "<p class='text-red-600' data-i18n='min_others'>The minimum criteria to classify was not met. Please, enter at least data for Symptoms and ECG OR X-Ray.</p>";
+                }
+
+                if ($sbcRes == null) {
+                    $sbcRes = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
+                } elseif ($sbcRes == "none") {
+                    $sbcRes = "<p class='text-red-600' data-i18n='min_others'>The minimum criteria to classify was not met. Please, enter at least data for Symptoms and ECG OR X-Ray.</p>";
                 }
                 
                 echo <<<EOT

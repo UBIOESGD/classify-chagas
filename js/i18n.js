@@ -6,7 +6,7 @@
 // Translation dict
 const translations = {
     en: { // english
-        
+
         classification: "CLASSIFICATION", // navbar
         about: "ABOUT",
         mode: "Mode",
@@ -20,7 +20,7 @@ const translations = {
         cookies_popup: "Cookie Policy",
 
         form_title: "Classification Form", // form
-        form_info: "Fill in the fields with the available information about the patient. Although most fields are not mandatory, the more data you enter, the more accurate the result will be and the fewer assumptions the application will have to make. If essential information is missing, it may not be possible to generate a classification. To learn about the assumptions applied when data is missing, see the “About” page.",
+        form_info: "Fill in the fields with the available information about the patient. Although most fields are not mandatory, the more data you enter, the more accurate the result will be and the fewer assumptions the application will have to make. If essential information is missing, it may not be possible to generate a classification. To learn about the assumptions applied when data is missing, see the <a href='index.php?action=about' class='hover:underline text-[#ff8100] font-semibold transition-colors'>about</a> page.",
         required_text: "* This field is required.",
         symptoms_label: "Symptoms:",
         nyha_label: "NYHA:",
@@ -41,11 +41,11 @@ const translations = {
         weight_gain: "Weight gain (CHF)",
         dyspnea: "Dyspnea (CHF)",
         chest_pain: "Chest pain",
-        nyha1: "No limitation of physical activity. Ordinary physical activity does not cause undue fatigue, palpitation or shortness of breath.",
-        nyha2: "Slight limitation of physical activity. Comfortable at rest. Ordinary physical activity results in fatigue, palpitation, shortness of breath or chest pain.",
-        nyha3: "Marked limitation of physical activity. Comfortable at rest. Less than ordinary activity causes fatigue, palpitation, shortness of breath or chest pain.",
-        nyha4: "Symptoms of heart failure at rest. Any physical activity causes further discomfort.",
-        normal_sinus: "Normal sinus rythm", 
+        nyha1: "(I) No limitation of physical activity. Ordinary physical activity does not cause undue fatigue, palpitation or shortness of breath.",
+        nyha2: "(II) Slight limitation of physical activity. Comfortable at rest. Ordinary physical activity results in fatigue, palpitation, shortness of breath or chest pain.",
+        nyha3: "(III) Marked limitation of physical activity. Comfortable at rest. Less than ordinary activity causes fatigue, palpitation, shortness of breath or chest pain.",
+        nyha4: "(IV) Symptoms of heart failure at rest. Any physical activity causes further discomfort.",
+        normal_sinus: "Normal sinus rythm",
         sinus_brad: "Sinus bradycardia (Heart rate > 40 bpm)",
         heart_rate_40: "Heart rate < 40 bpm",
         sinus_node: "Sinus node dysfunction",
@@ -61,7 +61,7 @@ const translations = {
         lafb: "LAFB: Upper anterior fascicular block",
         other_avb: "Complete or 2nd degree AVB",
         bbb: "Complete right/left bundle branch block",
-        st_t_changes: "Non-specific ST-T changes",  
+        st_t_changes: "Non-specific ST-T changes",
         t_changes: "Primary T wave changes",
         low_voltage: "Low voltage",
         inactive_areas: "Electrically inactive zones",
@@ -73,10 +73,10 @@ const translations = {
         select_mri_normal: "Normal",
         select_mri_fibrosis: "Myocardial fibrosis",
         send_button: "Classify",
-        
+
 
         legal: "LEGAL NOTE", // footer
-        cookies: "COOKIE POLICY", 
+        cookies: "COOKIE POLICY",
         privacy: "PRIVACY POLICY",
 
         about_title: "Classify Chagas - About",
@@ -121,7 +121,7 @@ const translations = {
         cannot_determine: "Cannot determine which classification based on the retrieved inputs.",
         min_kuschnir: "The minimum criteria to classify was not met. Please, enter at least data for Symptoms and ECG or X-Ray.",
         min_others: "The minimum criteria to classify was not met. Please, enter at least data for Symptoms and ECG.",
-        assumptions: "As not enough information has been given to fully classify, assumptions has been taken. Learn more in the 'About' page.",
+        assumptions: "As not enough information has been given to fully classify, assumptions has been taken. Learn more in the <a href='index.php?action=about' class='hover:underline text-[#ff8100] font-semibold transition-colors'>about</a> page.",
         taking_into_account: "Taking into account:"
 
 
@@ -131,7 +131,7 @@ const translations = {
         classification: "CLASIFICACIÓN",
         about: "ACERCA DE",
         mode: "Tema",
- 
+
         popup_message: "Esta página usa cookies para su correcta funcionalidad. Edite sus preferencias abajo, o haga click en 'Política de Cookies' si quiere saber más.", // cookie popup
         popup_functional: "Cookies funcionales",
         popup_analytics: "Cookies analíticas",
@@ -141,7 +141,7 @@ const translations = {
         cookies_popup: "Política de Cookies",
 
         form_title: "Formulario de Clasificación",
-        form_info: "Complete los campos con la información disponible sobre el paciente. Aunque la mayoría no son obligatorios, cuantos más datos se introduzcan, más preciso será el resultado y menos suposiciones deberá realizar la aplicación. Si falta información esencial, es posible que no se pueda generar una clasificación. Para conocer las suposiciones aplicadas cuando faltan datos, consulte la página “Acerca de”.",
+        form_info: "Complete los campos con la información disponible sobre el paciente. Aunque la mayoría no son obligatorios, cuantos más datos se introduzcan, más preciso será el resultado y menos suposiciones deberá realizar la aplicación. Si falta información esencial, es posible que no se pueda generar una clasificación. Para conocer las suposiciones aplicadas cuando faltan datos, consulte la página <a href='index.php?action=about' class='hover:underline text-[#ff8100] font-semibold transition-colors'>Acerca de</a>.",
         required_text: "* Este campo es obligatorio.",
         symptoms_label: "Síntomas:",
         nyha_label: "Clasificación NYHA:",
@@ -162,11 +162,11 @@ const translations = {
         weight_gain: "Incremento de peso corporal (IC)",
         dyspnea: "Dísnea (IC)",
         chest_pain: "Dolor de pecho",
-        nyha1: "Sin limitación de la actividad física. La actividad física habitual no causa fatiga excesiva, palpitaciones ni dificultad para respirar.",
-        nyha2: "Ligera limitación de la actividad física. Cómodo en reposo, pero la actividad ordinaria provoca síntomas.",
-        nyha3: "Limitación marcada de la actividad física. Cómodo en reposo, pero actividades menores a las habituales causan síntomas.",
-        nyha4: "Incapacidad para realizar cualquier actividad física sin síntomas. Síntomas presentes incluso en reposo.",
-        normal_sinus: "Ritmo sinusal normal", 
+        nyha1: "(I) Sin limitación de la actividad física. La actividad física habitual no causa fatiga excesiva, palpitaciones ni dificultad para respirar.",
+        nyha2: "(II) Ligera limitación de la actividad física. Cómodo en reposo, pero la actividad ordinaria provoca síntomas.",
+        nyha3: "(III) Limitación marcada de la actividad física. Cómodo en reposo, pero actividades menores a las habituales causan síntomas.",
+        nyha4: "(IV) Incapacidad para realizar cualquier actividad física sin síntomas. Síntomas presentes incluso en reposo.",
+        normal_sinus: "Ritmo sinusal normal",
         sinus_brad: "Bradicardia sinusal (Frecuencia cardíaca > 40 lpm)",
         heart_rate_40: "Frecuencia cardíaca < 40 lpm",
         sinus_node: "Disfunción del nodo sinusal",
@@ -182,7 +182,7 @@ const translations = {
         lafb: "Hemibloqueo anterior de rama izquierda",
         other_avb: "BAV completo o de 2º grado",
         bbb: "Bloqueo completo de rama derecha y/o izquierda",
-        st_t_changes: "Cambios inespecíficos en el segmento ST-T",  
+        st_t_changes: "Cambios inespecíficos en el segmento ST-T",
         t_changes: "Cambios primarios en la onda T",
         low_voltage: "Voltajes bajos",
         inactive_areas: "Zonas eléctricamente inactivas",
@@ -196,7 +196,7 @@ const translations = {
         send_button: "Clasificar",
 
         legal: "AVISO LEGAL", // footer
-        cookies: "POLÍTICA DE COOKIES", 
+        cookies: "POLÍTICA DE COOKIES",
         privacy: "POLÍTICA DE PRIVACIDAD",
 
         about_title: "Classify Chagas - Acerca de",
@@ -234,14 +234,14 @@ const translations = {
 
         wip: "¡En construcción!",
 
-        unexpected: "Ha ocurrido un error inesperado mientras se clasificaban los datos. Por favor, inténtelo de nuevo.", 
+        unexpected: "Ha ocurrido un error inesperado mientras se clasificaban los datos. Por favor, inténtelo de nuevo.",
         results_title: "Resultados",
         results_classification: "Clasificación",
         results_value: "Valor",
         cannot_determine: "No se ha podido determinar el valor basándonos en los datos recibidos.",
         min_kuschnir: "Los criterios mínimos de clasificación no se han cumplido. Por favor, introduce datos mínimo para los Síntomas y ECG o Rayos-X.",
         min_others: "Los criterios mínimos de clasificación no se han cumplido. Por favor, introduce datos mínimo para los Síntomas y ECG.",
-        assumptions: "No se ha introducido suficiente información para clasificar correctamente, así que se han asumido ciertos criterios. Consulte la página 'Acerca de' para saber como funciona.",
+        assumptions: "No se ha introducido suficiente información para clasificar correctamente, así que se han asumido ciertos criterios. Consulte la página <a href='index.php?action=about' class='hover:underline text-[#ff8100] font-semibold transition-colors'>Acerca de</a> para saber como funciona.",
         taking_into_account: "Teniendo en cuenta:"
 
     }
@@ -280,7 +280,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // Event listener for language selector toggle
-document.getElementById("language-selector").addEventListener("change", function() {
+document.getElementById("language-selector").addEventListener("change", function () {
     translatePage(this.value);
     location.reload();
 });
