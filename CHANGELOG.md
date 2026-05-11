@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.3.1] - Public release of the code - 11/05/2026
+### Added
+- Added a new folder in /tests/csvTestWriter named 'passed', referring to the last versions of the use cases tests. It contains two files, the last versions of 'data.csv'/'outcome.csv' renamed into 'benchmark_cases.csv' and 'benchmark_results.csv' respectively. These files will be made public for anyone to see the last version of the results of the script.
+- Added 'Credits' tab, containing a small self-promotion text
+- Added references to the Github repo and the use cases to tabs 'Classification assumptions & test benchmark cases' and 'References and external links' 
+
+### Changed
+- Updated 'classification_test.php' to reflect recent changes to the params and algorithmic/categorization logic.
+- Updated the 'README.md' in /tests/csvTestWriter to reflect new version changes to the structure of the files (see Added)
+- Updated comments on multiple files, specially on 'Algorithm.php' to meet PSR-5 standards and adapt it to the public release
+- Updated some text and formats on the 'About' and 'Classification' pages
+
+### Fixed
+- Fixed a bug in the data categorization logic where null LVEF values were being passed as empty strings into the algorithm, which caused errors in the handling of some cases.
+
 ## [1.3] - 21/04/2026
 ### Added
 - Now, NYHA fields in the clinical form will include their respective value quoted between parenthesis e.g: (I) or (II)

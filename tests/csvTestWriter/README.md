@@ -1,24 +1,46 @@
-# Chagas Harmonization Tool - CSV Test Writer
+# *CSV Test Writer*
 
-This README file corresponds to the instructions and usage of the **csvTestWriter.php** script for expected results comparison and writing in CSV format.
+This script is an **internal testing utility** used during the development of Classify Chagas / Chagas Harmonization Tool. It automates the comparison of classification results produced by `Classifier.php` against a set of predefined expected outcomes stored in a CSV file.
 
-This is **NOT** the main README of the tool. Check the root of the project to find the main file.
+> [!NOTE]
+> This is **not** the main README of the project. See the [root README](https://github.com/UBIOESGD/classify-chagas/blob/main/README.md) for general information and setup instructions.
 
-## Usage
+## Purpose
 
-**1.-** Make sure you have full access to the project in shell/bash environment.
+`csv_test_writer.php` reads a pre-formatted CSV file (`data.csv`) containing test cases with clinical parameters and their expected classification results across four classification systems (Kuschnir, Brazilian Consensus, Latin American, and SBC). For each case, the script:
 
-**2.-** Download the "Casos de prueba" tab from "Comparative table chagas classification" Google Spreadsheet in the shared drive folder as a CSV format. If you don't know or don't recognise this document, you shouldn't use this test.
+1. Feeds the parameters into `Classifier::classify()`.
+2. Compares the actual output against the expected values.
+3. Writes the results (pass/fail flags and actual values) into an output CSV file (`outcome.csv`).
 
-**3.-** Move the CSV downloaded file in the root of this folder (/csvTestWriter) and change its name to **"data.csv"**. 
+This process is part of the internal validation workflow and is not required to use or deploy the tool.
+
+## The `passed/` folder
+
+The `passed/` directory contains **snapshots of the last successfully validated test run**:
+
+| File | Description |
+|---|---|
+| `benchmark_cases.csv` | The input test cases used in the last validated run. |
+| `benchmark_results.csv` | The corresponding output with all comparison results passing. |
+
+These files serve as a reference benchmark. They document the state of the classifier at the time the algorithmic logic was last fully validated and updated (v1.3).
+
+## Usage (optional)
+
+The instructions below are provided for completeness. Running this script is **not necessary** to use the tool — it is intended for internal development and validation purposes only.
+
+**1.** Make sure you have PHP available and full access to the project in a shell/bash environment.
+
+**2.** Place the CSV file in the root of this folder (`/tests/csvTestWriter/`) and rename it to **`data.csv`**. Note that you will need to know which specific CSV format you have to use. If unsure, refrain from using this script, or use `benchmark_cases.csv` as mentioned earlier.
+
 > [!IMPORTANT]
-> The file name **MUST** be **data.csv** in order for the script to work. You theoretically **COULD** change its name into something else using the attributes in the script, but it is not recommended.
+> The file name **must** be `data.csv` for the script to work. The filename is configurable in the script source, but changing it is not recommended.
 
-**4.-** Run the script making sure you are in the root of /csvTestWriter:
+**4.** Run the script from the root of `/tests/csvTestWriter/`:
+
 ```bash
 php csv_test_writer.php
 ```
 
-## Disclaimer
-
-As mentioned earlier, this testing script intended use is to read a pre-formatted CSV file to test different rows of different cases and to compare them with the results of the "Classifier.php" class and write the outcome into the same CSV file. If you are not familiar with this tool or the pre-built format of the CSV, please refrain from using this script. Instead, you can use "classification_test.php", which its instructions are mentioned in the main README file in the root of the project.
+The results will be written to `outcome.csv` in the same directory.

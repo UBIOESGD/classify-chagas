@@ -1,87 +1,87 @@
 <!-- RESULTS PAGE -->
 
 <div
-    class="container toggable mx-auto mt-10 mb-10 p-6 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 rounded-2xl shadow-2xl lg:max-w-4xl border border-gray-200 dark:border-gray-700 xl:max-w-6xl">
+    class="container toggable mx-auto mt-10 mb-10 p-6 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 lg:rounded-2xl shadow-2xl lg:max-w-4xl border border-gray-200 dark:border-gray-700 xl:max-w-6xl">
     <h2 class="text-orange-600 text-3xl font-semibold mb-8 text-center" data-i18n="results_title">Results</h2>
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
         <?php
-            require_once("utils/Classifier.php");
+        require_once("utils/Classifier.php");
 
-            if(!empty($params["data"])) {
+        if (!empty($params["data"])) {
 
-                // Save the individual selected params
-                $symptomsToShow = "<span data-result='no-data'>No data</span>";
-                if (!empty($params["data"]["symptoms"])) { // show only 1 no-chf or chf (the last one with priority)
-                    $symptoms = array_unique($params["data"]["symptoms"]);
-                    if (in_array("chf", $symptoms) && in_array("no-chf", $symptoms)) {
-                        $symptoms = array_diff($symptoms, ["no-chf"]);
-                    }
-                    $symptomsToShow = "<span data-result='symptoms'>" . implode(", ", $symptoms) . "</span>";
+            // Save the individual selected params
+            $symptomsToShow = "<span data-result='no-data'>No data</span>";
+            if (!empty($params["data"]["symptoms"])) { // show only 1 no-chf or chf (the last one with priority)
+                $symptoms = array_unique($params["data"]["symptoms"]);
+                if (in_array("chf", $symptoms) && in_array("no-chf", $symptoms)) {
+                    $symptoms = array_diff($symptoms, ["no-chf"]);
                 }
-                $ecgToShow = "<span data-result='no-data'>No data</span>";
-                if (!empty($params["data"]["ecg"])) {
-                    $ecgToShow = "<span data-result='ecg'>" . implode(", ", $params["data"]["ecg"]) . "</span>";
-                }
-                $xrayToShow = "<span data-result='no-data'>No data</span>";
-                if (!empty($params["data"]["xray"])) {
-                    $xrayToShow = "<span data-result='xray'>" . $params["data"]["xray"] . "</span>";
-                }
-                $ecoToShow = "<span data-result='no-data'>No data</span>";
-                if (!empty($params["data"]["ecocardio"])) {
-                    $ecoToShow = "<span data-result='ecocardio'>" . $params["data"]["ecocardio"] . "</span>";
-                }
-                $lvefToShow = "<span data-result='no-data'>No data</span>";
-                if (!empty($params["data"]["lvef"])) {
-                    $lvefToShow = $params["data"]["lvef"] . " %";
-                }
-                $mriToShow = "<span data-result='no-data'>No data</span>";
-                if (!empty($params["data"]["mri"])) {
-                    $mriToShow = "<span data-result='mri'>" . $params["data"]["mri"] . "</span>";
-                }
+                $symptomsToShow = "<span data-result='symptoms'>" . implode(", ", $symptoms) . "</span>";
+            }
+            $ecgToShow = "<span data-result='no-data'>No data</span>";
+            if (!empty($params["data"]["ecg"])) {
+                $ecgToShow = "<span data-result='ecg'>" . implode(", ", $params["data"]["ecg"]) . "</span>";
+            }
+            $xrayToShow = "<span data-result='no-data'>No data</span>";
+            if (!empty($params["data"]["xray"])) {
+                $xrayToShow = "<span data-result='xray'>" . $params["data"]["xray"] . "</span>";
+            }
+            $ecoToShow = "<span data-result='no-data'>No data</span>";
+            if (!empty($params["data"]["ecocardio"])) {
+                $ecoToShow = "<span data-result='ecocardio'>" . $params["data"]["ecocardio"] . "</span>";
+            }
+            $lvefToShow = "<span data-result='no-data'>No data</span>";
+            if (!empty($params["data"]["lvef"])) {
+                $lvefToShow = $params["data"]["lvef"] . " %";
+            }
+            $mriToShow = "<span data-result='no-data'>No data</span>";
+            if (!empty($params["data"]["mri"])) {
+                $mriToShow = "<span data-result='mri'>" . $params["data"]["mri"] . "</span>";
+            }
 
-                // Calculate the result for the different classifications
-                $classifications = Classifier::classify($params["data"]);
-                if(!empty($classifications)) {
-                    $kuschnirRes = $classifications["kuschnir"];
-                    $brazilianRes = $classifications["brazilian"];
-                    $latinAmericanRes = $classifications["latinAmerican"];
-                    $sbcRes = $classifications["sbc"];
-                } else {
-                    echo "
+            // Calculate the result for the different classifications
+            $classifications = Classifier::classify($params["data"]);
+            if (!empty($classifications)) {
+                $kuschnirRes = $classifications["kuschnir"];
+                $brazilianRes = $classifications["brazilian"];
+                $latinAmericanRes = $classifications["latinAmerican"];
+                $sbcRes = $classifications["sbc"];
+            } else {
+                echo "
                     <div class=' flex col-span-1 lg:col-span-2 bg-gradient-to-r from-red-100 to-red-200 dark:from-red-900/30 dark:to-red-800/30 border-l-4 border-red-600 dark:border-red-500 rounded-xl p-4 mb-8 mt-6 shadow-md backdrop-blur-sm p-2 mt-6'>
                         <p class='m-3 text-lg text-center'>⚠️​</p><p class='text-gray-800 dark:text-gray-200 m-4 text-sm font-medium font-semibold leading-relaxed' data-i18-n='unexpected'>Something unexpected ocurred while classifiyng data. Please try again.</p>
                     </div>
                     ";
-                    exit();
-                }
+                exit();
+            }
 
-                // Re-evaluate and tranform algorithm results into HTML
-                if ($kuschnirRes == null) {
-                    $kuschnirRes = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
-                } elseif ($kuschnirRes == "none") {
-                    $kuschnirRes = "<p class='text-red-600' data-i18n='min_kuschnir'>The minimum criteria to classify was not met. Please, enter at least data for Symptoms and ECG OR X-Ray.</p>";
-                }
+            // Re-evaluate and tranform algorithm results into HTML
+            if ($kuschnirRes == null) {
+                $kuschnirRes = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
+            } elseif ($kuschnirRes == "none") {
+                $kuschnirRes = "<p class='text-red-600' data-i18n='min_kuschnir'>The minimum criteria to classify was not met. Please, enter at least data for Symptoms and ECG OR X-Ray.</p>";
+            }
 
-                if ($brazilianRes == null) {
-                    $brazilianRes = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
-                } elseif ($brazilianRes == "none") {
-                    $brazilianRes = "<p class='text-red-600' data-i18n='min_others'>The minimum criteria to classify was not met. Please, enter at least data for Symptoms and ECG OR X-Ray.</p>";
-                }
+            if ($brazilianRes == null) {
+                $brazilianRes = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
+            } elseif ($brazilianRes == "none") {
+                $brazilianRes = "<p class='text-red-600' data-i18n='min_others'>The minimum criteria to classify was not met. Please, enter at least data for Symptoms and ECG OR X-Ray.</p>";
+            }
 
-                if ($latinAmericanRes == null) {
-                    $latinAmericanRes = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
-                } elseif ($latinAmericanRes == "none") {
-                    $latinAmericanRes = "<p class='text-red-600' data-i18n='min_others'>The minimum criteria to classify was not met. Please, enter at least data for Symptoms and ECG OR X-Ray.</p>";
-                }
+            if ($latinAmericanRes == null) {
+                $latinAmericanRes = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
+            } elseif ($latinAmericanRes == "none") {
+                $latinAmericanRes = "<p class='text-red-600' data-i18n='min_others'>The minimum criteria to classify was not met. Please, enter at least data for Symptoms and ECG OR X-Ray.</p>";
+            }
 
-                if ($sbcRes == null) {
-                    $sbcRes = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
-                } elseif ($sbcRes == "none") {
-                    $sbcRes = "<p class='text-red-600' data-i18n='min_others'>The minimum criteria to classify was not met. Please, enter at least data for Symptoms and ECG OR X-Ray.</p>";
-                }
-                
-                echo <<<EOT
+            if ($sbcRes == null) {
+                $sbcRes = "<p class='text-red-600' data-i18n='cannot_determine'>Cannot determine which classification based on the retrieved inputs.</p>";
+            } elseif ($sbcRes == "none") {
+                $sbcRes = "<p class='text-red-600' data-i18n='min_others'>The minimum criteria to classify was not met. Please, enter at least data for Symptoms and ECG OR X-Ray.</p>";
+            }
+
+            echo <<<EOT
                     <table class="w-full border-separate border-spacing-0 border-2 border-orange-600 rounded-2xl overflow-hidden shadow-lg">
                         <thead>
                             <tr class="bg-gradient-to-r from-orange-600 to-orange-700 text-white">
@@ -152,19 +152,19 @@
                         </div>
                 EOT;
 
-                // Assumptions note
-                if ($classifications["assumptions"] == true) {
-                    echo <<<EOT
+            // Assumptions note
+            if ($classifications["assumptions"] == true) {
+                echo <<<EOT
                     <div class=" flex col-span-1 lg:col-span-2 bg-gradient-to-r from-red-100 to-red-200 dark:from-red-900/30 dark:to-red-800/30 border-l-4 border-red-600 dark:border-red-500 rounded-xl p-4 mb-8 mt-6 shadow-md backdrop-blur-sm p-2 mt-6">
                         <p class="m-3 text-lg text-center">⚠️​</p><p class="text-gray-800 dark:text-gray-200 m-4 text-sm font-medium leading-relaxed" data-i18n="assumptions">As not enough information has been given to fully classify, assumptions has been taken. Learn more in the 'About' page.</p>
                     </div>
                     EOT;
-                }
-
-            } else {
-                echo "<p class='text-center font-semibold text-red-600'>Something unexpected occurred while retrieving data. Please try again.</p>";
             }
-            
+
+        } else {
+            echo "<p class='text-center font-semibold text-red-600'>Something unexpected occurred while retrieving data. Please try again.</p>";
+        }
+
         ?>
 
     </div>

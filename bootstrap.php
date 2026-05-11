@@ -1,4 +1,4 @@
 <?php
-    define('APP_NAME', 'Classify Chagas');
-    define('APP_VERSION', '1.3');
+define('APP_NAME', 'Classify Chagas');
+define('APP_VERSION', '1.3.1');
 ?>

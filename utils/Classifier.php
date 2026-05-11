@@ -16,7 +16,7 @@ class Classifier
     /**
      * This method classifies the retrieved data and returns it in an organised way
      * for each given classification.
-     * @param mixed $data as the array with all the fetched data
+     * @param mixed $params as the array with all the fetched data
      * @return [] as the different classifications
      */
     public static function classify($params)
@@ -62,9 +62,12 @@ class Classifier
 
         $hasAbnormalEco = isset($params["ecocardio"]) && $params["ecocardio"] == "abnormal"; // detects if the user inputs abnormal Eco
 
+        $cleanLvef = isset($params["lvef"]) && $params["lvef"] !== "" ? intval($params["lvef"]) : null; // typecast of lvef into ?int format
+
 
 
         // CLASSIFICATIONS
+
 
         // Kuschnir classification
         if (isset($params["symptoms"]) && (isset($params["ecg"]) || isset($params["xray"]))) { // first check, if not Symptoms + ECG or X-Ray does not classify
@@ -76,7 +79,7 @@ class Classifier
 
         // Brazilian classification
         if (isset($params["symptoms"]) && isset($params["ecg"])) { // first check, if not Symptoms + ECG does not classify
-            $classifications["brazilian"] = Algorithm::get2ndBrazilian($hasCHF, $CHFtype, $hasAbnormalEco, $params["lvef"], $suggEcgBrazilian);
+            $classifications["brazilian"] = Algorithm::get2ndBrazilian($hasCHF, $CHFtype, $hasAbnormalEco, $cleanLvef, $suggEcgBrazilian);
         } else {
             $classifications["brazilian"] = self::NOT_ENOUGH_INFO;
         }
@@ -84,7 +87,7 @@ class Classifier
 
         // Latin-American classification
         if (isset($params["symptoms"]) && isset($params["ecg"])) { // first check, if not Symptoms + ECG does not classify
-            $classifications["latinAmerican"] = Algorithm::getLatinAmerican($hasCHF, $CHFtype, $hasAbnormalEco, $params["lvef"], $suggEcgLatinAmerican, $hasCardiomegaly);
+            $classifications["latinAmerican"] = Algorithm::getLatinAmerican($hasCHF, $CHFtype, $hasAbnormalEco, $cleanLvef, $suggEcgLatinAmerican, $hasCardiomegaly);
         } else {
             $classifications["latinAmerican"] = self::NOT_ENOUGH_INFO;
         }
@@ -92,7 +95,7 @@ class Classifier
 
         // SBC classification
         if (isset($params["symptoms"]) && isset($params["ecg"])) { // first check, if not Symptoms + ECG does not classify
-            $classifications["sbc"] = Algorithm::getSBC($hasCHF, $params["nyha"], $hasCardiomegaly, $params["lvef"], $hasCVA, $hasAbnormalEco, $suggEcgSBC);
+            $classifications["sbc"] = Algorithm::getSBC($hasCHF, $params["nyha"], $hasCardiomegaly, $cleanLvef, $hasCVA, $hasAbnormalEco, $suggEcgSBC);
         } else {
             $classifications["sbc"] = self::NOT_ENOUGH_INFO;
         }
