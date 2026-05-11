@@ -24,7 +24,7 @@ There are two main ways of accessing the tool via web:
 
 If the doubt exists, it is always recommended to use the tool via their default gateway option (the first one).
 
-**NOTE: The second option is no longer supported as of 04/12/2026 (v1.0). Testing phase ended, so you will need to access the tool via the first one.** 
+**NOTE: The second option is no longer supported as of 04/12/2025 (v1.0). Testing phase ended, so you will need to access the tool via the first one.** 
 
 ## Local installation
 
