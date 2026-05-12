@@ -28,7 +28,7 @@ const dict = {
     "ecg": {
         "normal": {
             "en": "Normal sinus rhythm",
-            "es": "Ritmo sinusal normal" 
+            "es": "Ritmo sinusal normal"
         },
         "sinus_brad": {
             "en": "Sinus bradycardia (Heart rate > 40 bpm)",
@@ -79,7 +79,7 @@ const dict = {
             "es": "Bloqueo incompleto de rama derecha"
         },
         "lafb": {
-            "en": "Upper anterior fascicular block",
+            "en": "Left anterior fascicular block",
             "es": "Hemibloqueo anterior de rama izquierda"
         },
         "other_avb": {
@@ -218,16 +218,16 @@ function translateSymptoms(span, lang) {
 function translateEcg(span, lang) {
     // Use original value if available, otherwise current text
     const originalText = span.getAttribute('data-original-value') || span.textContent.trim();
-    
+
     // Check if it's "No data" in any language
     if (originalText === 'No data' || originalText === 'Sin datos') {
         span.textContent = dict["no-data"][lang];
         return;
     }
-    
+
     const ecgFindings = originalText.split(', ').map(s => s.trim());
     const translatedFindings = [];
-    
+
     ecgFindings.forEach(finding => {
         if (dict.ecg[finding]) {
             translatedFindings.push(dict.ecg[finding][lang]);
@@ -236,7 +236,7 @@ function translateEcg(span, lang) {
             translatedFindings.push(finding);
         }
     });
-    
+
     span.textContent = translatedFindings.length > 0 ? translatedFindings.join(', ') : dict["no-data"][lang];
 }
 
@@ -249,13 +249,13 @@ function translateEcg(span, lang) {
 function translateSingleField(span, lang, fieldType) {
     // Use original value if available, otherwise current text
     const originalText = span.getAttribute('data-original-value') || span.textContent.trim();
-    
+
     // Check if it's "No data" in any language
     if (originalText === 'No data' || originalText === 'Sin datos') {
         span.textContent = dict["no-data"][lang];
         return;
     }
-    
+
     if (dict[fieldType] && dict[fieldType][originalText]) {
         span.textContent = dict[fieldType][originalText][lang];
     }
@@ -311,7 +311,7 @@ setInterval(() => {
 const observeLanguageSelectors = () => {
     const languageSelector = document.getElementById("language-selector");
     const mobileLanguageSelector = document.getElementById("mobile-language-selector");
-    
+
     if (languageSelector) {
         languageSelector.addEventListener('change', () => {
             setTimeout(() => {
@@ -319,7 +319,7 @@ const observeLanguageSelectors = () => {
             }, 100);
         });
     }
-    
+
     if (mobileLanguageSelector) {
         mobileLanguageSelector.addEventListener('change', () => {
             setTimeout(() => {

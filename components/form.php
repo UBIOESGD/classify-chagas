@@ -77,7 +77,7 @@
             <label id="marker"
                 class="block font-medium text-[#ff8100] dark:text-orange-500 text-xl pb-4 border-b-2 border-orange-200 dark:border-orange-900 mb-4"
                 data-i18n="ecg_label">ECG / Holter Findings:</label>
-            <div class="grid grid-cols-2 gap-4">
+            <div class="grid sm:grid-cols-2 gap-4">
                 <label
                     class="flex items-center space-x-2 cursor-pointer hover:bg-orange-50 dark:hover:bg-gray-700 p-2 rounded-lg transition-colors"><input
                         type="checkbox" name="ecg[]" value="normal" class="accent-orange-500 w-4 h-4"> <span
@@ -127,7 +127,7 @@
                 <label
                     class="flex items-center space-x-2 cursor-pointer hover:bg-orange-50 dark:hover:bg-gray-700 p-2 rounded-lg transition-colors"><input
                         type="checkbox" name="ecg[]" value="cva" class="accent-orange-500 w-4 h-4"> <span
-                        class="dark:text-white text-xs" data-i18n="cva">Ventricular arrhythmias (polymorphic/
+                        class="dark:text-white text-sm sm:text-xs" data-i18n="cva">Ventricular arrhythmias (polymorphic/
                         repetitive ventricular extrasystoles, nonsustained/sustained ventricular tachycardia or
                         ventricular fibrillation)</span></label>
                 <label
