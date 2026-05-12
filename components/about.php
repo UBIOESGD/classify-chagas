@@ -101,15 +101,15 @@
         <div class="p-6 bg-white dark:bg-gray-800/50 text-gray-700 dark:text-gray-200">
             <li class="dark:text-white leading-relaxed ms-2" data-i18n="about2_2">---</li>
             <p class="dark:text-white mt-3 ms-3"><a href="https://github.com/UBIOESGD/classify-chagas" target="_blank"
-                    class="hover:underline text-[#ff8100] font-semibold transition-colors text-sm sm:text-base">https://github.com/UBIOESGD/classify-chagas</a>
+                    class="hover:underline text-[#ff8100] font-semibold transition-colors text-sm sm:text-base break-all">https://github.com/UBIOESGD/classify-chagas</a>
             </p>
             <li class="dark:text-white leading-relaxed mt-4 ms-2" data-i18n="about2">---</li>
             <p class="dark:text-white mt-3 ms-3"><a href="https://infochagas.org/" target="_blank"
-                    class="hover:underline text-[#ff8100] font-semibold transition-colors text-sm sm:text-base">https://infochagas.org/</a>
+                    class="hover:underline text-[#ff8100] font-semibold transition-colors text-sm sm:text-base break-all">https://infochagas.org/</a>
             </p>
             <p class="dark:text-white mt-3 ms-3"><a href="https://diccionario.isglobal.org/en/chagas-disease/"
                     target="_blank"
-                    class="hover:underline text-[#ff8100] font-semibold transition-colors text-sm sm:text-base">https://diccionario.isglobal.org/en/chagas-disease/</a>
+                    class="hover:underline text-[#ff8100] font-semibold transition-colors text-sm sm:text-base break-all">https://diccionario.isglobal.org/en/chagas-disease/</a>
             </p>
             <li class="dark:text-white leading-relaxed mt-4 ms-2">Kuschnir E, Sgammini H, Castro R, Evequoz C, Ledesma
                 R, Brunetto J. <strong>“[Evaluation of Cardiac Function by Radioisotopic Angiography, in Patients with
