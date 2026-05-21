@@ -31,12 +31,12 @@ const dict = {
             "es": "Ritmo sinusal normal"
         },
         "sinus_brad": {
-            "en": "Sinus bradycardia (Heart rate > 40 bpm)",
-            "es": "Bradicardia sinusal (Frecuencia cardíaca > 40 lpm)"
+            "en": "Sinus bradycardia",
+            "es": "Bradicardia sinusal"
         },
         "heart_rate_40": {
-            "en": "Heart rate < 40 bm",
-            "es": "Frecuencia cardíaca < 40 lpm"
+            "en": "Bradycardia",
+            "es": "Bradicardia"
         },
         "sinus_node": {
             "en": "Sinus node dysfunction",
@@ -105,6 +105,10 @@ const dict = {
         "low_voltage": {
             "en": "Low voltage",
             "es": "Voltajes bajos"
+        },
+        "qrs_deviation_left": {
+            "en": "QRS axis deviation to the left",
+            "es": "Desviación a la izquierda del eje medio de QRS"
         }
     },
 

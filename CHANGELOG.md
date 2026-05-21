@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.4.0] - 21/05/2026
+### Added
+- Added a new ECG / Holter finding: 'QRS axis deviation to the left'. Considered 'abnormal' only to Kuschnir classification
+
+### Changed
+- The ECG / Holter finding 'Sinus bradycardia (Heart rate > 40bpm)' was re-labeled as 'Sinus bradycardia (Heart rate between 41-50 bpm)' both in the form and in 'Taking into account'
+- The ECG / Holter finding 'Heart rate < 40bpm' was re-labeled as 'Bradycardia (Heart rate <= 40 bpm)' both in the form and in 'Taking into account'
+
 ## [1.3.1] - Public release of the code - 11/05/2026
 ### Added
 - Added a new folder in /tests/csvTestWriter named 'passed', referring to the last versions of the use cases tests. It contains two files, the last versions of 'data.csv'/'outcome.csv' renamed into 'benchmark_cases.csv' and 'benchmark_results.csv' respectively. These files will be made public for anyone to see the last version of the results of the script.

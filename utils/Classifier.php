@@ -46,7 +46,7 @@ class Classifier
             }
         }
 
-        $suggFindsKuschnir = ["sinus_brad", "heart_rate_40", "sinus_node", "sinus_arrhythmia", "sinus_tachycardia", "migratory_atrial", "af_flutter", "pacemaker", "ves", "cva", "first_degree_avb", "irbb", "lafb", "other_avb", "bbb", "st_t_changes", "t_changes", "low_voltage", "inactive_areas"]; // list of each chagas suggestive ecg find for Kuschnir
+        $suggFindsKuschnir = ["sinus_brad", "heart_rate_40", "sinus_node", "sinus_arrhythmia", "sinus_tachycardia", "migratory_atrial", "af_flutter", "pacemaker", "ves", "cva", "first_degree_avb", "irbb", "lafb", "other_avb", "bbb", "st_t_changes", "t_changes", "low_voltage", "inactive_areas", "qrs_deviation_left"]; // list of each chagas suggestive ecg find for Kuschnir
         $suggFindsBrazilian = ["heart_rate_40", "sinus_node", "sinus_arrhythmia", "sinus_tachycardia", "migratory_atrial", "af_flutter", "pacemaker", "ves", "cva", "other_avb", "bbb", "t_changes", "inactive_areas"]; // list of each chagas suggestive ecg find for 2nd Brazilian Consensus
         $suggFindsLatinAmerican = ["sinus_brad", "heart_rate_40", "sinus_node", "sinus_arrhythmia", "sinus_tachycardia", "migratory_atrial", "af_flutter", "pacemaker", "ves", "cva", "first_degree_avb", "irbb", "lafb", "other_avb", "bbb", "t_changes", "inactive_areas"]; // list of each chagas suggestive ecg find for Latin American
         $suggFindsSBC = ["heart_rate_40", "sinus_node", "af_flutter", "pacemaker", "cva", "other_avb", "bbb", "t_changes", "inactive_areas"]; // list of each chagas suggestive ecg find for SBC

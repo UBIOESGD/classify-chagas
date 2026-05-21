@@ -1,6 +1,6 @@
 /**
  * This script natively translates all the fields in the page using a dictionary for all possible
- * languages. Each translation label corresponds to their 'data_18n' in the HTML (Similar to i18n)
+ * languages. Each translation label corresponds to their 'data_18n' in the HTML
  */
 
 // Translation dict
@@ -46,8 +46,8 @@ const translations = {
         nyha3: "(III) Marked limitation of physical activity. Comfortable at rest. Less than ordinary activity causes fatigue, palpitation, shortness of breath or chest pain.",
         nyha4: "(IV) Symptoms of heart failure at rest. Any physical activity causes further discomfort.",
         normal_sinus: "Normal sinus rythm",
-        sinus_brad: "Sinus bradycardia (Heart rate > 40 bpm)",
-        heart_rate_40: "Heart rate < 40 bpm",
+        sinus_brad: "Sinus bradycardia (Heart rate between 41-50 bpm)",
+        heart_rate_40: "Bradycardia (Heart rate <= 40 bpm)",
         sinus_node: "Sinus node dysfunction",
         sinus_arrhythmia: "Sinus arrhythmia (non-respiratory)",
         sinus_tachycardia: "Sinus tachycardia",
@@ -65,6 +65,7 @@ const translations = {
         t_changes: "Primary T wave changes",
         low_voltage: "Low voltage",
         inactive_areas: "Electrically inactive zones",
+        qrs_deviation_left: "QRS axis deviation to the left",
         select_opt: "-- select an option --",
         select_xray_normal: "Normal",
         select_xray_cardiomegaly: "Mild/Moderate Cardiomegaly",
@@ -172,8 +173,8 @@ const translations = {
         nyha3: "(III) Limitación marcada de la actividad física. Cómodo en reposo, pero actividades menores a las habituales causan síntomas.",
         nyha4: "(IV) Incapacidad para realizar cualquier actividad física sin síntomas. Síntomas presentes incluso en reposo.",
         normal_sinus: "Ritmo sinusal normal",
-        sinus_brad: "Bradicardia sinusal (Frecuencia cardíaca > 40 lpm)",
-        heart_rate_40: "Frecuencia cardíaca < 40 lpm",
+        sinus_brad: "Bradicardia sinusal (Frecuencia cardíaca entre 41-50 lpm)",
+        heart_rate_40: "Bradicardia (Frecuencia cardíaca <= 40 lpm)",
         sinus_node: "Disfunción del nodo sinusal",
         sinus_arrhythmia: "Arritmia sinusal (no respiratoria)",
         sinus_tachycardia: "Taquicardia sinusal",
@@ -191,6 +192,7 @@ const translations = {
         t_changes: "Cambios primarios en la onda T",
         low_voltage: "Voltajes bajos",
         inactive_areas: "Zonas eléctricamente inactivas",
+        qrs_deviation_left: "Desviación a la izquierda del eje medio de QRS",
         select_opt: "-- seleccione una opción --",
         select_xray_normal: "Normal",
         select_xray_cardiomegaly: "Cardiomegalia Leve/Moderada",

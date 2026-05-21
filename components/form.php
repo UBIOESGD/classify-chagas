@@ -172,6 +172,11 @@
                         type="checkbox" name="ecg[]" value="inactive_areas" class="accent-orange-500 w-4 h-4"> <span
                         class="dark:text-white text-sm" data-i18n="inactive_areas">Electrically inactive
                         areas</span></label>
+                <label
+                    class="flex items-center space-x-2 cursor-pointer hover:bg-orange-50 dark:hover:bg-gray-700 p-2 rounded-lg transition-colors"><input
+                        type="checkbox" name="ecg[]" value="qrs_deviation_left" class="accent-orange-500 w-4 h-4"> <span
+                        class="dark:text-white text-sm" data-i18n="qrs_deviation_left">QRS axis deviation to the left
+                        </span></label>
             </div>
         </div>
 
