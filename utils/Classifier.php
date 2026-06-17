@@ -15,7 +15,8 @@ class Classifier
 
     /**
      * This method classifies the retrieved data and returns it in an organised way
-     * for each given classification.
+     * for each given classification. This function is invoked by every classification hook
+     * in the tool's environment (such as testing and/or the controller).
      * @param mixed $params as the array with all the fetched data
      * @return [] as the different classifications
      */
