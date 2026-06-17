@@ -1,43 +1,77 @@
-# **_Classify Chagas (Chagas Harmonization Tool)_**
+# **Classify Chagas (Chagas Harmonization Tool)**
 
-## What is this project?
+This repository contains the source code of <a href='classifychagas.isglobal.org' target='_blank'>_**Classify Chagas**_</a>, a web application designed for the harmonization and standardization of the classification systems of cardiac clinical inputs related to Chagas disease. 
 
-This repository contains a web application designed for the classification and management of clinical variables related to Chagas disease. The application is implemented using a combination of basic, _zero-dependency_* PHP and JavaScript and provides a questionnaire-based interface that allows users to input clinical parameters and automatically obtain the corresponding severity level for each classification system, directly on client-side.
+&nbsp;
 
-***TailwindCSS and Google Fonts were inserted directly onto the Index for the styles.**
+<div align="center">
+  <img alt="github-badge" src="https://img.shields.io/badge/github-repo-blue?logo=github">
+  <img alt="lang-badge" src="https://img.shields.io/badge/lang-en | es-green">
+  <img alt="license-badge" src="https://img.shields.io/badge/license-Apache 2.0-yellow">
+  <img alt="php-badge" src="https://img.shields.io/badge/php-8.4-777BB4?logo=php">
+  <img alt="js-badge" src="https://img.shields.io/badge/javascript-ES6+-yellow?logo=javascript">
+</div>
 
-## Supported classifications
+&nbsp;
 
-The tool currently generates results according to these different classification frameworks (stages ordered by severity): 
->- **The Kuschnir classification**, that categorizes patients in stages **"III", "II", "I" and "0"**. 
->- **The Second Brazilian Consensus**, that classifies cases in stages **"D", "C", "B2", "B1", "A" and "0"**. 
->- **The Latin-American Guidelines**, that classifies patients in stages **"D", "C", "B2", "B1" and "A"**.
->- **The guidelines of the Brazilian Society of Cardiology (SBC)**, that uses categories **"D", "C", "B2", "B1" and "A"**.
+## General Information
 
-These systems are well established in the clinical management of Chagas disease, and further methodological and clinical details can be found and are discussed forward in the following: [Losada Galván I, García M, Hasslocher-Moreno AM, Ortiga A, Sanz S, Molina I et al. How do we classify organ involvement in Chagas disease? A systematic review of organ involvement since 1909, Highlighting the urgent need for a universal classification system in Chronic Chagas disease. 2024 PLoS Negl Trop Dis](https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0012367).
+**Chagas disease** is one of the <a href='https://www.who.int/health-topics/neglected-tropical-diseases' target='_blank'>21 NTDs (Neglected Tropical Diseases)</a> recognized by the <a href='https://www.who.int/es/news-room/fact-sheets/detail/chagas-disease-(american-trypanosomiasis)' target='_blank'>WHO (World Health Organization)</a> as of 2026. It is caused by the parasite *Trypanosoma cruzi*, and it is a significant health issue in regions of Latin America, where the parasite is endemic.
 
-## Web access
+Its clinical presentation is variable, although it is often characterized by an initial acute phase that may be asymptomatic or present with mild, non-specific symptoms, followed by a long-standing chronic phase. The disease’s evolution is complex, and accurately staging the severity of the infection is a challenge for healthcare professionals, as the countries where the disease is endemic often do not have the resources necessary to research or provide precise results.
 
-There are two main ways of accessing the tool via web:
-> - The official ISGlobal subdomain, worldwide available at -> https://classifychagas.isglobal.org
-> - A second option used for testing purposes at the REDCap server of ISGlobal's UBIOESGD -> https://datacapture.isglobal.org/chagastool/
+**_Classify Chagas_** aims to provide a solution of standardizing clinical classification using different but relevant classification systems based on cardiac clinical parameters often found on Chagas disease infection cases.
 
-If the doubt exists, it is always recommended to use the tool via their default gateway option (the first one).
+## Supported classification systems
 
-**NOTE: The second option is no longer supported as of 04/12/2025 (v1.0). Testing phase ended, so you will need to access the tool via the first one.** 
+The tool currently generates results according to the following classification frameworks (stages ordered from highest to lowest severity):
+
+<div align='center'>
+
+| *Classification System*                             | *Stages*                  |
+| ---------------------------------------------------- | ----------------------- |
+| Kuschnir classification system                         | III → II → I → 0        |
+| Second Brazilian Consensus                       | D → C → B2 → B1 → A → 0 |
+| I Latin American Guidelines                        | D → C → B2 → B1 → A     |
+| Brazilian Society of Cardiology (SBC) Guidelines | D → C → B2 → B1 → A     |
+
+</div>
+
+As stated earlier, these classification systems were chosen because of their current relevance in the clinical management of Chagas disease. Further methodological and clinical details on how they were translated into algorithms can be found and are discussed in the following article: <a href='https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0012367' target="_blank">Losada Galván I, García M, Hasslocher-Moreno AM, Ortiga A, Sanz S, Molina I et al. How do we classify organ involvement in Chagas disease? A systematic review of organ involvement since 1909, Highlighting the urgent need for a universal classification system in Chronic Chagas disease. 2024 PLoS Negl Trop Dis</a>
+
+## Tool development
+
+The application is implemented and developed using a lightweight, _zero-dependency_ **_[1]_** technology stack based on <u>**Hypertext Preprocessor (PHP)**</u> and <u>**JavaScript (JS)**</u>. It follows a modular three-layer architecture based on a Model-View-Controller web paradigm. 
+
+From the user perspective, the application provides a questionnaire-based graphical interface that emulates a clinical assessment form. Through this interface, users can enter the requested parameters for the classification of Chagas disease and obtain the corresponding severity level for each evaluated system explained previously.
+
+Even though it is based on a MVC architecture, the app is executed on the client-side only and does NOT interact nor send any information to internal DDBB of any sorts **_[2]_**. 
+
+> **[1]** *<u>TailwindCSS</u> and <u>Google Fonts</u> are imported via external CDN resources in the application's main index file for styling purposes only*
+>
+>**[2]** *Third-party cookies (<u>Google Analytics</u>) are used to monitor web activity with research purposes and aren't mandatory to access the main functionality of the app in any case*
 
 ## Local installation
 
-Only if you have permissions, the project can be deployed and tested locally by cloning the repository from GitHub and accessing the project directory, using the following commands: 
+The app can be installed locally by cloning this repo and accessing the project directory, using the following commands: 
 
-`git clone https://github.com/UBIOESGD/chagas-tool.git`
+`git clone https://github.com/UBIOESGD/classify-chagas.git`
 
-`cd chagas-tool`
+`cd classify-chagas`
 
-For development and validation purposes, the classification logic can be executed directly from the command line by running the script `php tests/classification_test.php`. Within this script, the parameters defined in the `$params` variable can be modified to simulate different form submissions and to verify the behavior and correctness of the classification rules.
+If you wish to deploy a local version of the app, you can do so easily using the integrated PHP command:
+
+`php -S localhost:<PORT>`
+
+For development and validation purposes, you may navigate to the **/tests** folder (`cd tests`), where you will find an additional <a href='https://github.com/UBIOESGD/classify-chagas/blob/main/tests/README.md'>`README.md`</a> file explaining how you can test the project and the internal algorithm classes. 
 
 ## Changelog
 
-If you want to check them, the history of changes can be found [here](https://github.com/UBIOESGD/chagas-tool/blob/main/CHANGELOG.md).
+Version control was introduced halfway through the project's development. An internal changelog has been used to keep track of changes since then. Even if it serves more of dev notes rather than a usual record of changes, if you want to check them they can be found [here](https://github.com/UBIOESGD/classify-chagas/blob/main/CHANGELOG.md).
 
+## Credits & acknowledgements
+
+This project was developed by <a href='https://www.isglobal.org/en/biostatistics-and-data-management' target="_blank">ISGlobal's UBIOESGD</a> (*Unitat de Bioestadística i Gestió de Dades*) members' <a href='https://www.isglobal.org/en/our-team/-/profiles/1502' target="_blank">Susana Méndez Bartolomé</a> and <a href='https://www.isglobal.org/en/our-team/-/profiles/43805' target="_blank">Carlos Carvajal Ramos</a> in support of the doctoral work of Chagas disease researcher <a href='https://orcid.org/0000-0002-5122-2039' target="_blank">Irene Losada Galván</a>.
+
+Irene's doctoral research regarding the application is in the way of being published as a journal and will be available here when it becomes public.
 
