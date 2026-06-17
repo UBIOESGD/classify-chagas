@@ -1,0 +1,9 @@
+{
+    "symptoms": ["chf"],
+    "ecg": ["bbb", "cva"],
+    "xray": "cardiomegaly",
+    "nyha": "nyha4",
+    "ecocardio": "abnormal",
+    "lvef": "20",
+    "mri": "myocardial-f"
+}
