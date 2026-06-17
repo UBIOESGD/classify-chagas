@@ -1,6 +1,6 @@
 # **Classify Chagas (Chagas Harmonization Tool)**
 
-This repository contains the source code of <a href='classifychagas.isglobal.org' target='_blank'>_**Classify Chagas**_</a>, a web application designed for the harmonization and standardization of the classification systems of cardiac clinical inputs related to Chagas disease. 
+This repository contains the source code of <a href='https://classifychagas.isglobal.org' target='_blank'>_**Classify Chagas**_</a>, a web application designed for the harmonization and standardization of the classification systems of cardiac clinical inputs related to Chagas disease. 
 
 &nbsp;
 
