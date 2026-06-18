@@ -18,9 +18,11 @@ This repository contains the source code of <a href='https://classifychagas.isgl
 
 **Chagas disease** is one of the <a href='https://www.who.int/health-topics/neglected-tropical-diseases' target='_blank'>21 NTDs (Neglected Tropical Diseases)</a> recognized by the <a href='https://www.who.int/es/news-room/fact-sheets/detail/chagas-disease-(american-trypanosomiasis)' target='_blank'>WHO (World Health Organization)</a> as of 2026. It is caused by the parasite *Trypanosoma cruzi*, and it is a significant health issue in regions of Latin America, where the parasite is endemic.
 
-Its clinical presentation is variable, although it is often characterized by an initial acute phase that may be asymptomatic or present with mild, non-specific symptoms, followed by a long-standing chronic phase. The disease’s evolution is complex, and accurately staging the severity of the infection is a challenge for healthcare professionals, as the countries where the disease is endemic often do not have the resources necessary to research or provide precise results.
+Its clinical presentation is variable, although it is often characterized by an initial acute phase that may be asymptomatic or present with mild, non-specific symptoms, followed by a long-standing chronic phase.
 
-**_Classify Chagas_** aims to provide a solution of standardizing clinical classification using different but relevant classification systems based on cardiac clinical parameters often found on Chagas disease infection cases.
+The disease’s evolution is complex, and accurately staging the severity of the infection is a challenge for healthcare professionals. Additionally, the countries where the disease is endemic often do not have the resources necessary to research or provide precise results.
+
+**_Classify Chagas_** aims to provide a solution for the standardization of clinical classification using different but relevant classification systems based on cardiac clinical parameters often found on Chagas disease infection cases.
 
 ## Supported classification systems
 
