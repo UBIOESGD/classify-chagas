@@ -7,7 +7,7 @@ This repository contains the source code of <a href='https://classifychagas.isgl
 <div align="center">
   <img alt="github-badge" src="https://img.shields.io/badge/github-repo-blue?logo=github">
   <img alt="lang-badge" src="https://img.shields.io/badge/lang-en | es-green">
-  <img alt="license-badge" src="https://img.shields.io/badge/license-GPL v3.0-yellow">
+  <img alt="license-badge" src="https://img.shields.io/badge/license-GPL-3.0-yellow">
   <img alt="php-badge" src="https://img.shields.io/badge/php-8.4-777BB4?logo=php">
   <img alt="js-badge" src="https://img.shields.io/badge/javascript-ES6+-yellow?logo=javascript">
 </div>
@@ -75,5 +75,5 @@ Version control was introduced halfway through the project's development. An int
 
 This project was developed by <a href='https://www.isglobal.org/en/biostatistics-and-data-management' target="_blank">ISGlobal's UBIOESGD</a> (*Unitat de Bioestadística i Gestió de Dades*) members' <a href='https://www.isglobal.org/en/our-team/-/profiles/1502' target="_blank">Susana Méndez Bartolomé</a> and <a href='https://www.isglobal.org/en/our-team/-/profiles/43805' target="_blank">Carlos Carvajal Ramos</a> in support of the doctoral work of Chagas disease researcher <a href='https://orcid.org/0000-0002-5122-2039' target="_blank">Irene Losada Galván</a>.
 
-Irene's doctoral research regarding the application is in the way of being published as a journal and will be available here when it becomes public.
+Irene's doctoral research regarding the application is on its way of being published as a journal and will be available here when it becomes public.
 
