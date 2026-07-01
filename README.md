@@ -7,7 +7,7 @@ This repository contains the source code of <a href='https://classifychagas.isgl
 <div align="center">
   <img alt="github-badge" src="https://img.shields.io/badge/github-repo-blue?logo=github">
   <img alt="lang-badge" src="https://img.shields.io/badge/lang-en | es-green">
-  <img alt="license-badge" src="https://img.shields.io/badge/license-'GPL-3.0'-yellow">
+  <img alt="license-badge" src="https://img.shields.io/badge/license-GPL v3.0-yellow">
   <img alt="php-badge" src="https://img.shields.io/badge/php-8.4-777BB4?logo=php">
   <img alt="js-badge" src="https://img.shields.io/badge/javascript-ES6+-yellow?logo=javascript">
 </div>
