@@ -43,7 +43,7 @@ As stated earlier, these classification systems were chosen because of their cur
 
 ## Tool development
 
-The application is implemented and developed using a lightweight, _zero-dependency_ **_[1]_** technology stack based on <u>**Hypertext Preprocessor (PHP)**</u> and <u>**JavaScript (JS)**</u>. It follows a modular three-layer architecture based on a Model-View-Controller web paradigm. 
+The application is implemented and developed using a lightweight, _zero-dependency_ **_[1]_** technology stack based on <u>**Hypertext Preprocessor (PHP)**</u> and <u>**JavaScript (JS)**</u>. It follows a modular three-layer architecture based on a Model-View-Controller (MVC) web application paradigm/design. 
 
 From the user perspective, the application provides a questionnaire-based graphical interface that emulates a clinical assessment form. Through this interface, users can enter the requested parameters for the classification of Chagas disease and obtain the corresponding severity level for each evaluated system explained previously.
 
@@ -77,3 +77,4 @@ This project was developed by <a href='https://www.isglobal.org/en/biostatistics
 
 Irene's doctoral research regarding the application is on its way of being published as a journal and will be available here when it becomes public.
 
+The tool's source code (corresponding to its v1.4.0 release) is also archived and citable at CSUC's CORA.RDR research data repository: <a href="https://dataverse.csuc.cat/dataset.xhtml?persistentId=doi:10.34810/DATA4025" target="_blank">doi:10.34810/DATA3600</a>.
