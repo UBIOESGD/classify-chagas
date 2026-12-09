@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.4.1] - PLOS ONE Journal revision nº1 - 09/12/2026 
+### Added
+- Added an additional 'References and external links' note to reflect the CSUC's CORA.RDR Dataverse upload of the v1.4.0 of the code.
+- Added a small note in 'Credits & acknowledgements' in the README of the repo to reflect the CSUC's CORA.RDR Dataverse upload of the v1.4.0 of the code.
+
+### Changed
+- Changed the ecocardiography text note both in English and Spanish to reflect the reviewers' specifications.
+
+### Fixed
+- Fixed a typo error on the English version of the tool. 'Ecocardiography' -> 'Echocardiography'
+
 ## [1.4.0] - 21/05/2026
 ### Added
 - Added a new ECG / Holter finding: 'QRS axis deviation to the left'. Considered 'abnormal' only to Kuschnir classification

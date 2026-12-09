@@ -103,6 +103,10 @@
             <p class="dark:text-white mt-3 ms-3"><a href="https://github.com/UBIOESGD/classify-chagas" target="_blank"
                     class="hover:underline text-[#ff8100] font-semibold transition-colors text-sm sm:text-base break-all">https://github.com/UBIOESGD/classify-chagas</a>
             </p>
+            <li class="dark:text-white leading-relaxed mt-4 ms-2" data-i18n="about2_3">---</li>
+            <p class="dark:text-white mt-3 ms-3"><a href="https://dataverse.csuc.cat/dataset.xhtml?persistentId=doi:10.34810/DATA4025" target="_blank"
+                    class="hover:underline text-[#ff8100] font-semibold transition-colors text-sm sm:text-base break-all">https://dataverse.csuc.cat/dataset.xhtml?persistentId=doi:10.34810/DATA4025</a>
+            </p>
             <li class="dark:text-white leading-relaxed mt-4 ms-2" data-i18n="about2">---</li>
             <p class="dark:text-white mt-3 ms-3"><a href="https://infochagas.org/" target="_blank"
                     class="hover:underline text-[#ff8100] font-semibold transition-colors text-sm sm:text-base break-all">https://infochagas.org/</a>
