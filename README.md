@@ -77,4 +77,4 @@ This project was developed by <a href='https://www.isglobal.org/en/biostatistics
 
 Irene's doctoral research regarding the application is on its way of being published as a journal and will be available here when it becomes public.
 
-The tool's source code (corresponding to its v1.4.0 release) is also archived and citable at CSUC's CORA.RDR research data repository: <a href="https://dataverse.csuc.cat/dataset.xhtml?persistentId=doi:10.34810/DATA4025" target="_blank">doi:10.34810/DATA3600</a>.
+The tool's source code (corresponding to its v1.4.1 release) is also archived and citable at CSUC's CORA.RDR research data repository: <a href="https://dataverse.csuc.cat/dataset.xhtml?persistentId=doi:10.34810/DATA4025" target="_blank">doi:10.34810/DATA3600</a>.
